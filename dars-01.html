@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1-dars: To’plamlar va ular ustida amallar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>1-dars: To‘plamlar va ular ustida amallar</h1><p>To‘plam, birlashma, kesishma, ayirma, xossalar, Dekart ko‘paytma va graflarga ko‘prik · <a href="index.html">Bosh sahifa</a></p></header>
+<nav><a href="#t1">To‘plam</a><a href="#t2">Amallar</a><a href="#t3">Xossalar</a><a href="#t4">Ko‘prik</a><a href="#t5">IT’da</a><a href="#t6">Amaliyot</a><a href="#lugat">Atamalar</a><a href="#test">Savollar</a></nav>
+<main>
+
+<section id="t1">
+<h2>1. To‘plam nima?</h2>
+<p>Javoningizda qishki kiyimlar bir joyda, yozgi kiyimlar boshqa joyda turadi. Telefoningizda o‘yinlar bitta papkada, ijtimoiy tarmoqlar boshqasida. Ma’lum belgisiga qarab guruhlangan shunday “papka” matematikada <b>to‘plam</b> deyiladi.</p>
+<div class="box"><b class="t">Belgilash</b>To‘plam nomi katta lotin harfi bilan (A, B, C …), elementlari jingalak qavs ichida yoziladi: {…}.</div>
+<div class="scroll"><table><tr><th>Yozuv</th><th>Ma’nosi</th></tr>
+<tr><td>A = {olma, anor, uzum}</td><td>mevalar to‘plami</td></tr>
+<tr><td>B = {1, 2, 3, 4, 5}</td><td>dastlabki 5 ta son</td></tr>
+<tr><td>x ∈ A</td><td>x element A ga tegishli</td></tr>
+<tr><td>x ∉ A</td><td>x element A ga tegishli emas</td></tr>
+<tr><td>∅</td><td>bo‘sh to‘plam (elementi yo‘q)</td></tr></table></div>
+<div class="sum"><b>Xulosa:</b> to‘plam — belgisiga ko‘ra birlashgan elementlar guruhi; elementlar {…} ichida yoziladi.</div>
+<details><summary>Savol: A = {2, 4, 6} to‘plamida 4 ∈ A to‘g‘rimi?</summary><p>Ha, 4 soni A ning elementi.</p></details>
+</section>
+
+<section id="t2">
+<h2>2. To‘plamlar ustida amallar</h2>
+<p>Ikki to‘plam bilan to‘rtta asosiy amal bajariladi. Quyida A = {1, 2, 3, 4} va B = {3, 4, 5, 6} to‘plamlari. Tugmani bosing: natijaga kiruvchi elementlar yashil bo‘ladi.</p>
+<div class="w"><div id="v1"></div><div id="ov"></div><div class="m" id="mv">Amalni tanlang</div></div>
+<div class="scroll"><table><tr><th>Amal</th><th>Belgi</th><th>Qoida</th><th>Misol (A={1,2,3,4}, B={3,4,5,6})</th></tr>
+<tr><td>Birlashma</td><td>A ∪ B</td><td>kamida bittasida bor (yoki)</td><td>{1,2,3,4,5,6}</td></tr>
+<tr><td>Kesishma</td><td>A ∩ B</td><td>ikkalasida ham bor (va)</td><td>{3,4}</td></tr>
+<tr><td>Ayirma</td><td>A \ B</td><td>A da bor, B da yo‘q</td><td>{1,2}</td></tr>
+<tr><td>Simmetrik ayirma</td><td>A Δ B</td><td>faqat bittasida bor</td><td>{1,2,5,6}</td></tr></table></div>
+<div class="box ok"><b class="t">Hayotiy misollar</b>• Birlashma: ikki do‘stning narsalarini bir joyga yig‘ish (3 soni bir marta yoziladi). • Kesishma: ikkalangiz yoqtirgan kinolar. • Ayirma: pitsadan qo‘ziqorinni olib tashlash. • Simmetrik ayirma: ikki do‘stning faqat o‘ziga xos xususiyatlari.</div>
+<div class="f">A Δ B = (A \ B) ∪ (B \ A)</div>
+<pre><code>A = {1, 2, 3, 4}; B = {3, 4, 5, 6}
+print(A | B)   # birlashma: {1, 2, 3, 4, 5, 6}
+print(A &amp; B)   # kesishma:  {3, 4}
+print(A - B)   # ayirma:    {1, 2}
+print(A ^ B)   # simmetrik: {1, 2, 5, 6}</code></pre>
+<div class="sum"><b>Xulosa:</b> ∪ — yoki, ∩ — va, \ — olib tashlash, Δ — faqat bittasida.</div>
+<details><summary>Savol 1: X = {a,b,c,d}, Y = {c,d,e} bo‘lsa, X ∩ Y?</summary><p>{c, d}</p></details>
+<details><summary>Savol 2: P = {10,20,30}, Q = {30,40} bo‘lsa, P Δ Q?</summary><p>{10, 20, 40}</p></details>
+</section>
+
+<section id="t3">
+<h2>3. Amallarning asosiy xossalari</h2>
+<div class="scroll"><table><tr><th>Xossa</th><th>Yozuv</th></tr>
+<tr><td>Kommutativlik (o‘rin almashtirish)</td><td>A ∪ B = B ∪ A; A ∩ B = B ∩ A</td></tr>
+<tr><td>Assotsiativlik (guruhlash)</td><td>(A ∪ B) ∪ C = A ∪ (B ∪ C); (A ∩ B) ∩ C = A ∩ (B ∩ C)</td></tr>
+<tr><td>Distributivlik (taqsimot)</td><td>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C); A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</td></tr>
+<tr><td>Idempotentlik</td><td>A ∪ A = A; A ∩ A = A</td></tr>
+<tr><td>Bo‘sh to‘plam bilan</td><td>A ∪ ∅ = A; A ∩ ∅ = ∅</td></tr></table></div>
+<div class="box ok"><b class="t">Misol: distributivlikni tekshirish</b>A = {1,2,3}, B = {2,3,4}, C = {3,4,5}. Chap tomon: B ∪ C = {2,3,4,5}, A ∩ {2,3,4,5} = {2,3}. O‘ng tomon: A ∩ B = {2,3}, A ∩ C = {3}, birlashmasi {2,3}. Ikkala tomon teng.</div>
+<div class="box warn"><b class="t">Foydasi</b>Xossalar murakkab ifodani qisqartiradi. Masalan, Y = A ∪ (B ∪ A) = A ∪ B, chunki A ∪ A = A. Va (A \ B) ∪ (A ∩ B) = A.</div>
+<div class="sum"><b>Xulosa:</b> qavslar va tartib natijani o‘zgartirmaydi (kommutativlik, assotsiativlik); ∩ va ∪ bir-biriga nisbatan taqsimlanadi.</div>
+<details><summary>Savol: Y = A ∪ (B ∪ A) ni 1 ta amalga keltiring.</summary><p>A ∪ B (kommutativlik, assotsiativlik va A ∪ A = A).</p></details>
+</section>
+
+<section id="t4">
+<h2>4. To‘plamlar, kombinatorika va graflar</h2>
+<p><b>Dekart ko‘paytma.</b> Ovqatlar A = {Gamburger, Hot-dog} va ichimliklar B = {Kola, Fanta, Choy}. Har bir ovqat har bir ichimlik bilan juftlanadi: jami 2 × 3 = 6 xil kombo. Bu kombinatorikadagi ko‘paytirish qoidasi (A × B) deyiladi. Bu haqda keyingi darsda batafsil.</p>
+<p><b>Graf</b> — “nuqtalar va chiziqlar”. Telegramda har biringiz bitta nuqtasiz, yozishsangiz o‘rtada chiziq (aloqa) paydo bo‘ladi.</p>
+<div class="f">G = (V, E), V = {Ali, Vali, Guli}, E = {(Ali−Vali), (Vali−Guli)}</div>
+<pre><code>graf = {
+    "Ali":  ["Vali"],
+    "Vali": ["Ali", "Guli"],
+    "Guli": ["Vali"]
+}</code></pre>
+<div class="sum"><b>Xulosa:</b> graf ham to‘plamlar yordamida beriladi: nuqtalar to‘plami V va chiziqlar to‘plami E.</div>
+<details><summary>Savol: 3 xil shim va 4 xil futbolkadan nechta obraz yig‘iladi?</summary><p>3 × 4 = 12 xil.</p></details>
+</section>
+
+<section id="t5">
+<h2>5. To‘plamlar IT’da qayerda ishlaydi?</h2>
+<div class="box ok"><b class="t">Maqsadli reklama</b>A = Toshkentda yashaydiganlar, B = sport bilan shug‘ullanadiganlar. Sport zali reklamasi A ∩ B dagilarga chiqadi.</div>
+<div class="scroll"><table><tr><th>Ism</th><th>Manzil (A)</th><th>Qiziqish (B)</th><th>Reklama?</th></tr>
+<tr><td>Ali</td><td>Toshkent</td><td>Musiqa</td><td>Yo‘q</td></tr>
+<tr><td>Vali</td><td>Toshkent</td><td>Sport</td><td>Ha (A ∩ B)</td></tr>
+<tr><td>Guli</td><td>Samarqand</td><td>Sport</td><td>Yo‘q</td></tr>
+<tr><td>Sardor</td><td>Toshkent</td><td>Sport</td><td>Ha (A ∩ B)</td></tr></table></div>
+<pre><code>SELECT * FROM users WHERE city = 'Toshkent' AND hobby = 'Sport'</code></pre>
+<p>Matematikadagi ∩ belgisi SQL’da <b>AND</b> bo‘ladi. Onlayn do‘konda filtr ham shunday: “smartfon” (A) ∩ “Samsung” (B) ∩ “3 mln dan arzon” (C) = A ∩ B ∩ C.</p>
+<div class="sum"><b>Xulosa:</b> ma’lumotlar bazasi, qidiruv va filtrlar to‘plamlar amallariga tayanadi. Graflar esa Google Maps, Yandex Taxi va ijtimoiy tarmoq tavsiyalarida ishlaydi.</div>
+<details><summary>Savol: SQL’dagi AND qaysi to‘plam amaliga mos?</summary><p>Kesishma (∩).</p></details>
+</section>
+
+<section id="t6">
+<h2>6. Amaliyot: Uzum Market mijozlar bazasi</h2>
+<p>Mijozlar ID raqami bilan saqlanadi. A = smartfon olganlar {1,2,3,4,5}, B = g‘ilof olganlar {4,5,6,7}, C = quloqchin olganlar {2,5,7,8}. Har bir katak mijoz ID si, tagida u qaysi to‘plamlarga kirgani yozilgan. Masalani tanlang: javob yashil bo‘ladi.</p>
+<div class="w"><select id="ts"></select><div id="chips" style="margin-top:10px"></div><div class="m" id="mu"></div></div>
+<div class="box"><b class="t">Matnli masalalar uchun formula</b>Ikki to‘plam birlashmasining elementlari soni: |A ∪ B| = |A| + |B| − |A ∩ B|.</div>
+<details><summary>Mustaqil ish javoblari (1–20)</summary>
+<ol><li>{1,2,3,4,5}</li><li>{c,d}</li><li>{Olma, Banan}</li><li>{10,20,40}</li><li>{x,z}</li><li>{TikTok}</li><li>15 + 10 − 3 = 22</li><li>20 − 5 = 15</li><li>{go‘sht, pishloq, qo‘ziqorin}</li><li>20 + 15 − 30 = 5</li><li>4 × 3 = 12</li><li>3 × 5 = 15</li><li>4 xil: G‑G, G‑R, R‑G, R‑R</li><li>3 × 3 = 9</li><li>3 × 2 = 6</li><li>Har biri 2</li><li>3 ta; uchburchak (to‘liq graf)</li><li>E = ∅</li><li>Yulduz shakl</li><li>2 × 3 = 6</li></ol></details>
+<details><summary>Ma’ruzadagi mashq: 30 talaba, 20 Telegram, 15 Instagram, 5 tasi hech qaysi</summary><p>Tarmoq ishlatadigan: 30 − 5 = 25. Yig‘indi 20 + 15 = 35. Ikkalasini ishlatadi: 35 − 25 = 10 talaba.</p></details>
+<div class="sum"><b>Xulosa:</b> har bir amalli masala “kim qaysi to‘plamda” jadvaliga keltirilsa, osongina yechiladi.</div>
+</section>
+
+<section id="lugat">
+<h2>Muhim atamalar</h2>
+<dl><dt>To‘plam</dt><dd>Ma’lum belgisi bo‘yicha birlashgan elementlar guruhi.</dd>
+<dt>Element</dt><dd>To‘plamni tashkil etuvchi alohida narsa; x ∈ A.</dd>
+<dt>Birlashma (∪)</dt><dd>Kamida bittasida bor elementlar.</dd>
+<dt>Kesishma (∩)</dt><dd>Ikkalasida ham bor elementlar.</dd>
+<dt>Ayirma (\)</dt><dd>Birinchisida bor, ikkinchisida yo‘q elementlar.</dd>
+<dt>Simmetrik ayirma (Δ)</dt><dd>Faqat bittasida bor elementlar.</dd>
+<dt>Bo‘sh to‘plam (∅)</dt><dd>Elementi yo‘q to‘plam.</dd>
+<dt>Dekart ko‘paytma (A × B)</dt><dd>Barcha (a, b) juftliklar to‘plami.</dd>
+<dt>Graf</dt><dd>Nuqtalar (V) va chiziqlar (E) to‘plamlari.</dd></dl>
+</section>
+
+<section id="test">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. A = {1,2,3}, B = {3,4,5}. A ∪ B nima?</summary><p>{1, 2, 3, 4, 5}; 3 bir marta yoziladi.</p></details>
+<details><summary>2. A \ B va B \ A bir xilmi?</summary><p>Yo‘q, ayirma o‘rin almashtirish xossasiga bo‘ysunmaydi. Misol: {1,2} va {5,6}.</p></details>
+<details><summary>3. A Δ B ni ayirma va birlashma orqali yozing.</summary><p>(A \ B) ∪ (B \ A)</p></details>
+<details><summary>4. 15 bola futbol, 10 bola basketbol o‘ynaydi, 3 tasi ikkalasini. Jami nechta bola?</summary><p>15 + 10 − 3 = 22.</p></details>
+<details><summary>5. (A ∩ B) ∪ (A \ B) nimaga teng?</summary><p>A ga.</p></details>
+<div class="sum"><b>Umumiy xulosa:</b> to‘plamlar va ularning amallari dasturlash, ma’lumotlar bazasi va graflarning poydevori.</div>
+<div class="pn"><a href="index.html">← Bosh sahifa</a><a href="dars-02.html">Keyingi: Kombinatorika →</a></div>
+</section>
+</main>
+<script src="common.js"></script>
+<script>
+const A=[1,2,3,4],B=[3,4,5,6],P=venn($('v1'),A,B);
+const O=[['A ∪ B',(a,b)=>a||b],['A ∩ B',(a,b)=>a&&b],['A \\ B',(a,b)=>a&&!b],['B \\ A',(a,b)=>b&&!a],['A Δ B',(a,b)=>a!=b]];
+O.forEach(([n,f])=>{const b=document.createElement('button');b.className='k';b.textContent=n;
+ b.onclick=()=>{const r=[];for(const x in P){const ok=f(A.includes(+x),B.includes(+x));P[x].classList.toggle('hot',ok);if(ok)r.push(x)}
+  [...$('ov').children].forEach(c=>c.classList.toggle('on',c===b));$('mv').textContent=n+' = {'+r.join(', ')+'}'};$('ov').appendChild(b)});
+const SA=[1,2,3,4,5],SB=[4,5,6,7],SC=[2,5,7,8],U=[1,2,3,4,5,6,7,8];
+const T=[['1. Smartfon YOKI g‘ilof','A ∪ B',(a,b,c)=>a||b],['2. Smartfon VA g‘ilof','A ∩ B',(a,b,c)=>a&&b],
+['3. Smartfon bor, g‘ilof yo‘q','A \\ B',(a,b,c)=>a&&!b],['4. Quloqchin bor, smartfon yo‘q','C \\ A',(a,b,c)=>c&&!a],
+['5. Faqat smartfon YOKI faqat g‘ilof','A Δ B',(a,b,c)=>a!=b],['6. Smartfon VA g‘ilof, quloqchin yo‘q','(A ∩ B) \\ C',(a,b,c)=>a&&b&&!c],
+['7. (Smartfon YOKI g‘ilof) VA quloqchin','(A ∪ B) ∩ C',(a,b,c)=>(a||b)&&c],['8. Smartfon YOKI (g‘ilof VA quloqchin)','A ∪ (B ∩ C)',(a,b,c)=>a||(b&&c)],
+['9. Smartfon va quloqchin: faqat bittasi','A Δ C',(a,b,c)=>a!=c],['11. Kamida bitta xarid','A ∪ B ∪ C',(a,b,c)=>a||b||c],
+['12. Faqat quloqchin','C \\ (A ∪ B)',(a,b,c)=>c&&!a&&!b],['13. (A ∪ B) dan (B ∩ C) ni olib tashlash','(A ∪ B) \\ (B ∩ C)',(a,b,c)=>(a||b)&&!(b&&c)],
+['14. VIP: kamida ikkita tovar','(A∩B) ∪ (A∩C) ∪ (B∩C)',(a,b,c)=>a+b+c>=2],['15. Smartfon VA (B Δ C)','A ∩ (B Δ C)',(a,b,c)=>a&&(b!=c)],
+['16. Faqat bitta tovar','faqat A ∪ faqat B ∪ faqat C',(a,b,c)=>a+b+c==1]];
+const sel=$('ts'),box=$('chips');
+T.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t[0];sel.appendChild(o)});
+U.forEach(x=>{const c=document.createElement('span');c.className='c';c.innerHTML=x+'<small>'+(SA.includes(x)?'A':'')+(SB.includes(x)?'B':'')+(SC.includes(x)?'C':'')+'</small>';box.appendChild(c)});
+function run(){const t=T[sel.value],r=[];[...box.children].forEach((c,i)=>{const x=U[i],ok=t[2](SA.includes(x),SB.includes(x),SC.includes(x));c.classList.toggle('hot',ok);if(ok)r.push(x)});$('mu').textContent=t[1]+' = {'+r.join(', ')+'}'}
+sel.onchange=run;run();
+</script>
+</body>
+</html>
