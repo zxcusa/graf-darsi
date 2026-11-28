@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2-dars: Kombinatorika haqida umumiy tushuncha</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>2-dars: Kombinatorika haqida umumiy tushuncha</h1><p>Qo‘shish, ko‘paytirish va Dekart ko‘paytma · <a href="index.html">Bosh sahifa</a></p></header>
+<nav><a href="#k1">Kombinatorika</a><a href="#k2">Qo‘shish</a><a href="#k3">Ko‘paytirish</a><a href="#k4">Dekart</a><a href="#k5">Parollar</a><a href="#k6">Amaliyot</a><a href="#lugat">Atamalar</a><a href="#test">Savollar</a></nav>
+<main>
+
+<section id="k1">
+<h2>1. Kombinatorika nima?</h2>
+<p>Ikkita jumboqni ko‘ring:</p>
+<ul><li>0 dan 9 gacha raqamlardan 4 xonali parol: nechta variant bor?</li><li>10 xil futbolka, 5 xil shim va 3 xil tufli: necha xil usulda kiyinish mumkin?</li></ul>
+<p>Hammasini yozib chiqish juda uzoq davom etadi. Matematiklar buni <b>sanamasdan</b> hisoblaydi. Bu bo‘lim <b>kombinatorika</b> (lotincha <i>combinare</i> — birlashtirish) deyiladi.</p>
+<div class="box"><b class="t">Ta’rif</b>Kombinatorika — narsalarni ma’lum qoidalar asosida tanlash, birlashtirish va joylashtirish usullari sonini hisoblaydigan matematika bo‘limi.</div>
+<div class="box warn"><b class="t">Ikki tayanch qoida</b>Butun kombinatorika ikkita qoidaga tayanadi: <b>qo‘shish</b> (YOKI) va <b>ko‘paytirish</b> (VA). Ular to‘plamlardagi birlashma (∪) va kesishma (∩) ni eslatadi.</div>
+<h3>▶ Animatsiya: sanab bo‘lmaydigan sonlar</h3>
+<p>Tugmani bosing: jumboqlardagi variantlar soni qanchalik tez o‘sishini ko‘ring.</p>
+<div class="w"><button id="bj">▶ Hisoblash</button><div>4 xonali parol (10 × 10 × 10 × 10)</div><div class="m" id="j1" style="font-size:1.3rem"></div><div>Kiyinish usullari (10 × 5 × 3)</div><div class="m" id="j2" style="font-size:1.3rem"></div></div>
+<div class="sum"><b>Xulosa:</b> kombinatorika variantlar sonini bittalab sanamasdan, qoida orqali topadi.</div>
+<details><summary>Savol: kombinatorika nimani hisoblaydi?</summary><p>Tanlash va joylashtirish usullari sonini.</p></details>
+</section>
+
+<section id="k2">
+<h2>2. Qo‘shish qonuni (“YOKI”)</h2>
+<div class="box"><b class="t">Qoida</b>Agar A ob’ektni m xil, B ob’ektni n xil usulda tanlash mumkin bo‘lsa va ular bir vaqtda tanlanmasa, “A yoki B” ni <b>m + n</b> usulda tanlash mumkin.</div>
+<p>Kafeda 5 xil shirinlik va 3 xil pishiriq bor. Pulingiz faqat bittasiga yetadi. Tanlov: 5 + 3 = 8.</p>
+<div class="w"><div>Shirinlik (m): <b id="vm">5</b> <input type="range" id="rm" min="1" max="8" value="5"></div><div>Pishiriq (n): <b id="vn">3</b> <input type="range" id="rn" min="1" max="8" value="3"></div><div id="dots1" style="margin-top:8px"></div><div class="m" id="m1"></div></div>
+<div class="scroll"><table><tr><th>Soha</th><th>Misol</th><th>Hisob</th></tr>
+<tr><td>Axborot tizimlari</td><td>3 mahalliy server YOKI 2 global xizmat (AWS, Azure)</td><td>3 + 2 = 5</td></tr>
+<tr><td>Dasturiy injiniring</td><td>3 ta OOP tili YOKI 2 ta funksional til</td><td>3 + 2 = 5</td></tr>
+<tr><td>Kiberxavfsizlik</td><td>3 biometrik YOKI 2 an’anaviy kirish usuli</td><td>3 + 2 = 5</td></tr></table></div>
+<div class="sum"><b>Xulosa:</b> variantlar bir-biriga bog‘liq emas va faqat bittasi tanlansa — sonlar qo‘shiladi.</div>
+<details><summary>Savol: 3 xil MacBook, 4 xil Windows noutbuk, 2 xil Linux kompyuter. Bittasini necha usulda tanlaymiz?</summary><p>3 + 4 + 2 = 9.</p></details>
+</section>
+
+<section id="k3">
+<h2>3. Ko‘paytirish qonuni (“VA”)</h2>
+<div class="box"><b class="t">Qoida</b>Agar A ni m xil usulda, uning har biridan keyin B ni n xil usulda tanlash mumkin bo‘lsa, “A va B” juftligini <b>m · n</b> usulda tanlash mumkin.</div>
+<p>Kombo menyu: 5 xil pitsa VA 3 xil ichimlik (Kola, Fanta, Choy) — 5 × 3 = 15 kombo. Quyida <b>variantlar daraxti</b>: sonlarni o‘zgartiring, har bir novda bitta kombo.</p>
+<div class="w"><div>Pitsa: <b id="vp">3</b> <input type="range" id="rp" min="1" max="5" value="3"></div><div>Ichimlik: <b id="vd">2</b> <input type="range" id="rd" min="1" max="4" value="2"></div><div id="tree"></div><div class="m" id="mt"></div></div>
+<div class="scroll"><table><tr><th>Soha</th><th>Misol</th><th>Hisob</th></tr>
+<tr><td>Axborot tizimlari</td><td>OS (2) VA Web-server (2) VA MB (3)</td><td>2 × 2 × 3 = 12</td></tr>
+<tr><td>Dasturiy injiniring</td><td>3 fon rangi VA 2 shrift VA 2 tugma shakli</td><td>3 × 2 × 2 = 12</td></tr>
+<tr><td>Kiberxavfsizlik</td><td>2FA: parol (10 000) VA SMS-kod (10 000)</td><td>10 000 × 10 000 = 100 000 000</td></tr></table></div>
+<div class="box warn"><b class="t">YOKI yoki VA?</b>“Faqat bittasini tanla” bo‘lsa — <b>qo‘shamiz</b>. “Birini va uning yoniga ikkinchisini” bo‘lsa — <b>ko‘paytiramiz</b>. Aralash masalada avval VA ni ko‘paytirib, keyin YOKI ni qo‘shamiz.</div>
+<div class="sum"><b>Xulosa:</b> birgalikda (kombo) tanlansa — sonlar ko‘paytiriladi.</div>
+<details><summary>Savol: 4 xil tana rangi va 3 xil ko‘z rangi. Nechta xarakter yaratish mumkin?</summary><p>4 × 3 = 12.</p></details>
+</section>
+
+<section id="k4">
+<h2>4. Dekart ko‘paytma (A × B)</h2>
+<p>Ko‘paytirish qonuni to‘plamlar tilida shunday yoziladi:</p>
+<div class="box"><b class="t">Ta’rif</b>A va B to‘plamlarning barcha (a, b) juftliklaridan iborat to‘plam <b>Dekart ko‘paytma</b> deyiladi.</div>
+<div class="f">A × B = {(a, b) | a ∈ A, b ∈ B},  |A × B| = |A| · |B|</div>
+<p>Misol: A = {1, 2}, B = {X, Y} bo‘lsa, A × B = {(1,X), (1,Y), (2,X), (2,Y)}, ya’ni 2 × 2 = 4 juftlik. Quyida foydalanuvchilar va huquqlar (JOIN):</p>
+<div class="w"><div>Foydalanuvchilar: <b id="va">2</b> <input type="range" id="ra" min="1" max="4" value="2"></div><div>Huquqlar: <b id="vb">2</b> <input type="range" id="rb" min="1" max="4" value="2"></div><div class="scroll"><table id="grid" style="width:auto;margin:10px auto"></table></div><div class="m" id="mg"></div></div>
+<p>Uchta to‘plam uchun A × B × C uchliklar beradi. 10 futbolka, 5 shim, 3 tufli: |A × B × C| = 10 × 5 × 3 = <b>150</b> xil qiyofa.</p>
+<pre><code>from itertools import product
+A = ["Ali", "Vali"]; B = ["Read", "Write"]
+print(list(product(A, B)))   # 4 ta juftlik</code></pre>
+<div class="box ok"><b class="t">IT’da</b>QA test stsenariylari: 3 qurilma × 2 brauzer = 6. Skanerlash: 5 server × 3 port (80, 443, 22) = 15 ta yozuv.</div>
+<div class="sum"><b>Xulosa:</b> A × B — barcha juftliklar to‘plami, uning elementlari soni |A| · |B|.</div>
+<details><summary>Savol: S = {AWS, Azure}, DB = {SQL, NoSQL}. S × DB ni yozing.</summary><p>{(AWS, SQL), (AWS, NoSQL), (Azure, SQL), (Azure, NoSQL)} — 4 ta.</p></details>
+</section>
+
+<section id="k5">
+<h2>5. O‘z-o‘ziga ko‘paytma: parollar siri</h2>
+<p>Bitta to‘plamdan bir necha marta tanlasak, A × A × … × A = Aⁿ. Raqamlar to‘plami uchun |A| = 10, shuning uchun n xonali parol 10ⁿ ta bo‘ladi. 4 xonali parol: 10 × 10 × 10 × 10 = 10 000.</p>
+<div class="w"><div>Xonalar soni n: <b id="vx">4</b> <input type="range" id="rx" min="1" max="8" value="4"></div><div class="m" id="mx" style="font-size:1.3rem"></div><div id="fx"></div></div>
+<div class="box warn"><b class="t">Cheklov bo‘lsa</b>1-raqam 0 bo‘lmasa: 9 × 10 × 10 × 10 = 9 000. 16 xil belgidan 8 xonali WiFi parol: 16⁸ = 4 294 967 296 (≈ 4,29 milliard).</div>
+<div class="sum"><b>Xulosa:</b> takrorlanishi mumkin bo‘lsa, n marta tanlash |A|ⁿ beradi.</div>
+<details><summary>Savol: 3 xonali PIN (0–9, takror mumkin). Nechta?</summary><p>10³ = 1 000.</p></details>
+</section>
+
+<section id="k6">
+<h2>6. Amaliyot: masalalar va yechimlar</h2>
+<p>Avval o‘zingiz yeching, keyin javobni oching. Yoki masalani tanlab, formulani va natijani jonli ko‘ring:</p>
+<div class="w"><select id="hs"></select><div class="m" id="hr"></div><div class="m" id="hf"></div><div class="m" id="hv" style="font-size:1.4rem"></div></div>
+<details><summary>Sodda (1–7)</summary><div class="scroll"><table><tr><th>№</th><th>Masala</th><th>Yechim</th></tr>
+<tr><td>1</td><td>4 xil IDE yoki 2 xil Text Editor</td><td>4 + 2 = 6</td></tr>
+<tr><td>2</td><td>OS (3) va MB (4) kombosi</td><td>3 × 4 = 12</td></tr>
+<tr><td>3</td><td>5 TCP porti yoki 4 UDP porti</td><td>5 + 4 = 9</td></tr>
+<tr><td>4</td><td>U = {A,B,C}, R = {Admin, User}: (u, r) juftliklari</td><td>3 × 2 = 6</td></tr>
+<tr><td>5</td><td>5 asosiy yoki 3 pastel rang</td><td>5 + 3 = 8</td></tr>
+<tr><td>6</td><td>Telefon (3) va planshet (2) test</td><td>3 × 2 = 6</td></tr>
+<tr><td>7</td><td>FaceID, TouchID yoki PIN</td><td>1 + 1 + 1 = 3</td></tr></table></div></details>
+<details><summary>O‘rtacha (8–15)</summary><div class="scroll"><table><tr><th>№</th><th>Masala</th><th>Yechim</th></tr>
+<tr><td>8</td><td>Web (2) va DB (3), yoki Cloud (3)</td><td>(2 × 3) + 3 = 9</td></tr>
+<tr><td>9</td><td>3 xonali PIN</td><td>10³ = 1 000</td></tr>
+<tr><td>10</td><td>3 fon × 2 shrift × 2 rejim</td><td>12</td></tr>
+<tr><td>11</td><td>2 ta harf (A–Z), teng bo‘lmasin</td><td>26 × 25 = 650</td></tr>
+<tr><td>12</td><td>(Amazon 3 yoki Azure 2) va OS (2)</td><td>(3 + 2) × 2 = 10</td></tr>
+<tr><td>13</td><td>Harf (26) va toq raqam (5)</td><td>26 × 5 = 130</td></tr>
+<tr><td>14</td><td>2 server × 3 disk yoki 1 Google Drive</td><td>6 + 1 = 7</td></tr>
+<tr><td>15</td><td>/users (3 metod) yoki /orders (2 metod)</td><td>3 + 2 = 5</td></tr></table></div></details>
+<details><summary>Qiyin (16–22)</summary><div class="scroll"><table><tr><th>№</th><th>Masala</th><th>Yechim</th></tr>
+<tr><td>16</td><td>A→C: B orqali (3 va 4 kanal), D orqali (2 va 5), to‘g‘ridan 1 ta</td><td>12 + 10 + 1 = 23 marshrut</td></tr>
+<tr><td>17</td><td>3 xonali toq PIN yoki 2 harfli parol</td><td>125 + 676 = 801</td></tr>
+<tr><td>18</td><td>3 Frontend × 4 Backend × 2 DB</td><td>24</td></tr>
+<tr><td>19</td><td>[A,B,C] × [0–5] × [*,#,$]</td><td>3 × 6 × 3 = 54</td></tr>
+<tr><td>20</td><td>3 Header × 2 Body × 2 Footer</td><td>12</td></tr>
+<tr><td>21</td><td>3 nom × 4 zona (.uz, .com, .net, .io)</td><td>12</td></tr>
+<tr><td>22</td><td>250 IP × 2 skaner</td><td>500 qator</td></tr></table></div></details>
+<details><summary>O‘ta qiyin (23–25) va ma’ruza masalalari</summary><div class="scroll"><table><tr><th>№</th><th>Masala</th><th>Yechim</th></tr>
+<tr><td>23</td><td>8 xonali, har xonada 16 belgi</td><td>16⁸ = 4 294 967 296</td></tr>
+<tr><td>24</td><td>10 dasturchi, oltin/kumush/bronza (tartib muhim)</td><td>10 × 9 × 8 = 720</td></tr>
+<tr><td>25</td><td>30 talabadan 3 kishilik jamoa (tartib muhim emas)</td><td>C(30,3) = 4 060</td></tr>
+<tr><td>M-7</td><td>4 xonali PIN, 1-raqam 0 emas</td><td>9 × 10 × 10 × 10 = 9 000</td></tr>
+<tr><td>M-8</td><td>“01” + 1 harf + 3 raqam + 2 harf</td><td>26 × 1000 × 676 = 17 576 000</td></tr>
+<tr><td>M-10</td><td>4 xonali toq PIN, 2 harf, yoki 2 biometrik</td><td>625 + 676 + 2 = 1 303</td></tr></table></div>
+<p>24- va 25-masalalarda tartib muhimmi yoki yo‘qmi, shunga qarab boshqa formulalar ishlatiladi: o‘rinlashtirish va guruhlash. Ular keyingi darsda o‘rganiladi.</p></details>
+<div class="sum"><b>Xulosa:</b> avval so‘zlarga qarang: YOKI → qo‘shish, VA → ko‘paytirish.</div>
+</section>
+
+<section id="lugat">
+<h2>Muhim atamalar</h2>
+<dl><dt>Kombinatorika</dt><dd>Tanlash va joylashtirish usullari sonini hisoblash bo‘limi.</dd>
+<dt>Qo‘shish qonuni</dt><dd>YOKI: m + n.</dd>
+<dt>Ko‘paytirish qonuni</dt><dd>VA: m · n.</dd>
+<dt>Variantlar daraxti</dt><dd>Barcha kombinatsiyalarni novdalar bilan ko‘rsatuvchi chizma.</dd>
+<dt>Dekart ko‘paytma</dt><dd>A × B: barcha (a, b) juftliklar, soni |A| · |B|.</dd>
+<dt>Dekart daraja</dt><dd>Aⁿ: to‘plamdan n marta tanlash.</dd>
+<dt>Brute-force</dt><dd>Parolni barcha variantlarni sinab topish usuli.</dd></dl>
+</section>
+
+<section id="test">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. Qo‘shish va ko‘paytirish qoidasi qachon ishlatiladi?</summary><p>Qo‘shish — variantlardan faqat bittasi tanlanganda (YOKI). Ko‘paytirish — birgalikda tanlanganda (VA).</p></details>
+<details><summary>2. 3 xil shim va 4 xil futbolka: nechta obraz?</summary><p>3 × 4 = 12.</p></details>
+<details><summary>3. |A| = 4, |B| = 5 bo‘lsa, |A × B| nechta?</summary><p>20.</p></details>
+<details><summary>4. 4 xonali PIN (0–9, takror mumkin) nechta?</summary><p>10⁴ = 10 000.</p></details>
+<details><summary>5. 4 xil smartfon va 3 xil g‘ilof kombosi YOKI 2 xil noutbuk va 3 xil sumka kombosi. Nechta tanlov?</summary><p>(4 × 3) + (2 × 3) = 18.</p></details>
+<div class="sum"><b>Umumiy xulosa:</b> YOKI qo‘shadi, VA ko‘paytiradi, Dekart ko‘paytma juftliklar to‘plamini beradi. Keyingi dars: o‘rinlashtirish va guruhlash.</div>
+<div class="pn"><a href="dars-01.html">← Oldingi dars</a><a href="index.html">Bosh sahifa</a></div>
+</section>
+</main>
+<script src="common.js"></script>
+<script>
+function dots(k,c){return Array.from({length:k},(_,i)=>'<span class="d '+c+'">'+(i+1)+'</span>').join('')}
+function sum(){const m=+$('rm').value,n=+$('rn').value;$('vm').textContent=m;$('vn').textContent=n;
+ $('dots1').innerHTML=dots(m,'a')+' '+dots(n,'b');$('m1').textContent=m+' + '+n+' = '+(m+n)+' xil tanlov'}
+$('rm').oninput=$('rn').oninput=sum;sum();
+function line(s,a,b,dl){const l=mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'ln'},s);l.style.animationDelay=dl+'s'}
+function node(s,x,y,t,r){mk('circle',{cx:x,cy:y,r:r||14,class:'nd'},s);const e=mk('text',{x,y:y+4,class:'tx'},s);e.style.fontSize='10px';e.textContent=t}
+function tree(){const p=+$('rp').value,d=+$('rd').value,L=p*d,H=Math.max(150,L*26+10);$('vp').textContent=p;$('vd').textContent=d;
+ const h=$('tree');h.innerHTML='';const s=mk('svg',{viewBox:'0 0 300 '+H,width:300},h);let k=0;
+ for(let i=0;i<p;i++){const y1=H*(i+.5)/p;line(s,[34,H/2],[140,y1],i*.25);
+  for(let j=0;j<d;j++){const y2=H*(k+.5)/L;line(s,[140,y1],[255,y2],i*.25+.3+j*.1);k++}}
+ node(s,34,H/2,'Kombo',24);k=0;
+ for(let i=0;i<p;i++){const y1=H*(i+.5)/p;node(s,140,y1,'P'+(i+1));for(let j=0;j<d;j++){node(s,255,H*(k+.5)/L,'I'+(j+1));k++}}
+ $('mt').textContent=p+' × '+d+' = '+L+' xil kombo'}
+$('rp').oninput=$('rd').oninput=tree;tree();
+const N1=['Ali','Vali','Guli','Sardor'],N2=['Read','Write','Delete','Admin'];
+function grid(){const a=+$('ra').value,b=+$('rb').value;$('va').textContent=a;$('vb').textContent=b;let h='';
+ for(let i=0;i<a;i++){h+='<tr>';for(let j=0;j<b;j++)h+='<td class="pop" style="animation-delay:'+(i*b+j)*.08+'s">('+N1[i]+', '+N2[j]+')</td>';h+='</tr>'}
+ $('grid').innerHTML=h;$('mg').textContent='|A × B| = '+a+' × '+b+' = '+a*b+' juftlik'}
+$('ra').oninput=$('rb').oninput=grid;grid();
+function pw(){const n=+$('rx').value;$('vx').textContent=n;$('fx').textContent=Array(n).fill(10).join(' × ');count($('mx'),Math.pow(10,n),700)}
+$('rx').oninput=pw;pw();
+$('bj').onclick=()=>{count($('j1'),10000,1200);count($('j2'),150,1200)};$('bj').onclick();
+const HT=[['1. 4 xil IDE yoki 2 xil Text Editor','Qo‘shish (YOKI)','4 + 2',6],['2. OS (3) va MB (4) kombosi','Ko‘paytirish (VA)','3 × 4',12],
+['5. 5 asosiy yoki 3 pastel rang','Qo‘shish (YOKI)','5 + 3',8],['8. (Web 2 va DB 3) yoki Cloud 3','Aralash','(2 × 3) + 3',9],
+['9. 3 xonali PIN','Ko‘paytirish (VA)','10 × 10 × 10',1000],['11. 2 harf (A–Z), teng bo‘lmasin','Ko‘paytirish (VA)','26 × 25',650],
+['12. (Amazon 3 yoki Azure 2) va OS 2','Aralash','(3 + 2) × 2',10],['16. A→C tarmoq marshrutlari','Aralash','3×4 + 2×5 + 1',23],
+['17. 3 xonali toq PIN yoki 2 harfli parol','Aralash','5×5×5 + 26×26',801],['18. 3 Frontend × 4 Backend × 2 DB','Ko‘paytirish (VA)','3 × 4 × 2',24],
+['23. 8 xonali parol, har xonada 16 belgi','Dekart daraja','16 ^ 8',4294967296],['24. 10 dasturchi, 3 ta o‘rin (tartib muhim)','Ko‘paytirish (VA)','10 × 9 × 8',720]];
+const hs=$('hs');HT.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t[0];hs.appendChild(o)});
+function hr(){const t=HT[hs.value];$('hr').textContent='Qoida: '+t[1];$('hf').textContent='Formula: '+t[2]+' = ?';$('hv').textContent='';
+ setTimeout(()=>{$('hf').textContent='Formula: '+t[2]+' =';count($('hv'),t[3],900)},700)}
+hs.onchange=hr;hr();
+</script>
+</body>
+</html>
