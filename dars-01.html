@@ -21,6 +21,9 @@
 <tr><td>x ∈ A</td><td>x element A ga tegishli</td></tr>
 <tr><td>x ∉ A</td><td>x element A ga tegishli emas</td></tr>
 <tr><td>∅</td><td>bo‘sh to‘plam (elementi yo‘q)</td></tr></table></div>
+<h3>▶ Animatsiya: o‘z to‘plamingizni tuzing</h3>
+<p>1–8 sonlarini bosib A to‘plamga qo‘shing yoki olib tashlang.</p>
+<div class="w"><div id="sbx"></div><div class="m" id="ms"></div></div>
 <div class="sum"><b>Xulosa:</b> to‘plam — belgisiga ko‘ra birlashgan elementlar guruhi; elementlar {…} ichida yoziladi.</div>
 <details><summary>Savol: A = {2, 4, 6} to‘plamida 4 ∈ A to‘g‘rimi?</summary><p>Ha, 4 soni A ning elementi.</p></details>
 </section>
@@ -56,6 +59,9 @@ print(A ^ B)   # simmetrik: {1, 2, 5, 6}</code></pre>
 <tr><td>Bo‘sh to‘plam bilan</td><td>A ∪ ∅ = A; A ∩ ∅ = ∅</td></tr></table></div>
 <div class="box ok"><b class="t">Misol: distributivlikni tekshirish</b>A = {1,2,3}, B = {2,3,4}, C = {3,4,5}. Chap tomon: B ∪ C = {2,3,4,5}, A ∩ {2,3,4,5} = {2,3}. O‘ng tomon: A ∩ B = {2,3}, A ∩ C = {3}, birlashmasi {2,3}. Ikkala tomon teng.</div>
 <div class="box warn"><b class="t">Foydasi</b>Xossalar murakkab ifodani qisqartiradi. Masalan, Y = A ∪ (B ∪ A) = A ∪ B, chunki A ∪ A = A. Va (A \ B) ∪ (A ∩ B) = A.</div>
+<h3>▶ Animatsiya: xossani tekshirish</h3>
+<p>A = {1,2,3}, B = {2,3,4}, C = {3,4,5}. Xossani tanlang: chap va o‘ng tomon ketma-ket hisoblanadi.</p>
+<div class="w"><select id="px"></select><div class="m" id="pl"></div><div class="m" id="pr"></div><div class="m" id="pe"></div></div>
 <div class="sum"><b>Xulosa:</b> qavslar va tartib natijani o‘zgartirmaydi (kommutativlik, assotsiativlik); ∩ va ∪ bir-biriga nisbatan taqsimlanadi.</div>
 <details><summary>Savol: Y = A ∪ (B ∪ A) ni 1 ta amalga keltiring.</summary><p>A ∪ B (kommutativlik, assotsiativlik va A ∪ A = A).</p></details>
 </section>
@@ -70,6 +76,9 @@ print(A ^ B)   # simmetrik: {1, 2, 5, 6}</code></pre>
     "Vali": ["Ali", "Guli"],
     "Guli": ["Vali"]
 }</code></pre>
+<h3>▶ Animatsiya: kombo va graf</h3>
+<div class="w"><button id="bk">▶ Kombo juftliklarini ko‘rsat</button><div id="kk" style="margin-top:8px"></div></div>
+<div class="w"><button id="bg">▶ Grafni chiz</button><div id="gg"></div><div class="m" id="mgg"></div></div>
 <div class="sum"><b>Xulosa:</b> graf ham to‘plamlar yordamida beriladi: nuqtalar to‘plami V va chiziqlar to‘plami E.</div>
 <details><summary>Savol: 3 xil shim va 4 xil futbolkadan nechta obraz yig‘iladi?</summary><p>3 × 4 = 12 xil.</p></details>
 </section>
@@ -84,6 +93,9 @@ print(A ^ B)   # simmetrik: {1, 2, 5, 6}</code></pre>
 <tr><td>Sardor</td><td>Toshkent</td><td>Sport</td><td>Ha (A ∩ B)</td></tr></table></div>
 <pre><code>SELECT * FROM users WHERE city = 'Toshkent' AND hobby = 'Sport'</code></pre>
 <p>Matematikadagi ∩ belgisi SQL’da <b>AND</b> bo‘ladi. Onlayn do‘konda filtr ham shunday: “smartfon” (A) ∩ “Samsung” (B) ∩ “3 mln dan arzon” (C) = A ∩ B ∩ C.</p>
+<h3>▶ Animatsiya: filtr = kesishma</h3>
+<p>Shartlarni yoqing: ikkalasiga ham mos qatorlar yashil bo‘ladi (AND).</p>
+<div class="w"><button class="k" id="fcb">Manzil = Toshkent</button><button class="k" id="fhb">Qiziqish = Sport</button><div class="scroll"><table id="ft" style="width:auto;margin:10px auto"></table></div><div class="m" id="fm"></div></div>
 <div class="sum"><b>Xulosa:</b> ma’lumotlar bazasi, qidiruv va filtrlar to‘plamlar amallariga tayanadi. Graflar esa Google Maps, Yandex Taxi va ijtimoiy tarmoq tavsiyalarida ishlaydi.</div>
 <details><summary>Savol: SQL’dagi AND qaysi to‘plam amaliga mos?</summary><p>Kesishma (∩).</p></details>
 </section>
@@ -144,6 +156,41 @@ T.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textConte
 U.forEach(x=>{const c=document.createElement('span');c.className='c';c.innerHTML=x+'<small>'+(SA.includes(x)?'A':'')+(SB.includes(x)?'B':'')+(SC.includes(x)?'C':'')+'</small>';box.appendChild(c)});
 function run(){const t=T[sel.value],r=[];[...box.children].forEach((c,i)=>{const x=U[i],ok=t[2](SA.includes(x),SB.includes(x),SC.includes(x));c.classList.toggle('hot',ok);if(ok)r.push(x)});$('mu').textContent=t[1]+' = {'+r.join(', ')+'}'}
 sel.onchange=run;run();
+const SBA=[];
+for(let x=1;x<=8;x++){const c=document.createElement('span');c.className='c';c.textContent=x;c.style.cursor='pointer';
+ c.onclick=()=>{const i=SBA.indexOf(x);if(i<0)SBA.push(x);else SBA.splice(i,1);c.classList.toggle('hot',i<0);SBA.sort((a,b)=>a-b);
+  $('ms').textContent='A = {'+SBA.join(', ')+'}'+(SBA.length?'   |A| = '+SBA.length:'   (bo‘sh to‘plam ∅)')};$('sbx').appendChild(c)}
+$('ms').textContent='A = ∅ (bo‘sh to‘plam)';
+const XA=[1,2,3],XB=[2,3,4],XC=[3,4,5];
+const un=(p,q)=>[...new Set([...p,...q])].sort((a,b)=>a-b),it=(p,q)=>p.filter(x=>q.includes(x)),fs=f=>'{'+f.join(', ')+'}';
+const PR=[['Kommutativlik: A ∪ B = B ∪ A',['A ∪ B',()=>un(XA,XB)],['B ∪ A',()=>un(XB,XA)]],
+['Kommutativlik: A ∩ B = B ∩ A',['A ∩ B',()=>it(XA,XB)],['B ∩ A',()=>it(XB,XA)]],
+['Assotsiativlik: (A ∪ B) ∪ C = A ∪ (B ∪ C)',['(A ∪ B) ∪ C',()=>un(un(XA,XB),XC)],['A ∪ (B ∪ C)',()=>un(XA,un(XB,XC))]],
+['Distributivlik: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)',['A ∩ (B ∪ C)',()=>it(XA,un(XB,XC))],['(A ∩ B) ∪ (A ∩ C)',()=>un(it(XA,XB),it(XA,XC))]],
+['Distributivlik: A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)',['A ∪ (B ∩ C)',()=>un(XA,it(XB,XC))],['(A ∪ B) ∩ (A ∪ C)',()=>it(un(XA,XB),un(XA,XC))]],
+['Idempotentlik: A ∪ A = A',['A ∪ A',()=>un(XA,XA)],['A',()=>XA]]];
+const px=$('px');PR.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];px.appendChild(o)});
+let tm=[];
+function xr(){tm.forEach(clearTimeout);const p=PR[px.value],a=p[1][1](),b=p[2][1]();$('pl').textContent='';$('pr').textContent='';$('pe').textContent='';
+ tm=[setTimeout(()=>{$('pl').textContent='Chap: '+p[1][0]+' = '+fs(a)},200),setTimeout(()=>{$('pr').textContent='O‘ng: '+p[2][0]+' = '+fs(b)},1000),
+ setTimeout(()=>{$('pe').textContent=fs(a)==fs(b)?'✓ Ikkala tomon teng':'✗ Teng emas'},1800)]}
+px.onchange=xr;xr();
+$('bk').onclick=()=>{const O1=['Gamburger','Hot-dog'],O2=['Kola','Fanta','Choy'],k=$('kk');k.innerHTML='';let n=0;
+ O1.forEach(a=>O2.forEach(b=>{const c=document.createElement('span');c.className='c pop';c.style.animationDelay=(n++*.25)+'s';c.textContent=a+' + '+b;k.appendChild(c)}));
+ const t=document.createElement('div');t.className='m';t.textContent='2 × 3 = 6 xil kombo (A × B)';k.appendChild(t)};
+$('bg').onclick=()=>{const h=$('gg');h.innerHTML='';const s=mk('svg',{viewBox:'0 0 300 110',width:300},h);
+ [[50,150,.2],[150,250,.9]].forEach(([a,b,d])=>{const l=mk('line',{x1:a,y1:55,x2:b,y2:55,class:'ln'},s);l.style.animationDelay=d+'s'});
+ [['Ali',50],['Vali',150],['Guli',250]].forEach(([t,x])=>{mk('circle',{cx:x,cy:55,r:26,class:'nd'},s);mk('text',{x,y:59,class:'tx'},s).textContent=t});
+ $('mgg').textContent='V = {Ali, Vali, Guli},  E = {(Ali−Vali), (Vali−Guli)}'};
+const UR=[['Ali','Toshkent','Musiqa'],['Vali','Toshkent','Sport'],['Guli','Samarqand','Sport'],['Sardor','Toshkent','Sport']];
+let fcOn=false,fhOn=false;
+function fr(){const rows=UR.map(r=>{const ok=(fcOn||fhOn)&&(!fcOn||r[1]=='Toshkent')&&(!fhOn||r[2]=='Sport');
+  return '<tr style="'+(ok?'background:var(--ok);color:#fff':'')+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+ $('ft').innerHTML='<tr><th>Ism</th><th>Manzil</th><th>Qiziqish</th></tr>'+rows;
+ const w=[];if(fcOn)w.push("city = 'Toshkent'");if(fhOn)w.push("hobby = 'Sport'");
+ $('fm').textContent='SELECT * FROM users'+(w.length?' WHERE '+w.join(' AND '):'')}
+$('fcb').onclick=e=>{fcOn=!fcOn;e.currentTarget.classList.toggle('on',fcOn);fr()};
+$('fhb').onclick=e=>{fhOn=!fhOn;e.currentTarget.classList.toggle('on',fhOn);fr()};fr();
 </script>
 </body>
 </html>
