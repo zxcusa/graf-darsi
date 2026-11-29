@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-dars: Hosil qiluvchi funksiyalar</title>
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.c.dim{opacity:.25;text-decoration:line-through}.c.hot{transform:scale(1.06)}
+.big{font-size:1.5rem;font-weight:800;color:var(--ok)}.m b{color:var(--pri)}
+ol.st{text-align:left;padding-left:22px}ol.st li{margin:5px 0}
+input[type=number]{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--bg);color:var(--fg);max-width:100%}
+input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
+.sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
+.pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+nav{padding-left:132px}.bar{fill:var(--pri)}.bar.t{fill:var(--acc)}
+</style>
+</head>
+<body>
+<header><h1>7-dars. Hosil qiluvchi funksiyalar</h1><p>Algoritmlarni qisqartiruvchi matematik “sehr” · Axmedov D.M., Tashkent International University</p></header>
+<nav><a href="#kir">Kirish</a><a href="#ta">Ta’rif</a><a href="#zar">Zarlar</a><a href="#tan">Tangalar</a><a href="#fib">Fibonachchi</a><a href="#amal">SymPy</a><a href="#yak">Savollar</a></nav>
+<main>
+
+<section id="kir">
+<h2>1. Algoritmdan matematikaga qaytamiz</h2>
+<p>Oldingi darslarda kombinatorik masalani Backtracking va DP bilan yechdik. Masalan, Fibonachchining 100-hadi uchun 100 marta sikl kerak (O(n)). Matematik esa “sikllarni yig‘ishtir, senga tayyor formula beraman” deydi. Buning eng kuchli quroli: <b>hosil qiluvchi funksiyalar</b> (Generating Functions).</p>
+<details><summary>Savol: dasturchi va matematik yondashuvi farqi?</summary>Dasturchi sikl yoki DFS yozadi, matematik esa algebra bilan bitta ifodaga keltiradi.</details>
+</section>
+
+<section id="ta">
+<h2>2. Ta’rif</h2>
+<p>a₀, a₁, a₂, … ketma-ketligini bitta qatorga (polinomga) joylaymiz:</p>
+<div class="f">G(x) = a₀ + a₁x + a₂x² + a₃x³ + … = Σ aₙxⁿ</div>
+<div class="box warn"><b>x nima?</b> x ning raqamli qiymati yo‘q. U shunchaki “ilgich” (placeholder): x³ degani “bu 3-indeksdagi element”. Herbert Vilf: hosil qiluvchi funksiya sonlar ketma-ketligini namoyish qilish uchun yoyilgan kiyim osish arqonidir.</div>
+<div class="f">1 + x + x² + x³ + … = 1 / (1 − x)</div>
+<div class="w"><h4>Arqonga osilgan ketma-ketlik</h4>
+<select id="s1"><option value="u">1, 1, 1, 1, … → 1/(1−x)</option><option value="b">C(n,k) → (1+x)ⁿ (Nyuton binomi)</option><option value="f">Fibonachchi → x/(1−x−x²)</option></select>
+<label id="s1l"> n = <select id="s1n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+<svg id="ssv" viewBox="0 0 340 90" width="100%"></svg><div class="m" id="sm"></div></div>
+<div class="sum">har bir son o‘z darajasidagi “ilgak”ka osiladi, butun ketma-ketlik esa bitta funksiyada yashirin.</div>
+<details><summary>Savol: (1+x)¹⁰ dan “10 dan 4 tasini guruhlash” qanday topiladi?</summary>x⁴ oldidagi koeffitsiyent C(10,4) = 210.</details>
+</section>
+
+<section id="zar">
+<h2>3. IT tatbiqi 1: zarlar o‘yini</h2>
+<p>3 ta zar tashlandi. Yig‘indi roppa-rosa 10 bo‘lishining usullari soni? Dasturchi 3 ta ichma-ich sikl yozadi. Matematik esa bitta zar uchun x¹ + x² + … + x⁶ yozib, 3 ta zar uchun kubga ko‘taradi va <b>x¹⁰</b> ning koeffitsiyentini oladi (javob: 27).</p>
+<div class="f">G(x) = (x + x² + x³ + x⁴ + x⁵ + x⁶)³</div>
+<div class="w"><h4>Zar polinomi</h4>
+<label>Zarlar soni d = <b id="dnv"></b></label><input type="range" id="dn" min="1" max="5" value="3">
+<label>Yig‘indi t = <b id="dtv"></b></label><input type="range" id="dt" min="1" max="30" value="10">
+<svg id="dsv" viewBox="0 0 340 120" width="100%"></svg><div class="m" id="dm"></div></div>
+<div class="sum">har bir zar bir ko‘paytuvchi; qavslar ochilganda darajalar qo‘shilib, yig‘indini beradi.</div>
+<details><summary>Savol: 4 ta zarda yig‘indi 12 bo‘lishining usullari?</summary>(x+…+x⁶)⁴ da x¹² koeffitsiyenti = 125.</details>
+</section>
+
+<section id="tan">
+<h2>4. IT tatbiqi 2: tangalar muammosi (Coin Change)</h2>
+<p>1, 2 va 5 so‘mlik cheksiz tangalardan 100 so‘m yig‘ishning necha usuli bor? Har bir tanga turi o‘z qatorini beradi:</p>
+<div class="f">1/(1−x) · 1/(1−x²) · 1/(1−x⁵)</div>
+<p>Bu ko‘paytmadagi x¹⁰⁰ ning koeffitsiyenti javobdir (dastur yozish shart emas).</p>
+<div class="w"><h4>Tangalarni ko‘paytiramiz</h4>
+<select id="cs"><option value="1,2,5">1, 2, 5 so‘mlik</option><option value="1,2">1, 2 so‘mlik</option><option value="1,5">1, 5 so‘mlik</option><option value="1,2,5,10">1, 2, 5, 10 so‘mlik</option></select>
+<label>Summa = <b id="ctv"></b></label><input type="range" id="ct" min="1" max="100" value="100">
+<button class="k" id="cb">Ko‘paytir</button><div id="cc"></div><div class="m" id="cm"></div></div>
+<div class="sum">har bir tanga turi bitta ko‘paytuvchi (VA qoidasi); javob x<sup>summa</sup> koeffitsiyenti.</div>
+<details><summary>Savol: 1 va 2 so‘mlikdan 5 so‘m yig‘ish usullari?</summary>3 ta: 1+1+1+1+1, 1+1+1+2, 1+2+2.</details>
+</section>
+
+<section id="fib">
+<h2>5. Fibonachchi va Binet formulasi</h2>
+<p>Fibonachchi 1, 1, 2, 3, 5, 8, … va Fₙ = Fₙ₋₁ + Fₙ₋₂. F(x), xF(x) va x²F(x) ni bir-biridan ayirsak, rekursiya tenglamasi yo‘qolib, shu qoladi:</p>
+<div class="f">F(x) = x / (1 − x − x²)</div>
+<p>Uni qatorga yoyib, <b>Binet formulasi</b> chiqadi:</p>
+<div class="f">Fₙ = (1/√5) · ( ((1+√5)/2)ⁿ − ((1−√5)/2)ⁿ )</div>
+<div class="w"><h4>Aniq qiymat va Binet (float)</h4>
+<label>n = <b id="fnv"></b></label><input type="range" id="fn" min="1" max="95" value="40">
+<div class="m" id="fm1"></div></div>
+<div class="box warn"><b>Eslatma.</b> Ma’ruzada Binet “O(1)” va “n = 1000 uchun millisoniyada” deyilgan. Float (kasrli) arifmetikada formula katta n da aniq butun sonni bermay qoladi (yuqorida taxminan n = 71 dan boshlab). F₁₀₀₀ esa 209 xonali son. Aniq natija uchun butun sonli hisob (masalan, matritsa yoki tez ikkilash usuli) ishlatiladi.</div>
+<div class="sum">diskret ketma-ketlikni bitta kasrga aylantirib, algebra bilan o‘rganamiz.</div>
+<details><summary>Savol: Fibonachchi hosil qiluvchi funksiyasi qanday?</summary>F(x) = x / (1 − x − x²).</details>
+</section>
+
+<section id="amal">
+<h2>Amaliyot: SymPy laboratoriyasi (25 ta savol)</h2>
+<p>SymPy kompyuterga algebrani o‘rgatadi: x, y kabi belgilarni yoyadi, qisqartiradi, qatorga yoyadi. Savolni tanlang, kodni tahlil qiling, so‘ng yechimni oching.</p>
+<div class="w">
+<select id="tsel"></select>
+<p id="tq" style="margin:8px 0"></p><pre id="tcode" style="display:none"></pre>
+<input type="number" id="tin" placeholder="Javobingiz (sonli savol)"> <button id="tchk">Tekshirish</button><br>
+<button class="k" id="tnx">Keyingi qadam</button><button id="tall">Hammasi</button><button id="trs">Qayta</button>
+<div class="m" id="tfb"></div><ol class="st" id="tst"></ol><div class="big" id="tans"></div></div>
+<details><summary>Barcha javoblar jadvali</summary><div class="scroll"><table><thead><tr><th>#</th><th>Javob</th></tr></thead><tbody id="ttb"></tbody></table></div></details>
+<div class="box warn"><b>PDF bo‘yicha eslatmalar.</b> Barcha sonli javoblar qayta hisoblandi (27, 125, 140, 10, 541, 5, F₅₀ = 12 586 269 025). Aniqliklar:<br>1) Amaliyot sarlavhasida “30 ta Task / 6 Level” deyilgan, lekin 5 ta level va 25 ta savol bor.<br>2) 9-savolda SymPy “FFT bilan O(n log n) yoki O(1)” ishlaydi deyilgan. Aslida u kichik polinomlarni oddiy ko‘paytiradi, O(1) emas.<br>3) 20-savolda Binet “O(1)” deyilgan: float aniqligi katta n da yetmaydi.<br>4) 3-darajali (x+y+z)³ da xyz koeffitsiyenti 6 (3!).</div>
+</section>
+
+<section id="yak">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. Hosil qiluvchi funksiyada x nima?</summary>Raqamli qiymati yo‘q ilgich: xⁿ “n-indeksdagi element” degan ma’no beradi.</details>
+<details><summary>2. 1, 1, 1, 1, … ketma-ketlikning hosil qiluvchi funksiyasi?</summary>1/(1−x).</details>
+<details><summary>3. Nyuton binomi qaysi ketma-ketlikning hosil qiluvchi funksiyasi?</summary>C(n,0), C(n,1), …, C(n,n): G(x) = (1+x)ⁿ.</details>
+<details><summary>4. 1/(1−x)ⁿ da xᵏ koeffitsiyenti nima?</summary>C̄(n,k) = C(n+k−1, k) (takroriy guruhlash).</details>
+<details><summary>5. Hosil qiluvchi funksiyalarning IT dagi kuchi nimada?</summary>Diskret ketma-ketlikni bitta funksiyaga aylantirish, sikllarni formulaga almashtirish va tangalar, zarlar kabi masalalarni kodsiz ko‘phadlar ko‘paytmasi bilan yechish.</details>
+</section>
+
+<div class="pn"><a href="dars-06.html">← Oldingi dars</a><a href="dars-08.html">Keyingi dars →</a></div>
+</main>
+<script src="common.js?v=3"></script>
+<script>
+function h(tag,cls,txt,par){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+const comb=(N,k)=>{if(k<0||k>N)return 0;k=Math.min(k,N-k);let r=1;for(let i=0;i<k;i++)r=r*(N-k+i+1)/(i+1);return Math.round(r)};
+const mul=(a,b,N)=>{const r=new Array(N+1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>{if(i+j<=N)r[i+j]+=x*y}));return r};
+const grp=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+
+/* 1. arqon */
+function w1(){const k=$("s1").value,n=+$("s1n").value,s=$("ssv");s.innerHTML="";$("s1l").style.display=k=="b"?"inline":"none";let a=[],g;if(k=="u"){a=[1,1,1,1,1,1,1,1];g="1/(1−x)"}else if(k=="b"){for(let i=0;i<=n;i++)a.push(comb(n,i));g="(1+x)^"+n}else{a=[0,1];for(let i=2;i<8;i++)a.push(a[i-1]+a[i-2]);g="x/(1−x−x²)"}const dx=Math.min(40,320/a.length);mk("line",{x1:6,y1:40,x2:334,y2:40,stroke:"var(--mut)","stroke-width":2},s);a.forEach((v,i)=>{const x=20+i*dx,d=i*0.15+"s";mk("text",{x:x,y:26,class:"tx pop",style:"animation-delay:"+d},s).textContent="x"+(i>1?"^"+i:i);mk("line",{x1:x,y1:32,x2:x,y2:62,stroke:"var(--pri)","stroke-width":2,class:"pop",style:"animation-delay:"+d},s);const t=mk("text",{x:x,y:80,class:"tx pop",style:"fill:var(--acc);animation-delay:"+d},s);t.textContent=v});$("sm").textContent="G(x) = "+a.slice(0,Math.min(a.length,5)).map((v,i)=>v?(v>1?v:"")+(i?"x"+(i>1?"^"+i:""):(v==1?"1":"")):"").filter(x=>x).join(" + ")+" + … = "+g}
+$("s1").onchange=$("s1n").onchange=w1;w1();
+
+/* 2. zarlar */
+function w2(){const d=+$("dn").value;$("dt").max=6*d;$("dt").min=d;const t=Math.min(Math.max(+$("dt").value,d),6*d);$("dnv").textContent=d;$("dtv").textContent=t;const die=[0,1,1,1,1,1,1];let p=[1];for(let i=0;i<d;i++)p=mul(p,die,6*d);const mx=Math.max.apply(null,p),s=$("dsv");s.innerHTML="";const w=320/(5*d+1);for(let v=d;v<=6*d;v++){const hh=p[v]/mx*90,r=mk("rect",{x:10+(v-d)*w,y:110-hh,width:Math.max(w-2,2),height:hh,class:"bar"+(v==t?" t pop":" pop"),style:"animation-delay:"+(v-d)*0.03+"s"},s)}$("dm").innerHTML="x^"+t+" koeffitsiyenti = <b></b> usul · jami 6^"+d+" = "+grp(String(Math.pow(6,d)))+" · ehtimollik "+(p[t]/Math.pow(6,d)*100).toFixed(2)+"%";count($("dm").querySelector("b"),p[t],500)}
+$("dn").oninput=$("dt").oninput=w2;w2();
+
+/* 3. tangalar */
+function w3(){$("ctv").textContent=$("ct").value}
+$("ct").oninput=w3;w3();
+$("cb").onclick=()=>{const cs=$("cs").value.split(",").map(Number),N=+$("ct").value,a=new Array(N+1).fill(0);a[0]=1;const c=$("cc");c.innerHTML="";let gf=cs.map(x=>"1/(1−"+(x==1?"x":"x^"+x)+")").join(" · ");cs.forEach((x,j)=>{for(let i=x;i<=N;i+=1)a[i]+=a[i-x];const e=h("span","c pop hot",x+" so‘mlik qo‘shildi: "+grp(String(a[N]))+" usul",c);e.style.animationDelay=j*0.3+"s"});$("cm").innerHTML="G(x) = "+gf+"<br>x^"+N+" koeffitsiyenti = <b></b> usul";count($("cm").querySelector("b"),a[N],800)};
+
+/* 4. Fibonachchi */
+function w4(){const n=+$("fn").value;$("fnv").textContent=n;let a=0n,b=1n;for(let i=1;i<n;i++){[a,b]=[b,a+b]}const phi=(1+Math.sqrt(5))/2,psi=(1-Math.sqrt(5))/2,bn=BigInt(Math.round((Math.pow(phi,n)-Math.pow(psi,n))/Math.sqrt(5))),ok=bn===b;$("fm1").innerHTML="F"+n+" aniq (butun son): <b>"+grp(b.toString())+"</b><br>Binet (float): "+grp(bn.toString())+"<br>"+(ok?"✓ mos keladi":"✗ float aniqligi yetmadi, farq: "+grp((bn-b).toString()))}
+$("fn").oninput=w4;w4();
+
+/* masalalar: [daraja, savol, javob, qadamlar[], [son,tol]|null, kod|null] */
+const LV=["SymPy asoslari: symbols va expand","Zarlar muammosi: expand va coeff","Tangalar muammosi: series","Fibonachchi va Binet formulasi","Uyga vazifa (SymPy)"];
+const T=[
+[0,"expand((x+y)**3) ekranga qanday javobni chiqaradi?","x**3 + 3*x**2*y + 3*x*y**2 + y**3",["SymPy qavslarni to‘liq ochadi.","Koeffitsiyentlar: 1, 3, 3, 1 (Paskalning 3-qatori)."],null,"from sympy import symbols, expand\nx, y = symbols('x y')\nformula = (x + y)**3\nnatija = expand(formula)\nprint(natija)"],
+[0,"Bu natija qaysi mashhur teoremaning isboti?","Qisqa ko‘paytirish formulasi va Nyuton binomi.",["(x+y)^n yoyilmasi koeffitsiyentlari C(n,k)."]],
+[0,"(x+y)**10 da x⁴y⁶ ning oldidagi son nechaga teng?","210",["Koeffitsiyent C(10,4) = 10!/(4!·6!) = 210."],[210,0.5]],
+[0,"Bu qaysi kombinatorik formulaga to‘g‘ri keladi (C orqali)?","C(10,4) (yoki C(10,6)).",["10!/(4!·6!) = 210."]],
+[0,"Nega x va y ni oldin symbols orqali e’lon qildik?","SymPy ga ular raqam yoki xato (aniqlanmagan o‘zgaruvchi) emas, matematik belgi ekanini tushuntirish uchun.",["Shundagina qavslarni algebraik ochish mumkin."]],
+[1,"Dastur ekranga nima deb chiqaradi?","Usullar soni: 27",["(x+x²+…+x⁶)³ yoyiladi.","x¹⁰ oldidagi koeffitsiyent 27."],[27,0.5],"from sympy import symbols, expand\nx = symbols('x')\nzar = x**1 + x**2 + x**3 + x**4 + x**5 + x**6\nuchta_zar = expand(zar**3)\njavob = uchta_zar.coeff(x**10)\nprint(\"Usullar soni:\", javob)"],
+[1,"4 ta zar tashlab, yig‘indi 12 bo‘lishini so‘rasak, 5- va 8-qatordagi kod qanday o‘zgaradi?","5-qatorda expand(zar**4), 8-qatorda coeff(x**12).",["Natija: 125 usul."],[125,0.5]],
+[1,"coeff(x**10) funksiyasining vazifasi nima?","Uzun polinom ichidan x¹⁰ oldidagi koeffitsiyentni qirqib olib beradi.",[]],
+[1,"For-sikl (DFS) bilan bu yondashuv orasidagi vaqt murakkabligi farqi?","For-sikl 3 zar uchun O(n³). Hosil qiluvchi funksiya esa polinomlarni ko‘paytirish bilan hal qiladi.",["PDF da SymPy “FFT bilan O(n log n) yoki O(1)” deyilgan. Aniqlik: SymPy kichik polinomlarni oddiy ko‘paytiradi, O(1) emas. Asosiy g‘oya: sikllar o‘rniga algebra."]],
+[1,"Nega har bir zar x¹ + x² + … + x⁶ deb olinadi? x bu yerda nimani bildiradi?","Daraja zarda tushadigan qiymatni, x esa uni ko‘tarib turuvchi “ilgich”ni bildiradi.",["Ko‘paytirishda darajalar qo‘shiladi, shuning uchun yig‘indi hosil bo‘ladi."]],
+[2,"series(..., 11) dagi 11 raqami nima uchun yozilgan?","Limitni bildiradi: faqat x¹⁰ gacha yoyiladi, qolgani O(x¹¹) qoldiq sifatida tashlanadi.",["SymPy cheksiz qatorni oxirigacha hisoblay olmaydi."],null,"from sympy import symbols, series\nx = symbols('x')\nf1 = 1/(1 - x)\nf2 = 1/(1 - x**2)\nf5 = 1/(1 - x**5)\nformula = f1 * f2 * f5\ntaylor_qatori = series(formula, x, 0, 11)\nprint(taylor_qatori.coeff(x**10))"],
+[2,"1 / (1 - x**5) qanday cheksiz qatorni bildiradi?","1 + x⁵ + x¹⁰ + x¹⁵ + x²⁰ + …",["5 so‘mlik tangalar: 0, 1, 2, … ta."]],
+[2,"Faqat 1 va 2 so‘mlikdan 5 so‘m yig‘moqchi bo‘lsak kod qanday o‘zgaradi?","formula = f1 * f2, series(formula, x, 0, 6), coeff(x**5)",["Natija: 3 usul (1+1+1+1+1, 1+1+1+2, 1+2+2)."],[3,0.5]],
+[2,"Dastur 10 so‘m yig‘ish uchun nechta usul borligini chiqaradi?","10",["1, 2 va 5 so‘mlik tangalardan 10 so‘m: aniq 10 xil usul."],[10,0.5]],
+[2,"Nega bitta katta ko‘paytma f1 * f2 * f5 dan foydalanyapmiz?","Ko‘paytirish qoidasi (VA): 1 so‘mlik VA 2 so‘mlik VA 5 so‘mlik tangalar qatnashgan yig‘indi kerak.",["Barcha holatlar o‘zaro ko‘paytiriladi."]],
+[3,"Ushbu kod ekranga qanday qatorni bosib chiqaradi?","x + x**2 + 2*x**3 + 3*x**4 + 5*x**5 + 8*x**6 + 13*x**7 + 21*x**8 + 34*x**9 + O(x**10)",["Aynan Fibonachchi qatori chiqadi."],null,"from sympy import symbols, series\nx = symbols('x')\nfibo_formula = x / (1 - x - x**2)\nyoyilma = series(fibo_formula, x, 0, 10)\nprint(yoyilma)"],
+[3,"fibo_formula da x = 1 ni to‘g‘ridan-to‘g‘ri qo‘ysak nima bo‘ladi?","Maxraj 1 − 1 − 1 = −1 bo‘ladi (F(1) = −1).",["Bu qiymat bizga kerak emas: bizga faqat qator yoyilmasi kerak. Qator x = 1 da yaqinlashmaydi."]],
+[3,"Kompyuter x/(1−x−x²) ni qanday qilib Fibonachchi sonlariga aylantiradi?","Teylor/Makloren qatori yoyilmasi orqali.",["Har bir keyingi had uchun funksiyadan hosila olish mantig‘i."]],
+[3,"F₅₀ kerak bo‘lsa kodga qanday o‘zgartirish kiritiladi?","series(fibo_formula, x, 0, 51).coeff(x**50)",["F₅₀ = 12 586 269 025."]],
+[3,"Binet formulasi SymPy series ga nisbatan qanday afzallikka ega?","Binet formulasi n-hadni √5 orqali to‘g‘ridan-to‘g‘ri hisoblaydi, hosilalar zanjiri kerak emas.",["Aniqlik: float arifmetikada Binet katta n da (taxminan n ≥ 71) aniq butun sonni bermay qoladi (yuqoridagi vidjetda tekshiring). Aniq natija uchun butun sonli hisob ishlatiladi."]],
+[4,"(x + y + z)**3 ni yoyib, xyz ning koeffitsiyentini toping","6",["xyz: 3! = 6 ta o‘rin almashtirish."],[6,0.5]],
+[4,"(x¹ + x² + x³ + x⁴ + x⁵ + x⁶)⁴ da 15 chiqish ehtimollari sonini toping","140",["4 ta zar yig‘indisi 15: x¹⁵ koeffitsiyenti."],[140,0.5]],
+[4,"Nega 1/(1−x)ⁿ doim musbat koeffitsiyentlar beradi?","U takroriy guruhlash koeffitsiyentlarini ifodalaydi: C̄(n,k) = C(n+k−1, k).",["Sanash natijasi manfiy bo‘la olmaydi."]],
+[4,"1 va 5 so‘mlik tangalardan 20 so‘m qilish usullarini series orqali yozing va sonini toping","5",["series(1/((1-x)*(1-x**5)), x, 0, 21).coeff(x**20)","5 so‘mliklar soni 0, 1, 2, 3, 4: jami 5 usul."],[5,0.5]],
+[4,"f(x) = (1+x)ⁿ formulasi orqali oddiy guruhlash C(n,k) ni SymPy dan qanday so‘rab olamiz?","expand((1 + x)**n).coeff(x**k)",["Masalan n = 10, k = 4 da 210."]]];
+let cur=0,sx=0;
+(function(){const sel=$("tsel");let g=-1,og;T.forEach((t,i)=>{if(t[0]!=g){g=t[0];og=h("optgroup",0,null,sel);og.label=(g+1)+"-level"}const o=h("option",0,(i+1)+". "+t[1],og);o.value=i;const r=h("tr",0,null,$("ttb"));h("td",0,i+1,r);h("td",0,t[2],r)})})();
+function tload(i){cur=i;sx=0;$("tq").textContent=T[i][1];const cd=$("tcode");cd.style.display=T[i][5]?"block":"none";cd.textContent=T[i][5]||"";$("tst").innerHTML="";$("tans").textContent="";$("tfb").textContent="";$("tin").value=""}
+function steps(i){return [LV[T[i][0]]].concat(T[i][3])}
+function tnext(){const s=steps(cur);if(sx>=s.length)return;h("li","pop",s[sx],$("tst"));sx++;if(sx==s.length)$("tans").textContent="Javob: "+T[cur][2]}
+$("tsel").onchange=()=>tload(+$("tsel").value);
+$("tnx").onclick=tnext;$("tall").onclick=()=>{while(sx<steps(cur).length)tnext()};$("trs").onclick=()=>tload(cur);
+$("tchk").onclick=()=>{const t=T[cur];if(!t[4]){$("tfb").textContent="Bu savol matnli: qadamlarni oching.";$("tfb").style.color="var(--acc)";return}const v=$("tin").value;if(v==="")return;const ok=Math.abs(+v-t[4][0])<=t[4][1];$("tfb").textContent=ok?"To‘g‘ri! Yechimni ko‘ring.":"Hali emas. Qadamlarni birma-bir oching.";$("tfb").style.color=ok?"var(--ok)":"var(--acc)";if(ok)while(sx<steps(cur).length)tnext()};
+tload(0);
+</script>
+</body>
+</html>
