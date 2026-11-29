@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6-dars: Kombinatorik algoritmlar</title>
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.c.dim{opacity:.25;text-decoration:line-through}.c.hot{transform:scale(1.06)}
+.big{font-size:1.5rem;font-weight:800;color:var(--ok)}.m b{color:var(--pri)}
+ol.st{text-align:left;padding-left:22px}ol.st li{margin:5px 0}
+input[type=number]{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--bg);color:var(--fg);max-width:100%}
+input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
+.sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
+.pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+nav{padding-left:132px}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+.lg{font:600 .85rem ui-monospace,Menlo,monospace;color:var(--mut);min-height:1.5em;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>6-dars. Kombinatorik algoritmlar</h1><p>Backtracking, DFS va murakkablik · Axmedov D.M., Tashkent International University</p></header>
+<nav><a href="#bt">Backtracking</a><a href="#ar">A va Ā</a><a href="#pm">P̄</a><a href="#cm">C va C̄</a><a href="#bg">Murakkablik</a><a href="#it">itertools</a><a href="#amal">Amaliyot</a><a href="#yak">Savollar</a></nav>
+<main>
+
+<section id="bt">
+<h2>1. Formuladan algoritmga</h2>
+<p>Formula faqat “QANCHA?” degan savolga javob beradi (P₆ = 720). Mijoz esa “o‘sha 720 ta usulning o‘zini ekranga chiqar” desa, bizga <b>algoritm</b> kerak. Hamma kombinatorik masalani kompyuter <b>DFS</b> va <b>Backtracking</b> (orqaga qaytish) bilan yechadi.</p>
+<div class="box"><b>Qoliplar.</b> 1) Variant tanlanadi va “savat”ga (path) solinadi. 2) Shu tanlov bilan oxirigacha chuqurlikka boriladi. 3) Natija olingach, bir qadam orqaga qaytiladi: oxirgi element savatdan olinadi (<code>pop</code>) va keyingi variant sinaladi.</div>
+<div class="w"><h4>Backtracking ni qadam-baqadam kuzating (elementlar: A, B, C)</h4>
+<select id="bm"><option value="A">A: takrorlanmas o‘rinlashtirish</option><option value="Ab">Ā: takroriy o‘rinlashtirish</option><option value="C">C: guruhlash (start = i+1)</option><option value="Cb">C̄: takroriy guruhlash (start = i)</option></select>
+<label> k: <select id="bk"><option>1</option><option selected>2</option><option>3</option></select></label><br>
+<button class="k" id="bs">Qadam</button><button id="ba">Avto</button><button id="br">Qayta</button>
+<div style="margin-top:8px">Savat (path): <span id="bp"></span></div>
+<div>Elementlar: <span id="bu"></span></div>
+<div class="lg" id="bl"></div>
+<div>Natijalar: <span id="bo"></span></div>
+<div class="m" id="bm2"></div></div>
+<div class="sum">algoritm: tanla, savatga qo‘sh, rekursiya, pop. Ruxsat etilgan shoxlarni sinab chiqadi.</div>
+<details><summary>Savol: path.append(x) dan keyin nega path.pop() shart?</summary>Aks holda eski ma’lumotlar o‘chmay qoladi va ro‘yxat cheksiz kattalashadi, keyingi variant noto‘g‘ri savat bilan boshlanadi.</details>
+</section>
+
+<section id="ar">
+<h2>2. O‘rinlashtirish: A va Ā</h2>
+<p>Tartib muhim. Ichki sikl doim 0 dan boshlanadi, shuning uchun “A-B” va “B-A” alohida sanaladi. Takrorlanmas (A) holda <code>used</code> massivi olingan elementni qayta olishga yo‘l qo‘ymaydi, takroriy (Ā) holda <code>used</code> kerak emas.</p>
+<pre><code>def arrange(elements, k, path, used, with_repetition=False):
+    if len(path) == k:
+        print(path)
+        return
+    for i in range(len(elements)):
+        if not with_repetition and used[i]:
+            continue
+        path.append(elements[i])
+        used[i] = True
+        arrange(elements, k, path, used, with_repetition)
+        path.pop()          # orqaga qaytish
+        used[i] = False</code></pre>
+<div class="box ok"><b>Misollar.</b> Dron marshruti: 4 nuqta, P₄ = 4! = 24 marshrut. PIN buzish: Ā(10,4) = 10⁴ = 10 000 holat (<code>used</code> ishlatilmaydi).</div>
+<div class="sum">used bor: A. used yo‘q: Ā = nᵏ. Sikl 0 dan: tartib muhim.</div>
+<details><summary>Savol: used[i] = True qilinmasa algoritm qaysi formulaga aylanadi?</summary>Ā (takroriy o‘rinlashtirish): element qayta-qayta olinadi va nᵏ ta usul hosil bo‘ladi.</details>
+</section>
+
+<section id="pm">
+<h2>3. Takroriy o‘rin almashtirish P̄: Counter</h2>
+<p>“AAB” ni oddiy o‘rin almashtirishga bersak, ikkita A ni har xil deb hisoblab, bir so‘zni ikki marta chiqaradi. Buning o‘rniga <b>chastota xaritasi</b> (Counter, HashMap) ishlatiladi: harfdan qolgan son 0 dan katta bo‘lsa, uni bittaga kamaytirib rekursiyaga tushamiz, qaytganda joyiga qaytaramiz.</p>
+<pre><code>from collections import Counter
+def unique_permutations(counter, path, length):
+    if len(path) == length:
+        print("".join(path)); return
+    for key in counter:
+        if counter[key] > 0:
+            path.append(key); counter[key] -= 1
+            unique_permutations(counter, path, length)
+            counter[key] += 1; path.pop()   # backtrack
+# Counter("AAB") = {'A': 2, 'B': 1}  ->  AAB, ABA, BAA</code></pre>
+<div class="w"><h4>Counter bilan anagrammalar</h4>
+<select id="ws"><option>AAB</option><option>ATTACK</option><option>ROUTER</option><option selected>SUCCESS</option></select>
+<button class="k" id="wb">Yasa</button><div id="wc"></div><div id="wo"></div><div class="m" id="wm"></div></div>
+<div class="sum">used massivi o‘rniga Counter: qoldiq soni kamayadi va qaytganda tiklanadi.</div>
+<details><summary>Savol: SUCCESS dan nechta CAPTCHA yasaladi?</summary>7!/(3!·2!) = 420 ta.</details>
+</section>
+
+<section id="cm">
+<h2>4. Guruhlash: C va C̄</h2>
+<p>Tartib muhim emas, shuning uchun siklga <code>start</code> indeksi beriladi va orqaga qaytilmaydi. Takrorlanmas C: keyingi rekursiya <code>start = i + 1</code>. Takroriy C̄: <code>start = i</code> (elementni yana olish mumkin, lekin oldingilarini emas).</p>
+<pre><code>def combine(elements, k, start, path, with_repetition=False):
+    if len(path) == k:
+        print(path); return
+    for i in range(start, len(elements)):
+        path.append(elements[i])
+        next_start = i if with_repetition else i + 1
+        combine(elements, k, next_start, path, with_repetition)
+        path.pop()</code></pre>
+<div class="box ok"><b>Misollar.</b> 6 serverdan 3 tasini ishga tushirish: C(6,3) = 20. 5 bir xil VM ni 3 bo‘limga: C̄(3,5) = C(7,5) = 21.</div>
+<div class="sum">start = i+1: C. start = i: C̄ (shar va to‘siqlar).</div>
+<details><summary>Savol: C algoritmida start = i deb yozilsa nima bo‘ladi?</summary>U C̄(n,k), ya’ni takroriy guruhlashga aylanadi.</details>
+</section>
+
+<section id="bg">
+<h2>5. Murakkablik (Big-O)</h2>
+<div class="scroll"><table><tr><th>Algoritm</th><th>Vaqt</th><th>Xotira</th></tr>
+<tr><td>Pn, P̄n</td><td>O(n!) juda og‘ir</td><td>O(n) (call stack)</td></tr>
+<tr><td>A(n,k), Ā</td><td>O(n!/(n−k)!) yoki O(nᵏ)</td><td>O(k)</td></tr>
+<tr><td>C(n,k), C̄</td><td>O(C(n,k)) eng yengili</td><td>O(k)</td></tr></table></div>
+<div class="w"><h4>n! qancha vaqt oladi? (1 mlrd amal/s)</h4>
+<label>n = <b id="gnv"></b></label><input type="range" id="gn" min="1" max="25" value="12">
+<div class="bar"><i id="gb"></i></div><div class="m" id="gm"></div></div>
+<div class="w"><h4>Shoxlarni qirqish (pruning)</h4>
+<label>n = <b id="pnv"></b></label><input type="range" id="pn1" min="4" max="12" value="10">
+<label>k = <b id="pkv"></b></label><input type="range" id="pk1" min="1" max="6" value="4">
+<button class="k" id="pb">Tugunlarni sana</button><div class="m" id="pm2"></div></div>
+<div class="box warn"><b>Maslahat.</b> Pn ni n > 15 da chaqirmang: dastur soatlab osilib qoladi. C(n,k) bilan esa n = 100, k = 2 soniyalarda hisoblanadi. Natijalarni ro‘yxatga yig‘masdan <code>yield</code> bilan bittalab chiqaring.</div>
+<div class="sum">formulalar qiymati bir xil bo‘lsa ham, daraxt tugunlari soni (ish hajmi) farq qiladi.</div>
+<details><summary>Savol: P₂₀ ni sekundiga 1 mlrd amal bilan hisoblash qancha vaqt oladi?</summary>20! ≈ 2,4·10¹⁸ amal ≈ 2,4·10⁹ sekund ≈ 77 yil.</details>
+</section>
+
+<section id="it">
+<h2>6. Tayyor kutubxona: itertools</h2>
+<pre><code>import itertools
+els = ['A', 'B', 'C']
+list(itertools.permutations(els))                    # Pn
+list(itertools.permutations(els, 2))                 # A(n,k)
+list(itertools.combinations(els, 2))                 # C(n,k)
+list(itertools.combinations_with_replacement(els, 2))# C̄
+list(itertools.product(els, repeat=2))               # Ā</code></pre>
+<div class="w"><h4>Natijani ko‘ring</h4>
+<select id="is"><option value="A3">permutations(els)</option><option value="A2">permutations(els, 2)</option><option value="C2">combinations(els, 2)</option><option value="Cb2">combinations_with_replacement(els, 2)</option><option value="Ab2">product(els, repeat=2)</option></select>
+<div id="ic"></div><div class="m" id="im"></div></div>
+<div class="sum">bitta qatorli kod ichida ham xuddi shu backtracking ishlaydi.</div>
+</section>
+
+<section id="amal">
+<h2>Amaliyot: 30 ta savol (Kiber-Detektiv)</h2>
+<p>Savolni tanlang, javob haqida o‘ylang, so‘ng yechimni qadam-baqadam oching. Sonli savollarda javobni kiritib tekshirish mumkin.</p>
+<div class="w">
+<select id="tsel"></select>
+<p id="tq" style="margin:8px 0"></p><pre id="tcode" style="display:none"></pre>
+<input type="number" id="tin" placeholder="Javobingiz (sonli savol)"> <button id="tchk">Tekshirish</button><br>
+<button class="k" id="tnx">Keyingi qadam</button><button id="tall">Hammasi</button><button id="trs">Qayta</button>
+<div class="m" id="tfb"></div><ol class="st" id="tst"></ol><div class="big" id="tans"></div></div>
+<details><summary>Barcha javoblar jadvali</summary><div class="scroll"><table><thead><tr><th>#</th><th>Javob</th></tr></thead><tbody id="ttb"></tbody></table></div></details>
+<div class="box warn"><b>PDF bo‘yicha eslatmalar.</b> 30 ta savolning javoblari tekshirildi. Uchta aniqlik:<br>1) 20-savolda “O(1) qo‘shimcha xotira” deyilgan: rekursiv generator uchun u O(k) = O(128) (call stack).<br>2) PDF kodlarida <code>path=[]</code>, <code>used=[]</code> standart qiymatlari Python da xavfli odat (mutable default). 5-darajadagi “tuzatilgan kod” <code>None</code> ishlatadi, shunday yozing.<br>3) 5-uy vazifasida parol uchun <code>random</code> emas, <code>secrets</code> modulini ishlating (kriptografik xavfsiz).</div>
+<details><summary>Uy vazifasi: 5 ta LeetCode/loyiha kodi</summary>
+<p><b>1. LeetCode 46 (Permutations)</b></p><pre><code>def permute(nums):
+    res = []
+    def backtrack(path, used):
+        if len(path) == len(nums):
+            res.append(path[:]); return      # nusxa!
+        for i in range(len(nums)):
+            if used[i]: continue
+            used[i] = True; path.append(nums[i])
+            backtrack(path, used)
+            path.pop(); used[i] = False
+    backtrack([], [False]*len(nums))
+    return res</code></pre>
+<p><b>2. LeetCode 78 (Subsets)</b></p><pre><code>def subsets(nums):
+    res = []
+    def backtrack(start, path):
+        res.append(path[:])
+        for i in range(start, len(nums)):
+            path.append(nums[i])
+            backtrack(i + 1, path)
+            path.pop()
+    backtrack(0, [])
+    return res</code></pre>
+<p><b>3. LeetCode 17 (Phone Number)</b></p><pre><code>def letterCombinations(digits):
+    if not digits: return []
+    phone = {"2":"abc","3":"def","4":"ghi","5":"jkl","6":"mno","7":"pqrs","8":"tuv","9":"wxyz"}
+    res = []
+    def backtrack(index, path):
+        if index == len(digits):
+            res.append("".join(path)); return
+        for ch in phone[digits[index]]:
+            path.append(ch)
+            backtrack(index + 1, path)
+            path.pop()
+    backtrack(0, [])
+    return res</code></pre>
+<p><b>4. LeetCode 39 (Combination Sum)</b></p><pre><code>def combinationSum(candidates, target):
+    res = []
+    def backtrack(start, left, path):
+        if left < 0: return                  # pruning
+        if left == 0:
+            res.append(path[:]); return
+        for i in range(start, len(candidates)):
+            path.append(candidates[i])
+            backtrack(i, left - candidates[i], path)   # takroriy: i
+            path.pop()
+    backtrack(0, target, [])
+    return res</code></pre>
+<p><b>5. Parol generatori (Ā asosida)</b></p><pre><code>import secrets   # random o‘rniga xavfsizroq
+import string
+def generate_password(length=8):
+    upper, digits, symbols = string.ascii_uppercase, string.digits, "!@#$%&*"
+    all_c = string.ascii_lowercase + upper + digits + symbols
+    while True:
+        pwd = "".join(secrets.choice(all_c) for _ in range(length))
+        if (any(c in upper for c in pwd) and any(c in digits for c in pwd)
+                and any(c in symbols for c in pwd)):
+            return pwd</code></pre></details>
+</section>
+
+<section id="yak">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. P̄ algoritmida used massivi o‘rniga nima ishlatiladi?</summary>Counter (chastota xaritasi): qoldiq soni kamaytiriladi va qaytganda tiklanadi.</details>
+<details><summary>2. Guruhlash algoritmida sikl nega start dan boshlanadi?</summary>Tartib ahamiyatsiz: oldingi elementlarga qaytilmaydi, AB va BA bitta sanaladi.</details>
+<details><summary>3. Natijalar ro‘yxatini xotirada saqlamaslik uchun nima ishlatiladi?</summary>Python da <code>yield</code> (generator): xotira O(n!) dan O(n) ga tushadi.</details>
+<details><summary>4. Java da res.add(path) hammasi bo‘sh chiqdi. Nega?</summary>Ro‘yxat manzil (reference) bilan uzatiladi. <code>res.add(new ArrayList&lt;&gt;(path))</code> deb nusxa oling.</details>
+<details><summary>5. Backtracking so‘zining ma’nosi va kuchi?</summary>“Orqaga chekinish”. Kuchi: xatoni ko‘rgan zahoti bir qadam qaytib, yomon variantlarni hisoblamasdan vaqt va xotirani tejashda.</details>
+</section>
+
+<div class="pn"><a href="dars-05.html">← Oldingi dars</a><a href="dars-07.html">Keyingi dars →</a></div>
+</main>
+<script src="common.js?v=3"></script>
+<script>
+function h(tag,cls,txt,par){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const comb=(N,k)=>{if(k<0||k>N)return 0;k=Math.min(k,N-k);let r=1;for(let i=0;i<k;i++)r=r*(N-k+i+1)/(i+1);return Math.round(r)};
+const perm=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};
+const EL=["A","B","C"];
+function expf(x){if(x<1e15)return fm(x);const e=Math.floor(Math.log10(x));return (x/Math.pow(10,e)).toFixed(2)+" × 10^"+e}
+function gen(mode,k,els){const ev=[],n=els.length,used=[],path=[];(function rec(start){if(path.length==k){ev.push({t:"out",p:path.join("")});return}for(let i=(mode=="C"||mode=="Cb")?start:0;i<n;i++){if(mode=="A"&&used[i])continue;path.push(els[i]);used[i]=1;ev.push({t:"push",x:els[i],p:path.slice(),u:used.slice()});rec(mode=="C"?i+1:mode=="Cb"?i:0);path.pop();used[i]=0;ev.push({t:"pop",p:path.slice(),u:used.slice()})}})(0);return ev}
+const formula=(m,k)=>m=="A"?perm(3,k):m=="Ab"?Math.pow(3,k):m=="C"?comb(3,k):comb(3+k-1,k);
+
+/* 1. backtracking stepper */
+let ev=[],ix=0,tm=null,nodes=0,outs=0;
+function brender(p,u,mode){const bp=$("bp");bp.innerHTML="";p.forEach(x=>h("span","c hot",x,bp));if(!p.length)bp.textContent="[ ]";const bu=$("bu");bu.innerHTML="";EL.forEach((x,i)=>h("span","c"+(mode=="A"&&u&&u[i]?" dim":""),x,bu))}
+function breset(){clearInterval(tm);tm=null;$("ba").textContent="Avto";ix=0;nodes=0;outs=0;ev=gen($("bm").value,+$("bk").value,EL);$("bo").innerHTML="";$("bl").textContent="";brender([],[],"");$("bm2").textContent="Natijalar formula: "+formula($("bm").value,+$("bk").value)}
+function bstep(){if(ix>=ev.length){clearInterval(tm);tm=null;$("ba").textContent="Avto";const f=formula($("bm").value,+$("bk").value);$("bm2").innerHTML="Tugadi: "+outs+" ta natija = formula <b>"+f+"</b>. Daraxt tugunlari: "+nodes;return}const e=ev[ix++],mode=$("bm").value;if(e.t=="push"){nodes++;brender(e.p,e.u,mode);$("bl").textContent="path.append('"+e.x+"')  →  rekursiya"}else if(e.t=="pop"){brender(e.p,e.u,mode);$("bl").textContent="path.pop()  →  orqaga qaytdik"}else{outs++;h("span","c pop hot",e.p,$("bo"));$("bl").textContent="len(path) == k  →  natija: "+e.p}$("bm2").textContent="Tugunlar: "+nodes+" · Natijalar: "+outs+" / "+formula(mode,+$("bk").value)}
+$("bs").onclick=bstep;$("br").onclick=breset;$("bm").onchange=$("bk").onchange=breset;
+$("ba").onclick=()=>{if(tm){clearInterval(tm);tm=null;$("ba").textContent="Avto"}else{tm=setInterval(bstep,420);$("ba").textContent="To‘xtat"}};breset();
+
+/* 2. counter anagramma */
+$("wb").onclick=()=>{const w=$("ws").value,cn={};w.split("").forEach(x=>cn[x]=(cn[x]||0)+1);const c=$("wc");c.innerHTML="";Object.keys(cn).forEach(k=>h("span","c hot",k+": "+cn[k],c));let n=0;const first=[];(function r(path){if(path.length==w.length){n++;if(first.length<14)first.push(path);return}for(const k in cn){if(cn[k]>0){cn[k]--;r(path+k);cn[k]++}}})("");const o=$("wo");o.innerHTML="";first.forEach((x,i)=>{const e=h("span","c pop",x,o);e.style.animationDelay=i*0.05+"s"});$("wm").innerHTML="Oddiy P"+w.length+" = "+w.length+"! = "+fm(fact(w.length))+" (takrorlar bilan) · Counter bilan noyob: <b></b>"+(n>14?" (birinchi 14 tasi ko‘rsatildi)":"");count($("wm").querySelector("b"),n,700)};
+
+/* 3. murakkablik */
+function tfmt(s){if(s<1)return "1 sekunddan kam";if(s<60)return fm(s)+" sekund";if(s<3600)return fm(s/60)+" daqiqa";if(s<86400)return fm(s/3600)+" soat";if(s<31557600)return fm(s/86400)+" kun";const y=s/31557600;return y<1e6?fm(y)+" yil":expf(y)+" yil"}
+function wg(){const n=+$("gn").value,v=fact(n);$("gnv").textContent=n;$("gb").style.width=(Math.log10(v)/Math.log10(fact(25))*100)+"%";$("gm").innerHTML=n+"! = "+expf(v)+"<br>Vaqt: <b>"+tfmt(v/1e9)+"</b>"+(n>15?" · XAVFLI":"")}
+$("gn").oninput=wg;wg();
+function cnt(n,k,pr){let c=0;(function r(s,l){c++;if(l==k)return;for(let i=s;i<n;i++){if(pr&&n-i<k-l)break;r(i+1,l+1)}})(0,0);return c}
+function wp(){const n=+$("pn1").value;$("pk1").max=Math.min(n,8);$("pnv").textContent=n;$("pkv").textContent=Math.min(+$("pk1").value,n)}
+$("pn1").oninput=$("pk1").oninput=wp;wp();
+$("pb").onclick=()=>{const n=+$("pn1").value,k=Math.min(+$("pk1").value,n),k2=n-k;$("pm2").innerHTML="C("+n+","+k+") = C("+n+","+k2+") = "+comb(n,k)+" natija<br>k = "+k+": pruningsiz <b id=\"p1\"></b> tugun, pruning bilan <b id=\"p2\"></b><br>k = "+k2+": pruningsiz <b id=\"p3\"></b> tugun, pruning bilan <b id=\"p4\"></b>";count($("p1"),cnt(n,k,0),600);count($("p2"),cnt(n,k,1),600);count($("p3"),cnt(n,k2,0),600);count($("p4"),cnt(n,k2,1),600)};
+
+/* 4. itertools */
+function wi(){const m=$("is").value,mode=m.slice(0,m.length-1),k=+m.slice(-1),o=[];gen(mode,k,EL).forEach(e=>{if(e.t=="out")o.push(e.p)});const c=$("ic");c.innerHTML="";o.forEach((x,i)=>{const e=h("span","c pop",x,c);e.style.animationDelay=i*0.04+"s"});$("im").textContent=o.length+" ta natija"}
+$("is").onchange=wi;wi();
+
+/* masalalar: [daraja, savol, javob, qadamlar[], [son,tol]|null, kod|null] */
+const LV=["Backtracking: DFS + orqaga qaytish (pop)","O‘rinlashtirish: used massivi, sikl 0 dan","Guruhlash: sikl start dan, start = i+1 (yoki i)","Takroriy o‘rin almashtirish: Counter (Hash Map)","Bug hunt: kodni o‘qing va xatoni toping","Big-O: algoritm murakkabligi"];
+const T=[
+[0,"DFS pastga ketaveradi. Backtrack qachon ishga tushadi?","Base case ishlab (savat kerakli uzunlikka yetib) return bo‘lgach, yoki sikldagi variantlar tugagach.",["Shundan keyin oxirgi qadam bekor qilinadi (pop) va keyingi variant sinaladi."]],
+[0,"path.append(x) qildingiz. Rekursiyadan qaytgach qaysi funksiyani chaqirish shart?","path.pop()",["Aks holda eski ma’lumotlar o‘chmay qoladi va ro‘yxat cheksiz kattalashadi."]],
+[0,"N = 4 (P4): Backtracking daraxtining yakuniy barglari soni?","24",["Har bir barg bitta to‘liq o‘rin almashtirish.","4! = 4·3·2·1 = 24"],[24,0.5]],
+[0,"Kombinatorik generatorlarda rekursiyani to‘xtatuvchi asosiy shart?","if len(path) == k:",["Savatdagi elementlar kerakli uzunlikka yetishi (Base case)."]],
+[0,"Vaqt O(n!), xotira esa O(n) bo‘lishi nima evaziga?","Call stack va bitta path massivi hisobiga.",["Barcha n! variantni xotirada ushlamaymiz: generator (yield) bilan bittalab chiqaramiz."]],
+[1,"used massivining asosiy vazifasi nima?","Element oldingi qadamlarda olinganini tekshirish va qayta ishlatmaslik.",["Takrorlanishning oldini oladi."]],
+[1,"used[i] = True qilinmasa A yoki Ā ga aylanadi?","Ā (takroriy o‘rinlashtirish).",["Element doim qayta olinadi: nᵏ ta usul."]],
+[1,"Ichki sikl doim 0 dan boshlanadi. Bu qaysi shartni ta’minlaydi?","Tartib muhimligini.",["“A” ni olgandan keyin ham qidiruv boshidan boshlanadi, shuning uchun A-B va B-A alohida sanaladi."]],
+[1,"Java da nega yangi ro‘yxat uzatmay, bitta ArrayList ni o‘zgartirib (mutate) yuramiz?","Xotira (RAM) va vaqtni tejash uchun.",["Har safar yangi obyekt yaratish Garbage Collection yukini oshiradi."]],
+[1,"Parol qulfini buzish (brute-force) algoritmida used ishlatasizmi?","Yo‘q.",["Parolda belgilar takrorlanishi mumkin (masalan 1111): bu Ā(n,k)."]],
+[2,"Cnk da sikl 0 dan emas, start dan boshlanadi. Nega?","Tartib ahamiyatsizligini ta’minlash uchun.",["Algoritm doim oldinga yuradi, oldingi elementlarga qaytmaydi (AB va BA bitta sanaladi)."]],
+[2,"start = i + 1 qanday vazifani bajaradi?","Olingan elementdan keyingisiga o‘tadi.",["Element bir marta ishlatilishini, takrorlanmaslikni ta’minlaydi."]],
+[2,"Cnk algoritmida start = i deb yozilsa qaysi formulaga aylanadi?","C̄(n,k) (takroriy guruhlash, shar va to‘siqlar).",["Bitta elementni yana tanlash imkoni ochiladi."]],
+[2,"Guruhlash O‘rinlashtirishga qaraganda necha marta kam operatsiya bajaradi?","k! marta.",["C(n,k) = A(n,k) / k!: ortiqcha o‘rin almashishlar kesib tashlanadi."]],
+[2,"100 serverdan 3 ta tanlash: P100, A(100,3), C(100,3) dan qaysi biri eng tez?","C(100,3)",["A(100,3) = 100·99·98 = 970 200","C(100,3) = 970 200 / 6 = 161 700","P100 ≈ 9,3·10¹⁵⁷ (hisoblab bo‘lmaydi)","Eng kam variant: C(100,3)."]],
+[3,"“AAB” ni oddiy Pn (takrorlanmas) algoritmiga bersak, “AAB” necha marta chiqadi?","2",["Algoritm ikkita A ni har xil indeksli harf deb hisoblaydi: A₁A₂B va A₂A₁B."],[2,0.5]],
+[3,"“AAB” uchun qanday Counter (HashMap) yasaladi?","{'A': 2, 'B': 1}",["Kalit: harf, qiymat: qolgan soni."]],
+[3,"HashMap bilan ishlaganda used massivi ishlatilmaydi. Uning o‘rnini nima bosadi?","Qiymatni kamaytirish va oshirish (counter[key] -= 1 / += 1).",["count − 1 bilan rekursiyaga berish elementning band qilinganini bildiradi."]],
+[3,"HashMap ichida qachon continue (o‘tkazib yuborish) bo‘ladi?","Kalitning qolgan soni 0 ga teng yoki undan kichik bo‘lsa.",["Bu harfdan zaxirada qolmagan."]],
+[3,"128 bitli (0/1) kalitlarni sinashda qaysi algoritm eng kam xotira yeydi?","Ā(2,128) generator algoritmi.",["Natijalar bitta massivga yig‘ilmaydi, bittalab chiqariladi.","Aniqlik: qo‘shimcha xotira O(k) = O(128) (call stack), PDF dagi “O(1)” biroz soddalashtirilgan."]],
+[4,"Bug hunt: bu kod nima qiladi?","RecursionError (maximum recursion depth exceeded) bilan qulaydi.",["Base case yo‘q, shuning uchun rekursiya cheksiz davom etadi."],null,"def get_perms(elements, path):\n    for i in range(len(elements)):\n        path.append(elements[i])\n        get_perms(elements, path)\n        path.pop()"],
+[4,"Yuqoridagi kodga nima yetishmayapti?","Base case (to‘xtash sharti) va used tekshiruvi.",["if len(path) == k: print(path); return","if used[i]: continue (takrorlanmas uchun)."]],
+[4,"Cnk kodida for i in range(0, len(elements)) deb yozilgan. U nimaga aylanadi?","O‘rinlashtirish A yoki Ā ga.",["Sikl doim 0 dan boshlansa, oldingi elementlarga qaytadi.","To‘g‘risi: range(start, len(elements))."]],
+[4,"Java: res.add(current_path) qildik, oxirida res ichi bo‘sh ro‘yxatlarga to‘ldi. Nega?","Java ro‘yxatni manzil (reference) orqali uzatadi.",["current_path tozalanganda res dagi hammasi ham tozalanadi.","To‘g‘ri: res.add(new ArrayList<>(current_path))."]],
+[4,"Katta n da RAM xatosini oldini olish uchun return path_list o‘rniga qaysi kalit so‘z?","yield",["Generator xotirani O(n!) dan O(n) ga tushiradi."]],
+[5,"N = 20 kishini qatorga terish (P20), sekundiga 1 mlrd amal: qancha vaqt (yil)?","≈ 77 yil",["20! ≈ 2,43·10¹⁸","2,43·10¹⁸ / 10⁹ ≈ 2,43·10⁹ sekund","2,43·10⁹ / 31 557 600 ≈ 77 yil"],[77,1]],
+[5,"C(10,4) va C(10,6) aniq bir xil vaqt oladimi?","Yo‘q: C(10,6) ko‘proq ishlaydi.",["Natija bir xil (210), lekin DFS daraxti k = 6 da chuqurroq.","Pruningsiz tugunlar: k = 4 da 386, k = 6 da 848 (yuqoridagi vidjetda tekshiring)."]],
+[5,"Guruhlash algoritmidagi “shoxlarni qirqish” (pruning) nimani bildiradi?","Yaroqsiz yo‘nalishlardan pastga tushmasdan darhol orqaga qaytishni.",["Masalan elementlar yetarli qolmaganda. Bu ish vaqtini keskin qisqartiradi."]],
+[5,"Takroriy kombinatsiyalar kerak bo‘lmasa, itertools bilan bitta qatorda qanday yoziladi?","from itertools import combinations, permutations",["Masalan: list(combinations(elements, 2))"]],
+[5,"“Backtracking” so‘zining tarjimasi va algoritmning kuchi?","“Orqaga chekinish/qaytish”.",["Kuchi: xatoni ko‘rgan zahoti bir qadam qaytib, yomon variantlarni hisoblamasdan vaqt va xotirani tejash."]]];
+let cur=0,sx=0;
+(function(){const sel=$("tsel");let g=-1,og;T.forEach((t,i)=>{if(t[0]!=g){g=t[0];og=h("optgroup",0,null,sel);og.label=(g+1)+"-level"}const o=h("option",0,(i+1)+". "+t[1],og);o.value=i;const r=h("tr",0,null,$("ttb"));h("td",0,i+1,r);h("td",0,t[2],r)})})();
+function tload(i){cur=i;sx=0;$("tq").textContent=T[i][1];const cd=$("tcode");cd.style.display=T[i][5]?"block":"none";cd.textContent=T[i][5]||"";$("tst").innerHTML="";$("tans").textContent="";$("tfb").textContent="";$("tin").value=""}
+function steps(i){return [LV[T[i][0]]].concat(T[i][3])}
+function tnext(){const s=steps(cur);if(sx>=s.length)return;h("li","pop",s[sx],$("tst"));sx++;if(sx==s.length)$("tans").textContent="Javob: "+T[cur][2]}
+$("tsel").onchange=()=>tload(+$("tsel").value);
+$("tnx").onclick=tnext;$("tall").onclick=()=>{while(sx<steps(cur).length)tnext()};$("trs").onclick=()=>tload(cur);
+$("tchk").onclick=()=>{const t=T[cur];if(!t[4]){$("tfb").textContent="Bu savol matnli: qadamlarni oching.";$("tfb").style.color="var(--acc)";return}const v=$("tin").value;if(v==="")return;const ok=Math.abs(+v-t[4][0])<=t[4][1];$("tfb").textContent=ok?"To‘g‘ri! Yechimni ko‘ring.":"Hali emas. Qadamlarni birma-bir oching.";$("tfb").style.color=ok?"var(--ok)":"var(--acc)";if(ok)while(sx<steps(cur).length)tnext()};
+tload(0);
+</script>
+</body>
+</html>
