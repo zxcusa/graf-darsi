@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5-dars: Paskal uchburchagi va Nyuton binomi</title>
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.c.dim{opacity:.2;text-decoration:line-through}.c.hot{transform:scale(1.06)}
+.big{font-size:1.6rem;font-weight:800;color:var(--ok)}.m b{color:var(--pri)}
+ol.st{text-align:left;padding-left:22px}ol.st li{margin:5px 0}
+input[type=number]{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--bg);color:var(--fg);max-width:100%}
+input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
+.sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
+.pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+nav{padding-left:132px}
+.pt{overflow-x:auto;text-align:center}.pt .c{min-width:0;padding:4px 7px;margin:2px;font-size:.85rem;cursor:pointer}.pt .row{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><h1>5-dars. Paskal uchburchagi va Nyuton binomi</h1><p>Kombinatorikaning vizual naqshlari · Axmedov D.M., Tashkent International University</p></header>
+<nav><a href="#kir">Kirish</a><a href="#pas">Paskal</a><a href="#fib">Fibonachchi</a><a href="#nyu">Nyuton</a><a href="#xos">Xossalar</a><a href="#yol">Yo‘llar</a><a href="#amal">Amaliyot</a><a href="#yak">Savollar</a></nav>
+<main>
+
+<section id="kir">
+<h2>1. Nega yangi naqshlar kerak?</h2>
+<p>C(n,k) ni faktorial bilan hisoblash IT da xotirani to‘ldirib yuborishi mumkin (faktorial overflow). Bugun katta sonlarni <b>faktorialsiz</b>, faqat qo‘shish va naqshlar orqali topamiz. Uch masalani oxirida yechamiz:</p>
+<div class="box"><b>1.</b> 10 qavatli zinapoya, har qadamda 1 yoki 2 qavat: necha usul?<br><b>2.</b> 6 modul, aynan 4 tasi to‘g‘ri, 2 tasi xato: necha stsenariy?<br><b>3.</b> Robot (0,0) dan (4,3) ga faqat O‘ngga/Tepaga: eng qisqa yo‘llar soni?</div>
+<details><summary>Javoblar (oxirida isbotlanadi)</summary>1) 89, 2) 15, 3) 35.</details>
+</section>
+
+<section id="pas">
+<h2>2. Paskal uchburchagi</h2>
+<p>Uchburchakning barcha sonlari C(n,k). Har bir son tepasidagi ikkita son yig‘indisiga teng:</p>
+<div class="f">C(n,k) = C(n−1,k−1) + C(n−1,k)</div>
+<div class="w pt"><h4>Uchburchakni quramiz (sonni bosing)</h4>
+<label>Qatorlar soni: <b id="prv"></b></label><input type="range" id="pr" min="2" max="8" value="6">
+<div id="pbox"></div><div class="m" id="pm"></div></div>
+<div class="sum">har bir son tepasidagi ikkitasining yig‘indisi: ko‘paytirmasdan, faqat qo‘shib.</div>
+<details><summary>Savol: C(6,2)+C(6,3) nimaga teng?</summary>Paskal qoidasi bo‘yicha C(7,3) = 35.</details>
+</section>
+
+<section id="fib">
+<h2>3. Fibonachchi sonlari</h2>
+<p>Paskal uchburchagini to‘g‘ri burchakli qilib chizib, qiyalik bo‘ylab qo‘shsak, 1, 1, 2, 3, 5, 8, 13… chiqadi (1+3+1 = 5, 1+4+3 = 8).</p>
+<div class="box ok"><b>Server zinapoyasi.</b> N-qavatga yo (N−1)-qavatdan +1, yoki (N−2)-qavatdan +2 qadam bilan kelinadi: Usullar(N) = Usullar(N−1) + Usullar(N−2). Bu Fibonachchi qoidasi.</div>
+<div class="w"><h4>Zinapoya animatsiyasi</h4>
+<label>Qavatlar: <b id="fnv"></b></label><input type="range" id="fn" min="2" max="12" value="10">
+<button class="k" id="fb">Hisobla</button><div id="fc"></div><div class="m" id="fm1"></div></div>
+<div class="box warn"><b>Belgilash.</b> Bu darsda F₁ = F₂ = 1 deb olinadi. N qavatga chiqish usullari = F(N+1).</div>
+<div class="sum">N-qavatga usullar soni Fibonachchi qatorining (N+1)-hadiga teng.</div>
+<details><summary>Savol: 10-qavatga necha usul bilan chiqiladi?</summary>F(11) = 89 (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89).</details>
+</section>
+
+<section id="nyu">
+<h2>4. Nyuton binomi</h2>
+<div class="f">(a+b)ⁿ = C(n,0)aⁿ + C(n,1)aⁿ⁻¹b + … + C(n,n)bⁿ</div>
+<p>Koeffitsiyentlar Paskalning n-qatoridan olinadi. Masalan (a+b)³ = 1a³ + 3a²b + 3ab² + 1b³.</p>
+<div class="box ok"><b>IT talqini.</b> a = muvaffaqiyat (T), b = xato (X). 6 modulda aynan 4 T va 2 X: T⁴X² koeffitsiyenti C(6,4) = <b>15</b> stsenariy.</div>
+<div class="w"><h4>Yoyilmani ochamiz (hadni bosing)</h4>
+<label>Daraja n = <b id="nnv"></b></label><input type="range" id="nn" min="1" max="8" value="4">
+<div id="nc"></div><div class="m" id="nm"></div></div>
+<div class="sum">(a+b)ⁿ da n+1 ta had bor, koeffitsiyentlar yig‘indisi 2ⁿ.</div>
+<details><summary>Savol: (a+b)⁶ da a⁴b² ning koeffitsiyenti?</summary>C(6,2) = 15.</details>
+</section>
+
+<section id="xos">
+<h2>5. Binomial koeffitsiyentlar xossalari</h2>
+<dl><dt>Simmetriya</dt><dd>C(n,k) = C(n,n−k). 100 dan 2 tasini olish = 98 tasini qoldirish.</dd>
+<dt>Yig‘indi</dt><dd>C(n,0)+…+C(n,n) = 2ⁿ (subnet maskalari uchun qulay).</dd>
+<dt>Paskal qoidasi</dt><dd>C(n,k) = C(n−1,k−1) + C(n−1,k).</dd></dl>
+<div class="w"><h4>Kalkulyator</h4>
+<label>n = <b id="xnv"></b></label><input type="range" id="xn" min="1" max="20" value="10">
+<label>k = <b id="xkv"></b></label><input type="range" id="xk" min="0" max="10" value="4">
+<div class="m">C(n,k) = <b id="x1"></b> · C(n,n−k) = <b id="x2"></b> · 2ⁿ = <b id="x3"></b></div></div>
+<div class="sum">simmetriya va 2ⁿ yordamida faktorialni ochmasdan hisoblash mumkin.</div>
+<details><summary>Savol: 50 jadvaldan 48 tasini zaxiralash usullari?</summary>C(50,48) = C(50,2) = 50·49/2 = 1 225.</details>
+</section>
+
+<section id="yol">
+<h2>6. Marshrutizator: to‘r bo‘ylab yo‘llar</h2>
+<p>(0,0) dan (m,n) ga faqat O‘ngga va Tepaga: jami m+n qadam, shundan n tasi “Tepa”. Demak yo‘llar soni <b>C(m+n, m)</b>. Har tugundagi son Paskal uchburchagining soni bilan bir xil.</p>
+<div class="w"><h4>Yo‘llarni sanash</h4>
+<label>O‘ngga m = <b id="gmv"></b></label><input type="range" id="gm" min="1" max="5" value="4">
+<label>Tepaga n = <b id="gnv"></b></label><input type="range" id="gn" min="1" max="4" value="3">
+<button class="k" id="gb">Sanat</button><svg id="gsv" viewBox="0 0 340 160" width="100%"></svg><div class="m" id="gmm"></div></div>
+<div class="sum">har tugunga yo‘llar soni = chap va pastki tugundagi sonlar yig‘indisi.</div>
+<details><summary>Savol: (0,0) dan (4,4) gacha yo‘llar?</summary>C(8,4) = 70.</details>
+<pre><code>import math
+math.comb(7, 3)       # 35 ta yo‘l (4,3) gacha
+2 ** 6                # (a+b)^6 koeffitsiyentlari yig‘indisi = 64</code></pre>
+</section>
+
+<section id="amal">
+<h2>Amaliyot: animatsion masalalar</h2>
+<p>Masalani tanlang, javobingizni kiriting, so‘ng yechimni qadam-baqadam oching.</p>
+<div class="w">
+<select id="tsel"></select>
+<p id="tq" style="margin:8px 0"></p>
+<div><span class="c" id="kC">C(n,k)</span><span class="c" id="kF">F(n)</span><span class="c" id="kP">2ⁿ</span><span class="c" id="kM">×</span></div>
+<input type="number" id="tin" placeholder="Javobingiz"> <button id="tchk">Tekshirish</button><br>
+<button class="k" id="tnx">Keyingi qadam</button><button id="tall">Hammasi</button><button id="trs">Qayta</button>
+<div class="m" id="tfb"></div><ol class="st" id="tst"></ol><div class="big" id="tans"></div></div>
+<details><summary>Barcha javoblar jadvali</summary><div class="scroll"><table><thead><tr><th>#</th><th>Ifoda</th><th>Javob</th></tr></thead><tbody id="ttb"></tbody></table></div></details>
+<div class="box warn"><b>Eslatma.</b> PDF dagi 45 ta masala va ma’ruzadagi 13 ta masala qayta hisoblandi, xato topilmadi. Faqat 8-masalada (Scrum): sof Fibonachchi bo‘yicha 13 dan keyin 21 keladi, haqiqiy Planning Poker kartalarida esa 20 ishlatiladi.</div>
+</section>
+
+<section id="yak">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. Paskalning 4-qatori yig‘indisi (C(4,0)+…+C(4,4))?</summary>2⁴ = 16.</details>
+<details><summary>2. (a+b)⁵ yoyilmasida nechta had?</summary>6 ta.</details>
+<details><summary>3. F₈ = 21, F₉ = 34 bo‘lsa, F₁₀ nechaga teng?</summary>21 + 34 = 55.</details>
+<details><summary>4. C(7,2) simmetriya bo‘yicha qaysi songa teng?</summary>C(7,5) = 21.</details>
+<details><summary>5. Paskal qoidasini yozing.</summary>C(n,k) = C(n−1,k−1) + C(n−1,k).</details>
+</section>
+
+<div class="pn"><a href="dars-04.html">← Oldingi dars</a><a href="dars-06.html">Keyingi dars →</a></div>
+</main>
+<script src="common.js?v=3"></script>
+<script>
+function h(tag,cls,txt,par){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const comb=(N,k)=>{if(k<0||k>N)return 0;k=Math.min(k,N-k);let r=1;for(let i=0;i<k;i++)r=r*(N-k+i+1)/(i+1);return Math.round(r)};
+const fib=n=>{let a=1,b=1;for(let i=3;i<=n;i++){const t=a+b;a=b;b=t}return b};
+
+/* 1. Paskal */
+function w1(){const n=+$("pr").value,box=$("pbox"),E={};$("prv").textContent=n;box.innerHTML="";$("pm").textContent="Sonni bosing: u qayerdan chiqqanini ko‘rasiz";
+for(let r=0;r<n;r++){const row=h("div","row",null,box);for(let k=0;k<=r;k++){const e=h("span","c pop",comb(r,k),row);e.style.animationDelay=r*0.12+"s";E[r+","+k]=e;e.onclick=()=>{Object.keys(E).forEach(x=>E[x].classList.remove("hot"));e.classList.add("hot");const a=E[(r-1)+","+(k-1)],b=E[(r-1)+","+k];if(a)a.classList.add("hot");if(b)b.classList.add("hot");$("pm").textContent=a&&b?comb(r,k)+" = "+comb(r-1,k-1)+" + "+comb(r-1,k):"chekka: har doim 1"}}}}
+$("pr").oninput=w1;w1();
+
+/* 2. zinapoya */
+let t2=[];
+$("fn").oninput=()=>{$("fnv").textContent=$("fn").value};$("fnv").textContent=10;
+$("fb").onclick=()=>{t2.forEach(clearTimeout);t2=[];const n=+$("fn").value,c=$("fc"),w=[1,1];c.innerHTML="";$("fm1").textContent="";for(let i=2;i<=n;i++)w[i]=w[i-1]+w[i-2];for(let i=1;i<=n;i++)t2.push(setTimeout(()=>{h("span","c pop hot",i+": "+w[i],c);$("fm1").innerHTML=i+"-qavat: "+(i>1?w[i-1]+" + "+w[i-2]+" = ":"")+"<b></b>";count($("fm1").querySelector("b"),w[i],250)},i*350))};
+
+/* 3. Nyuton */
+function w3(){const n=+$("nn").value,c=$("nc");$("nnv").textContent=n;c.innerHTML="";let s=0;for(let k=0;k<=n;k++){const v=comb(n,k),pa=n-k==0?"":(n-k==1?"a":"a^"+(n-k)),pb=k==0?"":(k==1?"b":"b^"+k),t=(v>1?v:"")+pa+pb||"1";if(k){const p=h("span",null," + ",c);p.style.opacity=.5}const e=h("span","c pop",t,c);e.style.animationDelay=k*0.12+"s";e.onclick=()=>{[].forEach.call(c.querySelectorAll(".c"),x=>x.classList.remove("hot"));e.classList.add("hot");$("nm").textContent="Koeffitsiyent C("+n+","+k+") = "+v+" (n modulda "+k+" ta xato: "+v+" stsenariy)"};s+=v}$("nm").innerHTML=(n+1)+" ta had · koeffitsiyentlar yig‘indisi 2^"+n+" = <b></b>";count($("nm").querySelector("b"),s,500)}
+$("nn").oninput=w3;w3();
+
+/* 4. xossalar */
+function w4(){const n=+$("xn").value;$("xk").max=n;const k=Math.min(+$("xk").value,n);$("xnv").textContent=n;$("xkv").textContent=k;count($("x1"),comb(n,k),400);count($("x2"),comb(n,n-k),400);count($("x3"),Math.pow(2,n),400)}
+$("xn").oninput=$("xk").oninput=w4;w4();
+
+/* 5. to'r */
+function w5(){const m=+$("gm").value,n=+$("gn").value,s=$("gsv");$("gmv").textContent=m;$("gnv").textContent=n;s.innerHTML="";$("gmm").textContent="";const dx=Math.min(56,300/m),dy=40,H=40+n*dy;s.setAttribute("viewBox","0 0 340 "+H);const X=i=>20+i*dx,Y=j=>H-20-j*dy;
+for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){const d=(i+j)*0.25;if(i<m)mk("line",{x1:X(i),y1:Y(j),x2:X(i+1),y2:Y(j),class:"ln",style:"animation-delay:"+d+"s"},s);if(j<n)mk("line",{x1:X(i),y1:Y(j),x2:X(i),y2:Y(j+1),class:"ln",style:"animation-delay:"+d+"s"},s)}
+for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){const d=(i+j)*0.25+0.3;mk("circle",{cx:X(i),cy:Y(j),r:15,class:"nd pop",style:"animation-delay:"+d+"s"},s);mk("text",{x:X(i),y:Y(j)+5,class:"tx pop",style:"animation-delay:"+d+"s"},s).textContent=comb(i+j,i)}
+$("gmm").innerHTML="C("+(m+n)+","+m+") = <b></b> ta eng qisqa yo‘l";count($("gmm").querySelector("b"),comb(m+n,m),(m+n)*250+400)}
+$("gb").onclick=w5;$("gm").oninput=$("gn").oninput=()=>{$("gmv").textContent=$("gm").value;$("gnv").textContent=$("gn").value;$("gsv").innerHTML="";$("gmm").textContent=""};$("gmv").textContent=4;$("gnv").textContent=3;
+
+/* masalalar */
+const LV=["Paskal xossalari: qo‘shish, 2ⁿ, simmetriya","Fibonachchi: F(n) = F(n−1) + F(n−2), F₁ = F₂ = 1","Nyuton binomi: (a+b)ⁿ koeffitsiyentlari = C(n,k)","Simmetriya va 2ⁿ: faktorialni ochma","Yo‘llar: m ta O‘ng + n ta Tepa = C(m+n, m)","Boss: to‘siq, shartli Fibonachchi, ozod had","Uyga vazifa, 1-blok","Uyga vazifa, 2-blok","Uyga vazifa, 3-blok"];
+// [daraja, matn, ifoda|null, izoh, matnli javob]
+const T=[
+[-1,"10 qavatli zinapoya, har qadamda 1 yoki 2 qavat: 10-qavatga necha usul?","F(11)","Usullar(N) = Usullar(N−1) + Usullar(N−2), ya’ni F(N+1)."],
+[-1,"6 modul, aynan 4 tasi to‘g‘ri (T), 2 tasi xato (X): stsenariylar soni?","C(6,4)","T⁴X² koeffitsiyenti."],
+[-1,"Robot (0,0) dan (4,3) ga faqat O‘ngga/Tepaga: eng qisqa yo‘llar?","C(7,3)","4+3 = 7 qadam, shundan 3 tasi Tepa."],
+[-1,"(x+y)⁴ yoyilmasini Paskal uchburchagidan yozing",null,"Paskalning 4-qatori: 1, 4, 6, 4, 1.","x⁴ + 4x³y + 6x²y² + 4xy³ + y⁴"],
+[-1,"Simmetriyadan foydalanib C(100,98) ni hisoblang","C(100,98)","C(100,98) = C(100,2) = 100·99/2."],
+[-1,"Paskal uchburchagining 5-qatorini yozing",null,"Har bir son tepasidagi ikkitasining yig‘indisi.","1, 5, 10, 10, 5, 1"],
+[-1,"(a+b)⁶ yoyilmasida a⁴b² ning koeffitsiyenti","C(6,2)","a⁴b² da b ning darajasi 2, demak C(6,2)."],
+[-1,"Fibonachchi qatorining 7-hadi F₇","F(7)"],
+[-1,"C(7,3) ni faktorialsiz, Paskal qoidasi bilan toping","C(6,2)+C(6,3)","C(7,3) = C(6,2) + C(6,3)."],
+[-1,"(2x+y)³ yoyilmasidagi eng birinchi had",null,"Birinchi had: C(3,0)·(2x)³·y⁰ = 1·8x³.","8x³"],
+[-1,"Qaysi n-qator uchun Paskal uchburchagi elementlari yig‘indisi 64?","6","Yig‘indi 2ⁿ = 64 ⇒ n = 6."],
+[-1,"(x+y)⁸ yoyilmasining markaziy hadi koeffitsiyenti","C(8,4)","Markaziy had k = 4."],
+[-1,"C(n,n) + C(n,1) ni soddalashtiring",null,"C(n,n) = 1, C(n,1) = n.","n + 1"],
+[0,"C(6,2)+C(6,3) ni bitta kombinatsiyaga keltiring","C(7,3)","Paskal qoidasi: C(n−1,k−1) + C(n−1,k) = C(n,k), demak C(7,3)."],
+[0,"Paskalning 5-qatori elementlari yig‘indisi","POW(2,5)","Har qanday n-qator yig‘indisi 2ⁿ."],
+[0,"Har bir qatorning birinchi va oxirgi elementi nimaga teng?","1","C(n,0) = C(n,n) = 1: hech narsa yoki hammasini tanlash 1 usul."],
+[0,"Paskalning 100-qatorining 2-elementi C(100,1)","C(100,1)","Har qatorning 2-elementi qator raqamiga teng."],
+[0,"C(10,4) = C(10,x) bo‘lishi uchun x nechaga teng?","6","Simmetriya: C(n,k) = C(n,n−k), 10 − 4 = 6."],
+[1,"8 qavatli zanjir, har qadamda 1 yoki 2 qavat: eng tepaga necha usul?","F(9)","8 qavat = F(8+1)."],
+[1,"F₅ = 5, F₆ = 8 bo‘lsa, F₈ nechaga teng?","F(8)","F₇ = 5 + 8 = 13, F₈ = 8 + 13 = 21."],
+[1,"Scrum bahosi: 13 balldan keyingi Fibonachchi soni","F(8)","13 = F₇, keyingisi F₈ = 8 + 13."],
+[1,"Daraxt shoxlari Fibonachchi bo‘yicha o‘sadi: 10-bosqichda nechta shox?","F(10)"],
+[1,"Nega Fₙ = Fₙ₋₁ + Fₙ₋₂ dinamik dasturlashning asosiy namunasi?",null,"Katta masala kichik masalalar natijalari yig‘indisi bo‘ladi.","Kichik natijalar xotiradan olinib qayta qo‘shiladi (memoization)."],
+[2,"(x+y)⁷ yoyilmasida nechta had bor?","7+1","n darajali binomda n + 1 ta had bo‘ladi."],
+[2,"(a+b)⁴ ni Paskal koeffitsiyentlari bilan yozing",null,"4-qator: 1, 4, 6, 4, 1.","a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴"],
+[2,"5 so‘rov, aynan 3 tasi M (muvaffaqiyat) va 2 tasi X (xato)","C(5,3)","M³X² ning koeffitsiyenti."],
+[2,"(a+b)⁶ yoyilmasidagi barcha koeffitsiyentlar yig‘indisi","POW(2,6)"],
+[2,"(2x+y)³ formulasida birinchi had koeffitsiyenti","C(3,0)*POW(2,3)","Birinchi had 1·8x³ = 8x³."],
+[3,"50 jadvaldan 48 tasini zaxiralash usullari","C(50,48)","Simmetriya: C(50,48) = C(50,2) = 50·49/2."],
+[3,"C(15,0) + C(15,1) + … + C(15,15) yig‘indisi","POW(2,15)"],
+[3,"(x−y)⁵ yoyilmasida ishoralar ketma-ketligi",null,"y ning toq darajalarida minus.","+ − + − + −"],
+[3,"8 bitli kalit (0 va 1): kalitlar makoni quvvati","POW(2,8)","C(8,0)+C(8,1)+…+C(8,8) = 2⁸."],
+[3,"Paskal qatorlarida sonlar chapdan markazga qarab qanday o‘zgaradi?",null,"Ular ortib, markazda eng katta bo‘ladi, so‘ng kamayadi.","Qo‘ng‘iroq shakli: normal (Gauss) taqsimotni eslatadi"],
+[4,"Robot (0,0) dan (3,2) ga: jami yo‘llar","C(5,2)","3+2 = 5 qadam, shundan 2 tasi Tepa."],
+[4,"(0,0) dan (5,5) ga borishda jami nechta qadam bosiladi?","5+5","Hech qaysi yo‘l bundan qisqa bo‘lmaydi."],
+[4,"(m,n) to‘rda eng qisqa yo‘llar soni qaysi formula bilan topiladi?",null,"Jami m+n qadam, shundan m tasini “O‘ng” deb tanlaymiz.","C(m+n, m)"],
+[4,"(0,0) dan (4,4) gacha yo‘llar soni","C(8,4)"],
+[4,"Nega yo‘llar to‘plami binomial koeffitsiyentlarga tushadi?",null,"Qaysi qadamlarda “Tepa” yurishini tanlaymiz, tartib yo‘q.","Tanlash tartibsiz bo‘lgani uchun C(n,k)"],
+[5,"(0,0) dan (4,4) ga, (2,2) da virus: xavfsiz yo‘llar","C(8,4)-C(4,2)*C(4,2)","(2,2) orqali o‘tadiganlar: C(4,2)·C(4,2). Ularni umumiy sondan ayiramiz."],
+[5,"12-qavatga chiqish, 5-qavat singan (1 yoki 2 qadam)","F(5)*1*F(7)","4-qavatgacha F₅ = 5 usul, undan 6-qavatga 1 usul (sakrash), 6 dan 12 gacha F₇ = 13 usul."],
+[5,"(x²+1/x)⁶ yoyilmasida x ga bog‘liq bo‘lmagan had","C(6,4)","Umumiy had x^(12−3k). 12 − 3k = 0 ⇒ k = 4."],
+[5,"C(n,1)+2C(n,2)+…: k·C(n,k) larning yig‘indisi (k=1..n)",null,"Bu qoida: yig‘indi n·2ⁿ⁻¹.","n · 2ⁿ⁻¹"],
+[5,"Paskal uchburchagini dasturlash vaqt murakkabligi nega O(n²)?",null,"Tashqi sikl n qator, ichki sikl qatordagi elementlar.","N × N = O(n²)"],
+[6,"100 serverdan 99 tasiga ping yuborish usullari","C(100,99)","Simmetriya: C(100,99) = C(100,1)."],
+[6,"6 bitli log yozuvining kombinatsiyalari","POW(2,6)"],
+[6,"7-darajali papkaga 1 yoki 2 papkalab kirish: yo‘llar","F(8)"],
+[6,"8 bir xil Warning xatosini 3 dasturchiga taqsimlash","C(10,8)","Shar va to‘siqlar: C̄(3,8) = C(10,8) = C(10,2)."],
+[6,"Paskalning 6-qatori elementlari yig‘indisi","POW(2,6)"],
+[7,"4 xonali juft PIN (0,2,4,6,8), takrorlanishi mumkin","POW(5,4)"],
+[7,"PYTHON so‘zining anagrammalari","FA(6)","Harflar har xil: P6 = 6!."],
+[7,"JAVA so‘zining anagrammalari (A 2 marta)","FA(4)/FA(2)","P̄4(2) = 4!/2!."],
+[7,"7 kabel: 2 qizil, 3 ko‘k, 2 oq","FA(7)/FA(2)/FA(3)/FA(2)","P̄7(2,3,2) = 7!/(2!·3!·2!)."],
+[7,"IP maskasi uchun 8 bitga 0 va 1 joylash","POW(2,8)"],
+[8,"Robot (0,0) dan (5,2) ga: eng qisqa yo‘llar","C(7,2)"],
+[8,"4 blok: aynan 2 tasi T, 2 tasi X","C(4,2)"],
+[8,"5 bir xil litsenziya 4 bo‘limga, Kiberxavfsizlik 1 tasini oldindan oldi","C(7,4)","Qolgan k = 4, n = 4: C̄(4,4) = C(7,4) = C(7,3)."],
+[8,"(a+b)⁴ dagi eng katta koeffitsiyent","C(4,2)","4-qator: 1, 4, 6, 4, 1."],
+[8,"Faqat 2 ta A va 3 ta B dan 5 harfli so‘zlar","C(5,2)","P̄5(2,3) = 5!/(2!·3!) = C(5,2)."]];
+function parse(e){const tk=e.match(/(?:FA|POW|C|F)\([\d,]+\)|\d+|[*\/+-]/g),terms=[],ops=[];tk.forEach(t=>{if(t.length==1&&"*/+-".indexOf(t)>=0)ops.push(t);else terms.push(t)});return{terms:terms,ops:ops}}
+function tv(t){const m=t.match(/^(FA|POW|C|F)\(([\d,]+)\)$/);if(!m)return{v:+t,lab:null};const a=m[2].split(",").map(Number);if(m[1]=="C"){const v=comb(a[0],a[1]);return{v:v,k:"C",lab:"C("+a[0]+","+a[1]+")"+(a[1]>a[0]-a[1]?" = C("+a[0]+","+(a[0]-a[1])+")":"")+" = "+fm(v)}}if(m[1]=="F"){const s=[];for(let i=1;i<=Math.min(a[0],12);i++)s.push(fib(i));return{v:fib(a[0]),k:"F",lab:"F"+a[0]+" = "+fm(fib(a[0]))+" ("+s.join(", ")+")"}}if(m[1]=="POW"){const v=Math.pow(a[0],a[1]);return{v:v,k:"P",lab:a[0]+"^"+a[1]+" = "+fm(v)}}return{v:fact(a[0]),k:null,lab:a[0]+"! = "+fm(fact(a[0]))}}
+function solve(i){const t=T[i],st=[[t[0]<0?"Qaysi xossa yoki qoida ishlaydi?":LV[t[0]],null]],kinds={};let ans=null;
+if(t[2]){const p=parse(t[2]),vs=p.terms.map(tv);vs.forEach(v=>{if(v.lab){st.push([v.lab,v.k]);if(v.k)kinds[v.k]=1}});const arr=[[1,vs[0].v]];p.ops.forEach((o,j)=>{const x=vs[j+1].v,L=arr[arr.length-1];if(o=="*")L[1]*=x;else if(o=="/")L[1]/=x;else arr.push([o=="-"?-1:1,x])});ans=arr.reduce((s,a)=>s+a[0]*a[1],0);if(vs.length>1){let s=fm(vs[0].v);p.ops.forEach((o,j)=>{s+=" "+(o=="*"?"×":o=="/"?"÷":o=="-"?"−":"+")+" "+fm(vs[j+1].v)});st.push([s+" = "+fm(ans),null]);if(p.ops.indexOf("*")>=0)kinds.M=1}}
+if(t[3])st.push([t[3],null]);return{ans:ans,txt:t[4]||null,st:st,kinds:kinds}}
+const sol=T.map((_,i)=>solve(i));
+let cur=0,sx=0;
+const out=i=>sol[i].ans!==null?fm(sol[i].ans):sol[i].txt;
+(function(){const sel=$("tsel");let g=-2,og,num=0,lnum=0;T.forEach((t,i)=>{if(t[0]!=g){g=t[0];og=h("optgroup",0,null,sel);og.label=g<0?"Ma’ruza masalalari":g<6?(g+1)+"-level":"Uyga vazifa, "+(g-5)+"-blok"}const id=t[0]<0?"M"+(++lnum):""+(++num);const o=h("option",0,id+". "+t[1],og);o.value=i;const r=h("tr",0,null,$("ttb"));h("td",0,id,r);h("td",0,t[2]||"matnli",r);h("td",0,out(i),r)})})();
+function tload(i){cur=i;sx=0;$("tq").textContent=T[i][1];$("tst").innerHTML="";$("tans").textContent="";$("tfb").textContent="";$("tin").value="";["C","F","P","M"].forEach(k=>$("k"+k).classList.remove("hot"))}
+function tnext(){const s=sol[cur];if(sx>=s.st.length)return;const it=s.st[sx];h("li","pop",it[0],$("tst"));if(it[1])$("k"+it[1]).classList.add("hot");sx++;if(sx==s.st.length){if(s.kinds.M)$("kM").classList.add("hot");if(s.ans!==null){$("tans").innerHTML="Javob: <span></span>";count($("tans").firstElementChild,s.ans,800)}else $("tans").textContent="Javob: "+s.txt}}
+$("tsel").onchange=()=>tload(+$("tsel").value);
+$("tnx").onclick=tnext;
+$("tall").onclick=()=>{while(sx<sol[cur].st.length)tnext()};
+$("trs").onclick=()=>tload(cur);
+$("tchk").onclick=()=>{const s=sol[cur];if(s.ans===null){$("tfb").textContent="Bu savol matnli: qadamlarni oching.";$("tfb").style.color="var(--acc)";return}const v=$("tin").value;if(v==="")return;const ok=Math.round(+v)===Math.round(s.ans);$("tfb").textContent=ok?"To‘g‘ri! Yechimni ko‘ring.":"Hali emas. Qadamlarni birma-bir oching.";$("tfb").style.color=ok?"var(--ok)":"var(--acc)";if(ok){while(sx<s.st.length)tnext()}};
+tload(0);
+</script>
+</body>
+</html>
