@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3-dars: O‘rin almashtirish, o‘rinlashtirish va guruhlash</title>
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.c.dim{opacity:.2;text-decoration:line-through}.c.hot{transform:scale(1.06)}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .6s}
+.big{font-size:1.6rem;font-weight:800;color:var(--ok)}.m b{color:var(--pri)}
+ol.st{text-align:left;padding-left:22px}ol.st li{margin:5px 0}
+input[type=number]{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--bg);color:var(--fg);max-width:100%}
+input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
+.sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
+.pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+nav{padding-left:132px}
+</style>
+</head>
+<body>
+<header><h1>3-dars. O‘rin almashtirish, o‘rinlashtirish va guruhlash</h1><p>Kombinatorika elementlari · Axmedov D.M., Tashkent International University</p></header>
+<nav><a href="#fakt">Faktorial</a><a href="#pn">Pn</a><a href="#an">A</a><a href="#cn">C</a><a href="#farq">Farqi</a><a href="#amal">Amaliyot</a><a href="#yak">Savollar</a></nav>
+<main>
+
+<section id="fakt">
+<h2>1. Faktorial (n!)</h2>
+<p>1 dan n gacha barcha natural sonlar ko‘paytmasi n faktorial deyiladi. Kelishuv: <b>0! = 1</b>.</p>
+<div class="f">n! = 1 · 2 · 3 · … · (n − 1) · n</div>
+<div class="box warn"><b>IT bilan aloqasi.</b> O(n!) murakkablikdagi dastur n = 10 da 3 628 800 amal, n = 15 da 1 307 674 368 000 amal bajaradi, ya’ni server qotib qoladi. Kommivoyajer masalasi aynan shunday.</div>
+<div class="w"><h4>Faktorial qanchalik tez o‘sadi?</h4>
+<input type="range" id="fn" min="1" max="15" value="5"><div class="m" id="fm1"></div><div class="bar"><i id="fb"></i></div></div>
+<div class="sum">faktorial juda tez o‘sadi; 15! allaqachon trillionlarga yetadi.</div>
+<details><summary>Savol: 0! nechaga teng va nega?</summary>1. Hech narsani qatorga terishning ham aynan 1 usuli bor (bo‘sh qator), shu sababli 0! = 1 deb kelishilgan.</details>
+</section>
+
+<section id="pn">
+<h2>2. O‘rin almashtirish (Pn)</h2>
+<p>n ta har xil elementni n ta o‘ringa joylashtiramiz. 1-o‘ringa n xil, 2-o‘ringa (n−1) xil, … oxirgisiga 1 xil. Ko‘paytirish qonuni bo‘yicha:</p>
+<div class="f">Pn = n · (n − 1) · … · 1 = n!</div>
+<div class="box ok"><b>Misol.</b> 5 ta mikroservisni ketma-ket ishga tushirish: P5 = 5! = 120 xil tartib.</div>
+<div class="w"><h4>Ali, Vali, Guli… barcha tartiblarni chizamiz</h4>
+<label>Odamlar soni: <select id="pnn"><option>2</option><option selected>3</option><option>4</option></select></label>
+<button class="k" id="pnb">Chizish</button><div class="m" id="pnm"></div><div id="pnc"></div></div>
+<div class="sum">barcha n ta element qatnashadi va faqat o‘rni almashadi: Pn = n!.</div>
+<details><summary>Savol: 6 ta DB dan zaxira nusxani necha xil ketma-ketlikda saqlash mumkin?</summary>P6 = 6! = 720.</details>
+</section>
+
+<section id="an">
+<h2>3. O‘rinlashtirish (A) · TARTIB MUHIM</h2>
+<p>n ta ob’ektdan faqat k tasini tanlab qatorga tizamiz va tartib muhim. Poygada Ali–Vali–Guli (Oltin, Kumush, Bronza) bilan Vali–Ali–Guli boshqa natija.</p>
+<div class="f">A(n,k) = n·(n−1)·…·(n−k+1) = n! / (n−k)!</div>
+<div class="box ok"><b>IT misoli.</b> 10 mutaxassisdan 3 ta har xil lavozimga (Admin, DBA, Frontend): A(10,3) = 10!/7! = 8·9·10 = <b>720</b>.</div>
+<div class="w"><h4>Bo‘sh o‘rinlar zanjiri</h4>
+<label>n: <select id="sn"></select></label> <label>k: <select id="sk"></select></label>
+<svg id="ssv" viewBox="0 0 340 70" width="100%"></svg><div class="m" id="sm"></div></div>
+<div class="sum">har o‘rinda tanlov bittaga kamayadi: n·(n−1)·…·(n−k+1).</div>
+<details><summary>Savol: 12 nomzoddan CEO, CTO, Senior Dev tayinlash usullari soni?</summary>A(12,3) = 10·11·12 = 1 320.</details>
+</section>
+
+<section id="cn">
+<h2>4. Guruhlash (C) · TARTIB MUHIM EMAS</h2>
+<p>A(n,k) da har bir k kishilik guruh o‘z ichida k! marta qayta sanalgan. Ortiqcha takrorlarni olib tashlash uchun k! ga bo‘lamiz:</p>
+<div class="f">C(n,k) = A(n,k) / k! = n! / (k!·(n−k)!)</div>
+<div class="box ok"><b>Hackathon.</b> 30 talabadan 3 kishilik teng huquqli jamoa: C(30,3) = 28·29·30/6 = <b>4 060</b>.</div>
+<div class="w"><h4>3 dasturchi: A va C ni solishtiramiz</h4>
+<label>n: <select id="gn"><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>k: <select id="gk"><option>2</option><option>3</option></select></label><br>
+<button id="ga">Tartib muhim (A)</button><button class="k" id="gc">Tartib muhim emas (C)</button>
+<div class="m" id="gm"></div><div id="gch"></div></div>
+<div class="sum">guruhlashda takrorlar o‘chadi: C = A / k!.</div>
+<details><summary>Savol: 3 kishidan 2 tasini piknikka chaqirish usullari?</summary>C(3,2) = 6/2 = 3 (Ali+Vali, Ali+Guli, Vali+Guli).</details>
+<pre><code>import math
+math.factorial(5)   # P5 = 120
+math.perm(10, 3)    # A(10,3) = 720
+math.comb(30, 3)    # C(30,3) = 4060</code></pre>
+</section>
+
+<section id="farq">
+<h2>5. Adashtirmang!</h2>
+<div class="box warn">Doim so‘rang: <b>“Tanlanganlarning o‘rni almashsa, ma’no o‘zgaradimi?”</b></div>
+<div class="scroll"><table><tr><th>Formula</th><th>Tartib</th><th>Misollar</th></tr>
+<tr><td>Pn = n!</td><td>muhim, hammasi qatnashadi</td><td>jarayonlarni qatorga terish</td></tr>
+<tr><td>A(n,k)</td><td>muhim</td><td>o‘rinlar, PIN, lavozimlar</td></tr>
+<tr><td>C(n,k)</td><td>muhim emas</td><td>jamoa, testdan savollar tanlash</td></tr></table></div>
+<div class="w"><h4>Formulani aniqlagich</h4>
+<label>Hammasi qatnashadimi? <select id="d1"><option value="1">Ha</option><option value="0" selected>Yo‘q, qismi</option></select></label><br>
+<label>Tartib muhimmi? <select id="d2"><option value="1">Ha</option><option value="0">Yo‘q</option></select></label>
+<div style="margin-top:6px"><span class="c" id="dP">Pn</span><span class="c" id="dA">A(n,k)</span><span class="c" id="dC">C(n,k)</span></div><div class="m" id="dm"></div></div>
+<div class="w"><h4>Kalkulyator</h4>
+<label>n = <b id="cnv"></b></label><input type="range" id="cn1" min="1" max="15" value="8">
+<label>k = <b id="ckv"></b></label><input type="range" id="ck1" min="0" max="8" value="3">
+<div class="m">P(n) = <b id="cP"></b> · A(n,k) = <b id="cA"></b> · C(n,k) = <b id="cC"></b></div></div>
+<dl><dt>Faktorial</dt><dd>1 dan n gacha ko‘paytma</dd><dt>O‘rin almashtirish</dt><dd>hammasini qatorga terish</dd><dt>O‘rinlashtirish</dt><dd>tanlash + tartib muhim</dd><dt>Guruhlash</dt><dd>tanlash + tartib muhim emas</dd></dl>
+<div class="sum">avval “tartib” va “hammasi qatnashadimi” savollariga javob bering, so‘ng formulani tanlang.</div>
+</section>
+
+<section id="amal">
+<h2>Amaliyot: animatsion masalalar</h2>
+<p>Masalani tanlang, javobingizni kiriting, so‘ng yechimni qadam-baqadam oching.</p>
+<div class="w">
+<select id="tsel"></select>
+<p id="tq" style="margin:8px 0"></p>
+<div><span class="c" id="kP">Pn</span><span class="c" id="kA">A</span><span class="c" id="kC">C</span><span class="c" id="kM">×</span></div>
+<input type="number" id="tin" placeholder="Javobingiz"> <button id="tchk">Tekshirish</button><br>
+<button class="k" id="tnx">Keyingi qadam</button><button id="tall">Hammasi</button><button id="trs">Qayta</button>
+<div class="m" id="tfb"></div><ol class="st" id="tst"></ol><div class="big" id="tans"></div></div>
+<details><summary>Barcha javoblar jadvali</summary><div class="scroll"><table><thead><tr><th>#</th><th>Ifoda</th><th>Javob</th></tr></thead><tbody id="ttb"></tbody></table></div></details>
+<div class="box"><b>Eslatma.</b> PDF dagi barcha 35 ta masala va ma’ruzadagi 10 ta masala qayta hisoblab tekshirildi, xato topilmadi. Faqat PDF sarlavhasida “30 ta missiya” deyilgan, aslida 35 ta.</div>
+</section>
+
+<section id="yak">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. Konkursda 20 kishi: iPhone va MacBook tarqatiladi. Usullar soni?</summary>Yutuqlar har xil, tartib muhim: A(20,2) = 380.</details>
+<details><summary>2. Xuddi shu konkursda 2 ta bir xil AirPods bo‘lsa?</summary>Tartib yo‘q: C(20,2) = 190.</details>
+<details><summary>3. 5 kishidan Ali va Vali yonma-yon turadigan qator?</summary>P4 · P2 = 24 · 2 = 48.</details>
+<details><summary>4. 6 serverdan 2 tasini o‘chirish, lekin 1 va 2 birga emas?</summary>C(6,2) − 1 = 14.</details>
+<details><summary>5. A(n,k) va C(n,k) o‘rtasidagi bog‘liqlik?</summary>A(n,k) = C(n,k) · k!, ya’ni C = A / k!.</details>
+</section>
+
+<div class="pn"><a href="dars-02.html">← Oldingi dars</a><a href="dars-04.html">Keyingi dars →</a></div>
+</main>
+<script src="common.js?v=3"></script>
+<script>
+function h(tag,cls,txt,par){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};
+const C=(n,k)=>Math.round(A(n,k)/fact(k));
+function perms(a,k){const o=[];(function r(cur,u){if(cur.length==k){o.push(cur.slice());return}for(let i=0;i<a.length;i++){if(u[i])continue;u[i]=1;cur.push(a[i]);r(cur,u);cur.pop();u[i]=0}})([],[]);return o}
+const L="AVGDEZ";
+
+/* 1. faktorial */
+function w1(){const n=+$("fn").value,v=fact(n);$("fm1").innerHTML=n+"! = <b></b>"+(n>=13?" · server qotadi!":"");count($("fm1").firstElementChild||$("fm1").querySelector("b"),v,500);$("fb").style.width=(Math.log10(v)/Math.log10(fact(15))*100)+"%"}
+$("fn").oninput=w1;w1();
+
+/* 2. Pn */
+let tm2=[];
+$("pnb").onclick=()=>{tm2.forEach(clearTimeout);tm2=[];const n=+$("pnn").value,box=$("pnc");box.innerHTML="";const ps=perms(L.slice(0,n).split(""),n);$("pnm").textContent="0 / "+ps.length;ps.forEach((p,i)=>{tm2.push(setTimeout(()=>{h("span","c pop hot",p.join("-"),box);$("pnm").innerHTML=(i+1)+" / "+ps.length+(i+1==ps.length?" → <b>P"+n+" = "+n+"! = "+ps.length+"</b>":"")},i*(n==4?90:200)))})};
+
+/* 3. A zanjir */
+for(let i=2;i<=8;i++){h("option",0,i,$("sn")).value=i;}
+function sk(){const n=+$("sn").value,sel=$("sk"),old=+sel.value||2;sel.innerHTML="";for(let i=1;i<=Math.min(n,5);i++){h("option",0,i,sel).value=i}sel.value=Math.min(old,Math.min(n,5))}
+function w3(){const n=+$("sn").value,k=+$("sk").value,s=$("ssv");s.innerHTML="";const wd=Math.min(60,320/k);for(let i=0;i<k;i++){const x=10+i*(wd+4);const r=mk("rect",{x:x,y:12,width:wd,height:40,rx:8,fill:"var(--card)",stroke:"var(--pri)",class:"pop",style:"animation-delay:"+i*0.25+"s"},s);const t=mk("text",{x:x+wd/2,y:38,class:"tx pop",style:"animation-delay:"+i*0.25+"s"},s);t.textContent=n-i}const f=[];for(let i=0;i<k;i++)f.push(n-i);$("sm").innerHTML="A("+n+","+k+") = "+f.join("·")+" = <b>"+fm(A(n,k))+"</b>"}
+$("sn").value=5;sk();$("sk").value=3;$("sn").onchange=()=>{sk();w3()};$("sk").onchange=w3;w3();
+
+/* 4. A vs C */
+let gl=[];
+function gdraw(){const n=+$("gn").value,k=+$("gk").value,b=$("gch");b.innerHTML="";gl=[];perms(L.slice(0,n).split(""),k).forEach((p,i)=>{const e=h("span","c pop",p.join(""),b);e.style.animationDelay=Math.min(i*0.02,1)+"s";e.dataset.key=p.slice().sort().join("");gl.push(e)});return gl.length}
+$("ga").onclick=()=>{const n=+$("gn").value,k=+$("gk").value;gdraw();$("gm").innerHTML="Tartib muhim: A("+n+","+k+") = <b>"+A(n,k)+"</b> ta"};
+$("gc").onclick=()=>{const n=+$("gn").value,k=+$("gk").value;if(!gl.length)gdraw();const seen={};gl.forEach((e,i)=>setTimeout(()=>{if(seen[e.dataset.key])e.classList.add("dim");else{seen[e.dataset.key]=1;e.classList.add("hot")}},i*25));$("gm").innerHTML="Tartib yo‘q: "+A(n,k)+" / "+k+"! = "+A(n,k)+" / "+fact(k)+" = <b>"+C(n,k)+"</b> ta guruh"};
+$("gn").onchange=$("gk").onchange=()=>{$("gch").innerHTML="";$("gm").textContent="";gl=[]};
+
+/* 5. aniqlagich */
+function wd(){const a=$("d1").value=="1",o=$("d2").value=="1";["P","A","C"].forEach(x=>$("d"+x).classList.remove("hot"));let t;if(a&&o){$("dP").classList.add("hot");t="Pn = n!"}else if(a){$("dC").classList.add("hot");t="Hammasi tanlanadi, tartib yo‘q: faqat 1 usul (C(n,n) = 1)"}else if(o){$("dA").classList.add("hot");t="A(n,k) = n!/(n−k)!"}else{$("dC").classList.add("hot");t="C(n,k) = n!/(k!(n−k)!)"}$("dm").textContent=t}
+$("d1").onchange=$("d2").onchange=wd;wd();
+function wc(){const n=+$("cn1").value;$("ck1").max=Math.min(n,8);const k=Math.min(+$("ck1").value,n);$("cnv").textContent=n;$("ckv").textContent=k;count($("cP"),fact(n),400);count($("cA"),A(n,k),400);count($("cC"),C(n,k),400)}
+$("cn1").oninput=$("ck1").oninput=wc;wc();
+
+/* masalalar */
+const LV=["Barchasi qatnashadi, faqat o‘rni almashadi: Pn","Qism tanlanadi, tartib muhim: A","Qism tanlanadi, tartib muhim emas: C","Aralash: shartga qarab o‘zing ajrat","Cheklov: shartni avval soddalashtir","Boss: teskari hisob va qiyin shartlar","Uchala formula bitta masalada: tanla (C), joyla (A/P), ko‘paytir"];
+const T=[
+[-1,"5 ta musiqani pleylistda ketma-ket tinglash","P(5)"],[-1,"10 a’zodan 2 ta teng huquqli admin","C(10,2)"],[-1,"8 jamoadan 1-, 2-, 3-o‘rin","A(8,3)"],[-1,"4 ta serverni ketma-ket yondirish","P(4)"],[-1,"7 xususiyatdan 3 tasini tekshirish (tartib yo‘q)","C(7,3)"],[-1,"20 kishidan iPhone va AirPods g‘oliblari","A(20,2)"],[-1,"4 xonali takrorlanmas PIN (0-9)","A(10,4)"],[-1,"8 geymerdan 5 kishilik jamoa","C(8,5)"],[-1,"6 serverdan 2 ta backup juftligi","C(6,2)"],[-1,"5 backend, 3 DB, 4 frontend: bitta stek","5*3*4"],
+[0,"5 ta mikroservisni ketma-ket ishga tushirish","P(5)"],[0,"4 ta patch o‘rnatish tartibi","P(4)"],[0,"6 ta DB dan zaxira nusxalarni ketma-ket saqlash","P(6)"],[0,"7 ta kabelni 7 ta portga ulash","P(7)"],[0,"3 ta trekni pleylistga joylash","P(3)"],
+[1,"8 serverdan Master va Zaxira tanlash","A(8,2)"],[1,"10 raqamdan 4 xonali takrorlanmas parol (0 dan boshlanishi mumkin)","A(10,4)"],[1,"5 rangdan Matn va Fon (har xil)","A(5,2)"],[1,"12 nomzoddan CEO, CTO, Senior Dev","A(12,3)"],[1,"1-9 raqamlardan 3 xonali takrorlanmas PIN","A(9,3)"],
+[2,"10 dasturchidan 3 kishilik hackathon jamoasi","C(10,3)"],[2,"6 ta bugdan 2 tasini tanlab tuzatish","C(6,2)"],[2,"8 serverdan 4 tasini Load Balancerga ulash","C(8,4)"],[2,"5 IP dan 2 tasini blacklistga yuborish","C(5,2)"],[2,"15 loyihadan 3 tasiga teng grant","C(15,3)"],
+[3,"20 kishi, 2 ta har xil yutuq (iPhone, MacBook)","A(20,2)"],[3,"20 kishi, 2 ta bir xil yutuq (AirPods)","C(20,2)"],[3,"3 tildan 2 tasi VA 4 DB dan 1 tasi","C(3,2)*C(4,1)"],[3,"5 admindan 1 ta VA 10 userdan 2 ta","C(5,1)*C(10,2)"],[3,"16 belgidan 8 xonali takrorlanmas HEX kalit","A(16,8)"],
+[4,"5 kishilik qator, Ali va Vali yonma-yon","P(4)*P(2)"],[4,"0 bilan boshlanmaydigan 4 xonali takrorlanmas PIN","9*A(9,3)"],[4,"9 xodimdan 3 kishilik guruh, Sardor albatta bor","C(8,2)"],[4,"3 harfli takrorlanmas parol, birinchisi ‘A’","1*A(25,2)"],[4,"6 serverdan 2 tasini o‘chirish, 1 va 2 birga emas","C(6,2)-1"],
+[5,"4 tugmani bir vaqtda bosish (10 tugma)","C(10,4)","Ketma-ket bosilsa A(10,4) = 5 040, ya’ni P4 = 24 marta xavfsizroq."],[5,"4 takrorlanmas raqamni ketma-ket bosish (10 tugma)","A(10,4)","Oldingisidan P4 = 24 marta xavfsizroq."],[5,"SERVER so‘zining anagrammalari (2 ta E, 2 ta R)","P(6)/P(2)/P(2)"],[5,"16 jamoa: har kim har kim bilan 1 martadan o‘ynaydi","C(16,2)"],[5,"5 frontend, 4 backend: 3 kishilik jamoada kamida 1 backend","C(9,3)-C(5,3)","Teskari hisob: barcha jamoalardan faqat frontenddan iborat jamoalarni ayiramiz."],
+[6,"6 web va 5 DB dan 3+2 tanlash, 5 qavatga joylash","C(6,3)*C(5,2)*P(5)"],[6,"8 undosh, 4 belgi: 3 harf, 2 belgi, shablon B-H-H-H-B","C(8,3)*C(4,2)*P(3)*P(2)"],[6,"10 dasturchi va 6 dizayner: 3+2, so‘ng Team Lead va Menejer","C(10,3)*C(6,2)*A(5,2)"],[6,"7 zaiflikdan 3 tasi ketma-ket, 5 DB dan 2 tasi, 2 serverga","A(7,3)*C(5,2)*P(2)"],[6,"10 kishidan 4 kishilik komissiya, Rais va Kotib, 4 stulga o‘tirish","C(10,4)*A(4,2)*P(4)"]];
+function parse(e){const tk=e.match(/[PAC]\(\d+(?:,\d+)?\)|\d+|[*\/-]/g),terms=[],ops=[];tk.forEach(t=>{if("*/-".indexOf(t)>=0&&t.length==1&&!/\d/.test(t))ops.push(t);else terms.push(t)});return{terms:terms,ops:ops}}
+function tv(t){const m=t.match(/^([PAC])\((\d+)(?:,(\d+))?\)$/);if(!m)return{v:+t,lab:null,k:null};const n=+m[2],k=+m[3],K=m[1];if(K=="P")return{v:fact(n),k:"P",lab:"P"+n+" = "+n+"! = "+Array.from({length:Math.min(n,8)},(_,i)=>n-i).join("·")+" = "+fm(fact(n))};const f=[];for(let i=0;i<k;i++)f.push(n-i);if(K=="A")return{v:A(n,k),k:"A",lab:"A("+n+","+k+") = "+f.join("·")+" = "+fm(A(n,k))};return{v:C(n,k),k:"C",lab:"C("+n+","+k+") = A/k! = "+fm(A(n,k))+"/"+fact(k)+" = "+fm(C(n,k))}}
+function solve(i){const t=T[i],p=parse(t[2]),vs=p.terms.map(tv);let r=vs[0].v;p.ops.forEach((o,j)=>{const x=vs[j+1].v;r=o=="*"?r*x:o=="/"?r/x:r-x});const st=[t[0]<0?"Tartib muhimmi? Hammasi qatnashyaptimi?":LV[t[0]]],kinds={};vs.forEach(v=>{if(v.lab){st.push(v.lab);kinds[v.k]=1}});if(vs.length>1){let s=fm(vs[0].v);p.ops.forEach((o,j)=>{s+=" "+(o=="*"?"×":o=="/"?"÷":"−")+" "+fm(vs[j+1].v)});st.push(s+" = "+fm(r));kinds.M=p.ops.indexOf("*")>=0||p.ops.indexOf("/")>=0}if(t[3])st.push(t[3]);return{ans:r,st:st,kinds:kinds}}
+const sol=T.map((_,i)=>solve(i));
+let cur=0,sx=0;
+(function(){const sel=$("tsel");let g=-2,og,num=0,lnum=0;T.forEach((t,i)=>{if(t[0]!=g){g=t[0];og=h("optgroup",0,null,sel);og.label=g<0?"Ma’ruza masalalari":(g+1)+"-bosqich";}const o=h("option",0,(t[0]<0?"M"+(++lnum):(++num))+". "+t[1],og);o.value=i;const r=h("tr",0,null,$("ttb"));h("td",0,t[0]<0?"M"+lnum:num,r);h("td",0,t[2].replace(/\*/g,"×").replace(/\//g,"÷"),r);h("td",0,fm(sol[i].ans),r)})})();
+function tload(i){cur=i;sx=0;$("tq").textContent=T[i][1];$("tst").innerHTML="";$("tans").textContent="";$("tfb").textContent="";$("tin").value="";["P","A","C","M"].forEach(k=>$("k"+k).classList.remove("hot"))}
+function tnext(){const s=sol[cur];if(sx>=s.st.length)return;h("li","pop",s.st[sx],$("tst"));const m=s.st[sx].match(/^([PAC])[\d(]/);if(m)$("k"+m[1]).classList.add("hot");sx++;if(sx==s.st.length){if(s.kinds.M)$("kM").classList.add("hot");$("tans").innerHTML="Javob: <span></span>";count($("tans").firstElementChild,s.ans,800)}}
+$("tsel").onchange=()=>tload(+$("tsel").value);
+$("tnx").onclick=tnext;
+$("tall").onclick=()=>{while(sx<sol[cur].st.length)tnext()};
+$("trs").onclick=()=>tload(cur);
+$("tchk").onclick=()=>{const v=$("tin").value;if(v==="")return;const ok=Math.round(+v)===Math.round(sol[cur].ans);$("tfb").textContent=ok?"To‘g‘ri! Yechimni ko‘ring.":"Hali emas. Qadamlarni birma-bir oching.";$("tfb").style.color=ok?"var(--ok)":"var(--acc)";if(ok){while(sx<sol[cur].st.length)tnext()}};
+tload(0);
+</script>
+</body>
+</html>
