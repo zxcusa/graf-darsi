@@ -3,40 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Graflar uchun ma’lumotlar tuzilmalari — Dars</title>
+<title>9-dars: Graflar uchun ma’lumotlar tuzilmalari</title>
+<link rel="stylesheet" href="style.css?v=3">
 <style>
-:root{--bg:#fff;--fg:#1b2430;--mut:#5b6675;--card:#f3f6fa;--pri:#0b4f8a;--acc:#e8650a;--ok:#1f8a4c;--line:#d5dde8;--code:#0f1b2d;--codefg:#e6edf5;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161e;--fg:#e6edf5;--mut:#9aa7b8;--card:#19222d;--pri:#6cb2ee;--acc:#ff9650;--ok:#4cc98a;--line:#2a3646;--code:#0a0f16}}
-:root[data-theme="dark"]{--bg:#10161e;--fg:#e6edf5;--mut:#9aa7b8;--card:#19222d;--pri:#6cb2ee;--acc:#ff9650;--ok:#4cc98a;--line:#2a3646;--code:#0a0f16}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--pri);color:#fff;padding:28px 18px}
-header h1{margin:0 0 6px;font-size:1.6rem}header p{margin:0;opacity:.9}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;z-index:5}
-nav a{white-space:nowrap;padding:6px 12px;border-radius:16px;background:var(--bg);border:1px solid var(--line);color:var(--pri);text-decoration:none;font-size:.9rem}
-main{max-width:820px;margin:0 auto;padding:8px 16px 60px}
-section{margin-top:40px}
-h2{color:var(--pri);border-bottom:3px solid var(--acc);padding-bottom:6px;font-size:1.4rem}
-h3{margin-top:24px}
-.box{border-left:5px solid var(--pri);background:var(--card);padding:12px 16px;border-radius:8px;margin:16px 0}
-.box.warn{border-color:var(--acc)}.box.ok{border-color:var(--ok)}
-.box b.t{display:block;margin-bottom:4px}
 .fig{background:var(--card);border-radius:10px;padding:10px;text-align:center;margin:16px 0}
 .fig svg{max-width:100%;height:auto}.fig small{display:block;color:var(--mut)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
-th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}th{background:var(--card)}
-pre{background:var(--code);color:var(--codefg);padding:14px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.5}
-code{font-family:ui-monospace,Menlo,Consolas,monospace}
-.f{font-family:Georgia,serif;font-size:1.15rem;text-align:center;padding:8px;background:var(--card);border-radius:8px;overflow-x:auto}
-dl{margin:0}dt{font-weight:700;color:var(--pri);margin-top:10px}dd{margin:0 0 0 12px}
-details{background:var(--card);border-radius:8px;padding:10px 14px;margin:8px 0}
-summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0 0;color:var(--ok)}
-.sum{background:var(--card);border:2px dashed var(--ok);border-radius:10px;padding:10px 16px;margin-top:20px}
-.n{stroke:var(--pri);fill:var(--card);stroke-width:2}.e{stroke:var(--acc);stroke-width:2.5}.tx{fill:var(--fg);font:bold 15px sans-serif;text-anchor:middle}
-.sm{font-size:.9rem;color:var(--mut)}
+.n{stroke:var(--pri);fill:var(--card);stroke-width:2}.e{stroke:var(--acc);stroke-width:2.5}.sm{font-size:.9rem;color:var(--mut)}
+.c.hot{transform:scale(1.06)}.m b{color:var(--pri)}
+input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
+.sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
+.pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+nav{padding-left:132px}
+table.mt{width:auto;margin:8px auto;font-size:.95rem}table.mt td,table.mt th{text-align:center;padding:5px 9px}table.mt td.hot{background:var(--ok);color:#fff;font-weight:700}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;width:0;transition:width .6s}
 </style>
 </head>
 <body>
@@ -47,43 +26,56 @@ details p{margin:8px 0 0;color:var(--ok)}
 <text class="tx" x="60" y="45">1</text><text class="tx" x="200" y="45">2</text><text class="tx" x="60" y="145">3</text><text class="tx" x="200" y="145">4</text>
 </g></defs></svg>
 <header><h1>Graflar uchun ma’lumotlar tuzilmalari</h1><p>9-dars · Geometrik tasvir, ko‘phadlar, Map, qo‘shnilik va insidentlik matritsalari</p></header>
-<nav><a href="#kirish">Kirish</a><a href="#geo">1. Geometrik</a><a href="#poly">2. Ko‘phadlar</a><a href="#map">3. Map</a><a href="#adj">4. Qo‘shnilik</a><a href="#inc">5. Insidentlik</a><a href="#cmp">6. Solishtirish</a><a href="#lugat">Atamalar</a><a href="#test">Yakuniy savollar</a></nav>
+<nav><a href="#kirish">Kirish</a><a href="#geo">1. Geometrik</a><a href="#poly">2. Ko‘phadlar</a><a href="#map">3. Map</a><a href="#adj">4. Qo‘shnilik</a><a href="#inc">5. Insidentlik</a><a href="#cmp">6. Solishtirish</a><a href="#lugat">Atamalar</a><a href="#test">Savollar</a></nav>
 <main>
 <section id="kirish">
-<h2>Kirish: bitta graf — besh xil ifoda</h2>
-<p>Graf <b>G = (V, E)</b> tugunlar (V) va qirralar (E) to‘plamidan iborat. Kompyuter yoki matematik formula uchun bir xil grafni turlicha yozish mumkin, va har bir yozuv o‘z vazifasiga mos. Bu darsda barcha usullarni bitta <b>etalon graf</b> — “olmos” ustida o‘rganamiz.</p>
+<h2>Kirish: bitta graf, besh xil ifoda</h2>
+<p>Graf <b>G = (V, E)</b> tugunlar (V) va qirralar (E) to‘plamidan iborat. Kompyuter yoki matematik formula uchun bir xil grafni turlicha yozish mumkin, va har bir yozuv o‘z vazifasiga mos. Bu darsda barcha usullarni bitta <b>etalon graf</b>, ya’ni “olmos” ustida o‘rganamiz.</p>
 <div class="fig"><svg viewBox="0 0 260 180" width="260" role="img" aria-label="Etalon graf"><use href="#dia"/><text class="tx" x="130" y="30" style="font-size:12px">e1</text><text class="tx" x="40" y="95" style="font-size:12px">e2</text><text class="tx" x="140" y="85" style="font-size:12px">e3</text><text class="tx" x="222" y="95" style="font-size:12px">e4</text><text class="tx" x="130" y="162" style="font-size:12px">e5</text></svg><small>Etalon graf: |V| = 4, |E| = 5. Daraja: deg(1)=deg(4)=3, deg(2)=deg(3)=2</small></div>
-<div class="box"><b class="t">Reja</b>1) Geometrik · 2) Ko‘phad · 3) Map (lug‘at) · 4) Qo‘shnilik matritsasi · 5) Insidentlik matritsasi.</div>
+<div class="box"><b>Reja.</b> 1) Geometrik · 2) Ko‘phad · 3) Map (lug‘at) · 4) Qo‘shnilik matritsasi · 5) Insidentlik matritsasi.</div>
+<div class="w"><h4>Grafni o‘zingiz yasang (ikki tugunni ketma-ket bosing: qirra paydo bo‘ladi yoki o‘chadi)</h4>
+<label>Tugunlar soni: <select id="gn"><option>3</option><option selected>4</option><option>5</option></select></label>
+<button class="k" id="ge">Etalon graf</button><button class="k" id="gk">To‘liq graf</button><button id="gc">Tozalash</button>
+<svg id="g1" viewBox="0 0 260 170" width="100%"></svg>
+<div class="m" id="gm"></div>
+<div><button id="ta" class="k">Qo‘shnilik A</button><button id="tb" class="k">Insidentlik B</button><button id="tl" class="k">Laplas L</button></div>
+<div id="gt"></div><div class="m" id="gm2"></div></div>
+<div class="sum">bitta graf geometrik chizma, matritsa yoki lug‘at ko‘rinishida yoziladi; hamma ifoda bir xil ma’lumotni beradi.</div>
 </section>
 <section id="geo">
 <h2>1. Geometrik tasvir, izomorfizm va planarlik</h2>
-<p>Geometrik tasvirda tugunlar tekislikdagi nuqtalar, qirralar esa ularni tutashtiruvchi chiziqlar bo‘ladi. Bir graf turlicha chizilishi mumkin: muhimi — <b>kim kim bilan ulangani</b>, chizma shakli emas.</p>
-<div class="box"><b class="t">Izomorfizm (G₁ ≅ G₂)</b>Chizmasi har xil, lekin ulanish mantiqi bir xil bo‘lgan graflar <b>izomorf</b> deyiladi.</div>
+<p>Geometrik tasvirda tugunlar tekislikdagi nuqtalar, qirralar esa ularni tutashtiruvchi chiziqlar bo‘ladi. Bir graf turlicha chizilishi mumkin: muhimi, <b>kim kim bilan ulangani</b>, chizma shakli emas.</p>
+<div class="box"><b>Izomorfizm (G₁ ≅ G₂).</b> Chizmasi har xil, lekin ulanish mantiqi bir xil bo‘lgan graflar <b>izomorf</b> deyiladi.</div>
 <div class="fig"><svg viewBox="0 0 520 180" width="520"><g><use href="#dia"/></g>
 <g transform="translate(260,0)"><line class="e" x1="130" y1="20" x2="130" y2="75"/><line class="e" x1="130" y1="20" x2="60" y2="150"/><line class="e" x1="130" y1="20" x2="200" y2="150"/><line class="e" x1="130" y1="75" x2="60" y2="150"/><line class="e" x1="130" y1="75" x2="200" y2="150"/>
 <circle class="n" cx="130" cy="20" r="15"/><circle class="n" cx="130" cy="75" r="15"/><circle class="n" cx="60" cy="150" r="15"/><circle class="n" cx="200" cy="150" r="15"/>
-<text class="tx" x="130" y="25">4</text><text class="tx" x="130" y="80">1</text><text class="tx" x="60" y="155">3</text><text class="tx" x="200" y="155">2</text></g></svg><small>Chapda — kvadrat shakl, o‘ngda — markazlashgan shakl. Ikkalasi ham bir graf.</small></div>
+<text class="tx" x="130" y="25">4</text><text class="tx" x="130" y="80">1</text><text class="tx" x="60" y="155">3</text><text class="tx" x="200" y="155">2</text></g></svg><small>Chapda kvadrat shakl, o‘ngda markazlashgan shakl. Ikkalasi ham bir graf.</small></div>
 <h3>Planar graflar va Eyler formulasi</h3>
 <p>Qirralari faqat tugunlarda uchrashadigan qilib tekislikda chizish mumkin bo‘lgan graf <b>planar</b> deyiladi. Bu mikrosxema va ona platadagi (PCB) yo‘lakchalar qisqa tutashmasligi uchun juda muhim.</p>
 <div class="f">|V| − |E| + |F| = 2</div>
-<p class="sm">F — tekislik bo‘linadigan sohalar soni (tashqi cheksiz soha ham hisoblanadi).</p>
-<div class="box ok"><b class="t">Misol</b>Etalon graf: 4 − 5 + |F| = 2 ⇒ |F| = 3 (ikkita ichki uchburchak + tashqi soha). Daraxtda sikl yo‘q: 6 tugun, 5 qirra ⇒ |F| = 1.</div>
-<div class="box warn"><b class="t">Planarlik chegarasi</b>Oddiy planar grafda |E| ≤ 3|V| − 6. K₅ da |V|=5 ⇒ maksimum 9 qirra, lekin K₅ da 10 qirra bor, shuning uchun K₅ planar emas.</div>
-<div class="sum"><b>Xulosa:</b> chizma shakli o‘zgarsa ham graf o‘zgarmaydi (izomorfizm). Eyler formulasi planar grafning sohalar sonini beradi.</div>
-<details><summary>Savol 1: |V|=6, |E|=9 planar bog‘lamli grafda nechta soha bor?</summary><p>6 − 9 + F = 2 ⇒ F = 5.</p></details>
-<details><summary>Savol 2: nega K₅ ni kesishmasdan chizib bo‘lmaydi?</summary><p>Qirralari soni 10, planar chegara esa 3·5 − 6 = 9; 10 &gt; 9.</p></details>
+<p class="sm">F tekislik bo‘linadigan sohalar soni (tashqi cheksiz soha ham hisoblanadi).</p>
+<div class="box ok"><b>Misol.</b> Etalon graf: 4 − 5 + |F| = 2 ⇒ |F| = 3 (ikkita ichki uchburchak va tashqi soha). Daraxtda sikl yo‘q: 6 tugun, 5 qirra ⇒ |F| = 1.</div>
+<div class="box warn"><b>Planarlik chegarasi.</b> Oddiy planar grafda |E| ≤ 3|V| − 6. K₅ da |V|=5 ⇒ maksimum 9 qirra, lekin K₅ da 10 qirra bor, shuning uchun K₅ planar emas. (Yuqoridagi vidjetda 5 tugunli to‘liq grafni yasab ko‘ring.)</div>
+<div class="sum">chizma shakli o‘zgarsa ham graf o‘zgarmaydi (izomorfizm). Eyler formulasi planar grafning sohalar sonini beradi.</div>
+<details><summary>Savol 1: |V|=6, |E|=9 planar bog‘lamli grafda nechta soha bor?</summary>6 − 9 + F = 2 ⇒ F = 5.</details>
+<details><summary>Savol 2: nega K₅ ni kesishmasdan chizib bo‘lmaydi?</summary>Qirralari soni 10, planar chegara esa 3·5 − 6 = 9; 10 &gt; 9.</details>
 </section>
 <section id="poly">
 <h2>2. Ko‘phad yordamida berilishi</h2>
-<p>Grafning tuzilishini algebraik ko‘phad ko‘rinishida ham yozish mumkin — bu graf “barmoq izi”ga o‘xshaydi.</p>
+<p>Grafning tuzilishini algebraik ko‘phad ko‘rinishida ham yozish mumkin: bu graf “barmoq izi”ga o‘xshaydi.</p>
 <h3>Xarakteristik ko‘phad</h3>
 <div class="f">P<sub>G</sub>(λ) = det(λI − A)</div>
 <p>Etalon graf uchun: <b>P<sub>G</sub>(λ) = λ⁴ − 5λ² − 4λ</b>. Koeffitsiyentlardan ma’no chiqadi:</p>
-<ul><li>λ⁴ — daraja tugunlar sonini beradi (4);</li><li>λ² oldidagi −5 — qirralar soni (|E| = 5);</li><li>λ oldidagi −4 — uchburchaklar sonining ikki baravari (2 × 2).</li></ul>
+<ul><li>λ⁴: daraja tugunlar sonini beradi (4);</li><li>λ² oldidagi −5: qirralar soni (|E| = 5);</li><li>λ oldidagi −4: uchburchaklar sonining ikki baravari (2 × 2).</li></ul>
 <h3>Xromatik ko‘phad</h3>
 <p>Qo‘shni tugunlar bir xil rangda bo‘lmasligi sharti bilan grafni k ta rangga necha usulda bo‘yash mumkinligini beradi. Etalon graf: 1-tugun k, 4-tugun (k−1), 2- va 3-tugunlar har biri (k−2) usulda.</p>
 <div class="f">P<sub>G</sub>(k) = k(k−1)(k−2)² = k⁴ − 5k³ + 8k² − 4k</div>
-<div class="box ok"><b class="t">Hayotiy misol</b>Dars jadvali: bir vaqtga tushgan imtihonlar — “qo‘shni tugunlar”, vaqtlar — “ranglar”. Shuningdek, kompilyatorda o‘zgaruvchilarni k ta registrga joylash va Wi‑Fi antennalari chastotalarini taqsimlash ham shu masala.</div>
+<div class="w"><h4>Bo‘yash usullarini sanaymiz</h4>
+<select id="cg"><option value="0">Etalon graf</option><option value="1">Uchburchak K₃</option><option value="2">Yo‘l P₃</option><option value="3">Yulduz K₁,₃</option></select>
+<label>Ranglar k = <b id="ckv"></b></label><input type="range" id="ck" min="1" max="6" value="3">
+<button class="k" id="cb">Keyingi bo‘yash</button>
+<svg id="csv" viewBox="0 0 260 170" width="100%"></svg><div class="m" id="cm"></div></div>
+<div class="box ok"><b>Hayotiy misol.</b> Dars jadvali: bir vaqtga tushgan imtihonlar “qo‘shni tugunlar”, vaqtlar “ranglar”. Shuningdek, kompilyatorda o‘zgaruvchilarni k ta registrga joylash va Wi‑Fi antennalari chastotalarini taqsimlash ham shu masala.</div>
 <div class="scroll"><table><tr><th>Graf</th><th>P<sub>G</sub>(k)</th><th>k = 3 da</th></tr>
 <tr><td>Yo‘l P₃ (1−2−3)</td><td>k(k−1)²</td><td>12</td></tr>
 <tr><td>Uchburchak K₃</td><td>k(k−1)(k−2)</td><td>6</td></tr>
@@ -94,17 +86,17 @@ lam, k = sp.symbols('lambda k')
 A = sp.Matrix([[0,1,1,1],[1,0,0,1],[1,0,0,1],[1,1,1,0]])
 print(A.charpoly(lam).as_expr())      # lambda**4 - 5*lambda**2 - 4*lambda
 print(sp.expand(k*(k-1)*(k-2)**2))    # k**4 - 5*k**3 + 8*k**2 - 4*k</code></pre>
-<div class="sum"><b>Xulosa:</b> xarakteristik ko‘phad tugun, qirra va uchburchaklar haqida ma’lumot beradi; xromatik ko‘phad bo‘yash usullari sonini hisoblaydi.</div>
-<details><summary>Savol 1: P(λ) = λ⁵ − 7λ³ − 6λ² + … bo‘lsa, nechta tugun va qirra bor?</summary><p>5 ta tugun, 7 ta qirra (6/2 = 3 ta uchburchak).</p></details>
-<details><summary>Savol 2: K₂ ning xarakteristik ko‘phadi?</summary><p>A = [[0,1],[1,0]] ⇒ λ² − 1 (ildizlari ±1).</p></details>
+<div class="sum">xarakteristik ko‘phad tugun, qirra va uchburchaklar haqida ma’lumot beradi; xromatik ko‘phad bo‘yash usullari sonini hisoblaydi.</div>
+<details><summary>Savol 1: P(λ) = λ⁵ − 7λ³ − 6λ² + … bo‘lsa, nechta tugun va qirra bor?</summary>5 ta tugun, 7 ta qirra (6/2 = 3 ta uchburchak).</details>
+<details><summary>Savol 2: K₂ ning xarakteristik ko‘phadi?</summary>A = [[0,1],[1,0]] ⇒ λ² − 1 (ildizlari ±1).</details>
 </section>
 <section id="map">
 <h2>3. Map (lug‘at) strukturasi</h2>
-<p>Dasturlashda graf ko‘pincha <b>Key‑Value</b> ko‘rinishida saqlanadi (Python <code>dict</code>, Java <code>HashMap</code>, JSON). Kalit — tugun, qiymat — uning qo‘shnilari.</p>
+<p>Dasturlashda graf ko‘pincha <b>Key‑Value</b> ko‘rinishida saqlanadi (Python <code>dict</code>, Java <code>HashMap</code>, JSON). Kalit tugun, qiymat uning qo‘shnilari.</p>
 <div class="scroll"><table><tr><th>Turi</th><th>Yozuv</th><th>Qachon ishlatiladi</th></tr>
 <tr><td>Oddiy Map</td><td><code>graph[u] = {v1, v2}</code></td><td>Faqat ulanish kerak</td></tr>
 <tr><td>Nested Map</td><td><code>graph[u][v] = vazn</code></td><td>Tarozili (masofali) graflar</td></tr></table></div>
-<div class="box ok"><b class="t">Afzalligi</b>Tugun nomi son bo‘lishi shart emas: IP manzil, shahar nomi yoki ID ham kalit bo‘la oladi. <code>v in graph[u]</code> tekshiruvi o‘rtacha <b>O(1)</b> vaqt oladi (ro‘yxatda esa O(deg(u))).</div>
+<div class="box ok"><b>Afzalligi.</b> Tugun nomi son bo‘lishi shart emas: IP manzil, shahar nomi yoki ID ham kalit bo‘la oladi. <code>v in graph[u]</code> tekshiruvi o‘rtacha <b>O(1)</b> vaqt oladi (ro‘yxatda esa O(deg(u))).</div>
 <pre><code>G = {
   "Tosh": {"Sam": 300, "Bux": 600},
   "Sam":  {"Bux": 270},
@@ -120,53 +112,63 @@ G["Xiva"] = {}</code></pre>
 <circle class="n" cx="60" cy="40" r="22"/><circle class="n" cx="320" cy="40" r="22"/><circle class="n" cx="150" cy="150" r="22"/><circle class="n" cx="350" cy="150" r="22" style="stroke-dasharray:4"/>
 <text class="tx" x="60" y="45" style="font-size:12px">Tosh</text><text class="tx" x="320" y="45" style="font-size:12px">Sam</text><text class="tx" x="150" y="155" style="font-size:12px">Bux</text><text class="tx" x="350" y="155" style="font-size:12px">Xiva</text>
 <text class="tx" x="190" y="30" style="font-size:12px">300</text><text class="tx" x="75" y="105" style="font-size:12px">600</text><text class="tx" x="305" y="105" style="font-size:12px">270</text><text class="tx" x="260" y="143" style="font-size:12px">450</text></svg><small>Yo‘naltirilgan tarozili graf va unga qo‘shilgan yangi yo‘nalish</small></div>
-<div class="box warn"><b class="t">Xotira solishtirmasi</b>10 000 ta router, har biri 3 qo‘shni bilan: matritsa 10 000² = 100 000 000 katak, Map esa atigi ≈ 30 000 juftlik (≈ 3300 marta kam).</div>
-<div class="sum"><b>Xulosa:</b> siyrak (kam qirrali) katta tarmoqlar uchun Nested Map eng qulay: xotira O(V + E), qirra qidiruvi O(1).</div>
-<details><summary>Savol 1: Oddiy ro‘yxatga nisbatan Map qirra qidirishni qanday o‘zgartiradi?</summary><p>O(deg(u)) dan O(1) ga tushiradi.</p></details>
-<details><summary>Savol 2: nega yuqoridagi misolda "Tosh" in G["Bux"] False?</summary><p>Graf yo‘naltirilgan, Buxorodan chiquvchi yo‘l yo‘q.</p></details>
+<div class="w"><h4>Matritsa yoki Map: xotira solishtirmasi</h4>
+<label>Routerlar soni V = 10<sup id="mpv"></sup></label><input type="range" id="mp" min="2" max="6" value="4">
+<label>Har birining qo‘shnilari d = <b id="mdv"></b></label><input type="range" id="md" min="1" max="10" value="3">
+<div>Matritsa: V² = <b id="m1"></b> katak</div><div class="bar"><i id="mb1" style="background:var(--acc)"></i></div>
+<div>Map: V·d = <b id="m2"></b> juftlik</div><div class="bar"><i id="mb2" style="background:var(--ok)"></i></div>
+<div class="m" id="mm"></div></div>
+<div class="box warn"><b>Xotira solishtirmasi.</b> 10 000 ta router, har biri 3 qo‘shni bilan: matritsa 10 000² = 100 000 000 katak, Map esa atigi ≈ 30 000 juftlik (≈ 3300 marta kam).</div>
+<div class="sum">siyrak (kam qirrali) katta tarmoqlar uchun Nested Map eng qulay: xotira O(V + E), qirra qidiruvi O(1).</div>
+<details><summary>Savol 1: Oddiy ro‘yxatga nisbatan Map qirra qidirishni qanday o‘zgartiradi?</summary>O(deg(u)) dan O(1) ga tushiradi.</details>
+<details><summary>Savol 2: nega yuqoridagi misolda "Tosh" in G["Bux"] False?</summary>Graf yo‘naltirilgan, Buxorodan chiquvchi yo‘l yo‘q.</details>
 </section>
 <section id="adj">
 <h2>4. Qo‘shnilik matritsasi</h2>
-<p>n tugunli grafning qo‘shnilik matritsasi A — n × n jadval: <b>a<sub>ij</sub> = 1</b>, agar i va j tugunlar qirra bilan ulangan bo‘lsa (yoki vazn w<sub>ij</sub>), aks holda 0.</p>
+<p>n tugunli grafning qo‘shnilik matritsasi A n × n jadval: <b>a<sub>ij</sub> = 1</b>, agar i va j tugunlar qirra bilan ulangan bo‘lsa (yoki vazn w<sub>ij</sub>), aks holda 0.</p>
 <div class="scroll"><table style="max-width:420px"><tr><th>A</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Σ = daraja</th></tr>
 <tr><th>1</th><td>0</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
 <tr><th>2</th><td>1</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
 <tr><th>3</th><td>1</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
 <tr><th>4</th><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td></tr></table></div>
-<div class="box"><b class="t">Xossalari</b>• Yo‘naltirilmagan grafda matritsa simmetrik (A = Aᵀ). • Satr yig‘indisi tugun darajasiga teng. • Oddiy grafda bosh diagonal nol (Tr(A) = 0).</div>
+<div class="box"><b>Xossalari.</b> • Yo‘naltirilmagan grafda matritsa simmetrik (A = Aᵀ). • Satr yig‘indisi tugun darajasiga teng. • Oddiy grafda bosh diagonal nol (Tr(A) = 0).</div>
 <h3>Matritsa darajalari siri</h3>
-<div class="box warn"><b class="t">Teorema</b>Aᵏ matritsaning (i, j) elementi — i dan j gacha uzunligi aynan <b>k qadam</b> bo‘lgan marshrutlar soni.</div>
+<div class="box warn"><b>Teorema.</b> Aᵏ matritsaning (i, j) elementi: i dan j gacha uzunligi aynan <b>k qadam</b> bo‘lgan marshrutlar soni.</div>
 <p>Etalon grafda (A²)₁,₄ = 2: marshrutlar 1→2→4 va 1→3→4. Diagonal (A²)ᵢᵢ = deg(vᵢ), shuning uchun Tr(A²) = 2|E| = 10. Uchburchaklar soni = Tr(A³)/6.</p>
+<div class="w"><h4>Aᵏ ni hisoblaymiz (etalon graf)</h4>
+<label>Qadamlar k = <b id="pkv"></b></label><input type="range" id="pk" min="1" max="5" value="2">
+<label>i: <select id="pi"><option>1</option><option>2</option><option>3</option><option>4</option></select></label> <label>j: <select id="pj"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<div id="pt"></div><div class="m" id="pm"></div></div>
 <pre><code>import numpy as np
 A = np.array([[0,1,1,1],[1,0,0,1],[1,0,0,1],[1,1,1,0]])
 A2 = np.linalg.matrix_power(A, 2)
 A3 = np.linalg.matrix_power(A, 3)
 print(A2[0,3])                 # 2 qadamli yo'llar: 2
 print(np.trace(A3)//6)         # uchburchaklar: 2</code></pre>
-<div class="sum"><b>Xulosa:</b> qo‘shnilik matritsasi tezkor qirra tekshiruvi (O(1)) va Aᵏ orqali marshrut hisoblash uchun qulay, lekin O(V²) xotira talab qiladi.</div>
-<details><summary>Savol 1: A³ ning (i, j) elementi nimani bildiradi?</summary><p>i va j orasidagi aynan 3 qadamli marshrutlar sonini.</p></details>
-<details><summary>Savol 2: uchburchak + dum (1-2-3 uchburchak, 3-4 qirra) grafida Tr(A²) nechaga teng?</summary><p>Darajalar 2, 2, 3, 1 ⇒ yig‘indi 8 = 2|E|.</p></details>
+<div class="sum">qo‘shnilik matritsasi tezkor qirra tekshiruvi (O(1)) va Aᵏ orqali marshrut hisoblash uchun qulay, lekin O(V²) xotira talab qiladi.</div>
+<details><summary>Savol 1: A³ ning (i, j) elementi nimani bildiradi?</summary>i va j orasidagi aynan 3 qadamli marshrutlar sonini.</details>
+<details><summary>Savol 2: uchburchak + dum (1-2-3 uchburchak, 3-4 qirra) grafida Tr(A²) nechaga teng?</summary>Darajalar 2, 2, 3, 1 ⇒ yig‘indi 8 = 2|E|.</details>
 </section>
 <section id="inc">
 <h2>5. Insidentlik matritsasi</h2>
-<p>|V| = n va |E| = m bo‘lsa, B matritsa <b>n × m</b>: satrlar — tugunlar, ustunlar — qirralar. b<sub>ij</sub> = 1, agar vᵢ tugun eⱼ qirraga tegishli bo‘lsa, aks holda 0.</p>
+<p>|V| = n va |E| = m bo‘lsa, B matritsa <b>n × m</b>: satrlar tugunlar, ustunlar qirralar. b<sub>ij</sub> = 1, agar vᵢ tugun eⱼ qirraga tegishli bo‘lsa, aks holda 0. (Yuqoridagi vidjetda “Insidentlik B” tugmasini bosing.)</p>
 <div class="scroll"><table style="max-width:420px"><tr><th></th><th>e1</th><th>e2</th><th>e3</th><th>e4</th><th>e5</th></tr>
 <tr><th>v1</th><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
 <tr><th>v2</th><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
 <tr><th>v3</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
 <tr><th>v4</th><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></table></div>
-<div class="box ok"><b class="t">Tekshirish qoidasi</b>Yo‘naltirilmagan grafda har bir <b>ustun</b> yig‘indisi = 2 (qirra 2 tugunni bog‘laydi), <b>satr</b> yig‘indisi = deg(vᵢ).</div>
+<div class="box ok"><b>Tekshirish qoidasi.</b> Yo‘naltirilmagan grafda har bir <b>ustun</b> yig‘indisi = 2 (qirra 2 tugunni bog‘laydi), <b>satr</b> yig‘indisi = deg(vᵢ).</div>
 <h3>Yo‘naltirilgan graf</h3>
 <p>Qirra tugundan chiqsa −1, tugunga kirsa +1 yoziladi, ustun yig‘indisi 0 bo‘ladi. Masalan, uchburchak e1: v1→v2, e2: v2→v3, e3: v1→v3 uchun:</p>
 <div class="scroll"><table style="max-width:320px"><tr><th>B<sub>dir</sub></th><th>e1</th><th>e2</th><th>e3</th></tr>
 <tr><th>v1</th><td>−1</td><td>0</td><td>−1</td></tr><tr><th>v2</th><td>+1</td><td>−1</td><td>0</td></tr><tr><th>v3</th><td>0</td><td>+1</td><td>+1</td></tr></table></div>
-<div class="box"><b class="t">Qayerda kerak?</b>• Elektr zanjirlarida Kirxgof qonunlari (B·I = 0). • <b>Gipergraflar</b>: bitta qirra 3 va undan ortiq tugunni bog‘lasa, qo‘shnilik matritsasi ishlamaydi — ustunda mos satrlarga 1 qo‘yiladi (masalan, umumiy shina e<sub>hub</sub> = [1,1,1]ᵀ). • Sirtmoq (o‘ziga qaytuvchi qirra) uchun shu tugun qatoriga 2 yoziladi.</div>
+<div class="box"><b>Qayerda kerak?</b> • Elektr zanjirlarida Kirxgof qonunlari (B·I = 0). • <b>Gipergraflar</b>: bitta qirra 3 va undan ortiq tugunni bog‘lasa, qo‘shnilik matritsasi ishlamaydi: ustunda mos satrlarga 1 qo‘yiladi (masalan, umumiy shina e<sub>hub</sub> = [1,1,1]ᵀ). • Sirtmoq (o‘ziga qaytuvchi qirra) uchun shu tugun qatoriga 2 yoziladi.</div>
 <h3>Laplas matritsasi</h3>
 <div class="f">L = B<sub>dir</sub> · B<sub>dir</sub>ᵀ = D − A</div>
-<p>Diagonalda tugun darajalari turadi. K₃ uchun L = [[2,−1,−1],[−1,2,−1],[−1,−1,2]]. Kirxgof teoremasi: bir qator va ustunni o‘chirib, determinant olinsa karkas daraxtlar soni chiqadi: det[[2,−1],[−1,2]] = 3.</p>
-<div class="sum"><b>Xulosa:</b> insidentlik matritsasi tugun–qirra munosabatini beradi, gipergraflar va elektr tarmoqlari uchun mos; undan Laplas matritsasi hosil qilinadi.</div>
-<details><summary>Savol 1: 5 tugun, 8 qirrali graf insidentlik matritsasining o‘lchami?</summary><p>5 × 8.</p></details>
-<details><summary>Savol 2: e4 ustuni [1,0,0,1]ᵀ bo‘lsa, e4 qaysi tugunlarni bog‘laydi?</summary><p>v1 va v4 ni.</p></details>
+<p>Diagonalda tugun darajalari turadi. K₃ uchun L = [[2,−1,−1],[−1,2,−1],[−1,−1,2]]. Kirxgof teoremasi: bir qator va ustunni o‘chirib, determinant olinsa karkas daraxtlar soni chiqadi: det[[2,−1],[−1,2]] = 3. (Vidjetda “Laplas L” tugmasi bu sonni o‘zi hisoblaydi.)</p>
+<div class="sum">insidentlik matritsasi tugun va qirra munosabatini beradi, gipergraflar va elektr tarmoqlari uchun mos; undan Laplas matritsasi hosil qilinadi.</div>
+<details><summary>Savol 1: 5 tugun, 8 qirrali graf insidentlik matritsasining o‘lchami?</summary>5 × 8.</details>
+<details><summary>Savol 2: e4 ustuni [1,0,0,1]ᵀ bo‘lsa, e4 qaysi tugunlarni bog‘laydi?</summary>v1 va v4 ni.</details>
 </section>
 <section id="cmp">
 <h2>6. Besh usulni solishtirish</h2>
@@ -176,8 +178,8 @@ print(np.trace(A3)//6)         # uchburchaklar: 2</code></pre>
 <tr><td>Nested Map</td><td>O(V+E)</td><td>O(1) o‘rtacha</td><td>O(deg(u))</td><td>Katta siyrak tarmoqlar, JSON</td></tr>
 <tr><td>Qo‘shnilik matritsasi</td><td>O(V²)</td><td>O(1)</td><td>O(V)</td><td>Zich graflar, Aᵏ, spektr</td></tr>
 <tr><td>Insidentlik matritsasi</td><td>O(V·E)</td><td>O(E)</td><td>O(E)</td><td>Elektr zanjirlar, gipergraflar</td></tr></table></div>
-<div class="box ok"><b class="t">Amaliy tanlov</b>1 000 000 IP manzil va 2 000 000 paketli tarmoq: matritsa 10¹² katak (taxminan terabaytlar) talab qiladi. Nested Hash Map esa O(V+E) xotira va tez qidiruv beradi — to‘g‘ri tanlov. Marshrutlar sonini yoki spektrni hisoblash kerak bo‘lsa — qo‘shnilik matritsasi.</div>
-<div class="box warn"><b class="t">Qo‘shimcha</b>Bog‘lamli grafda barcha tugun darajalari juft bo‘lsa, Eyler sikli mavjud (darajalarni qo‘shnilik matritsasi satr yig‘indisidan olamiz). C₆ va C₃∪C₃ da tugun va qirra soni, darajalar bir xil, lekin ular izomorf emas: biri bog‘lamli, ikkinchisi ikki komponentali.</div>
+<div class="box ok"><b>Amaliy tanlov.</b> 1 000 000 IP manzil va 2 000 000 paketli tarmoq: matritsa 10¹² katak (taxminan terabaytlar) talab qiladi. Nested Hash Map esa O(V+E) xotira va tez qidiruv beradi: to‘g‘ri tanlov. Marshrutlar sonini yoki spektrni hisoblash kerak bo‘lsa, qo‘shnilik matritsasi.</div>
+<div class="box warn"><b>Qo‘shimcha.</b> Bog‘lamli grafda barcha tugun darajalari juft bo‘lsa, Eyler sikli mavjud (darajalarni qo‘shnilik matritsasi satr yig‘indisidan olamiz). C₆ va C₃∪C₃ da tugun va qirra soni, darajalar bir xil, lekin ular izomorf emas: biri bog‘lamli, ikkinchisi ikki komponentali.</div>
 </section>
 <section id="lugat">
 <h2>Muhim atamalar</h2>
@@ -197,15 +199,58 @@ print(np.trace(A3)//6)         # uchburchaklar: 2</code></pre>
 </section>
 <section id="test">
 <h2>Yakuniy mustahkamlash savollari</h2>
-<details><summary>1. Chizmasi har xil, tuzilishi bir xil graflar nima deyiladi?</summary><p>Izomorf graflar.</p></details>
-<details><summary>2. Xromatik ko‘phad P(k) = k(k−1)(k−2) bo‘lsa, k = 3 da bo‘yash usullari soni?</summary><p>3·2·1 = 6.</p></details>
-<details><summary>3. Yo‘naltirilmagan grafning insidentlik matritsasida ustun yig‘indisi nechaga teng?</summary><p>Doim 2.</p></details>
-<details><summary>4. Yo‘naltirilgan insidentlik matritsasida −1 va +1 nimani bildiradi?</summary><p>−1 — qirra tugundan chiqadi, +1 — tugunga kiradi.</p></details>
-<details><summary>5. Gipergrafni qaysi matritsa ifodalaydi?</summary><p>Insidentlik matritsasi.</p></details>
-<details><summary>6. K₃ da nechta karkas daraxt bor?</summary><p>3 ta (Kirxgof teoremasi: det = 4 − 1 = 3).</p></details>
-<details><summary>7. 10⁶ tugunli siyrak graf uchun qaysi tuzilma mos va nega?</summary><p>Nested Hash Map: O(V+E) xotira va O(1) qidiruv; matritsa 10¹² katak talab qiladi.</p></details>
-<div class="sum"><b>Umumiy xulosa:</b> geometrik tasvir ko‘rish uchun, ko‘phadlar graf invariantlari uchun, Map real dasturlash uchun, matritsalar esa chiziqli algebra usullari uchun mos keladi. Vazifaga qarab tuzilmani tanlang.</div>
+<details><summary>1. Chizmasi har xil, tuzilishi bir xil graflar nima deyiladi?</summary>Izomorf graflar.</details>
+<details><summary>2. Xromatik ko‘phad P(k) = k(k−1)(k−2) bo‘lsa, k = 3 da bo‘yash usullari soni?</summary>3·2·1 = 6.</details>
+<details><summary>3. Yo‘naltirilmagan grafning insidentlik matritsasida ustun yig‘indisi nechaga teng?</summary>Doim 2.</details>
+<details><summary>4. Yo‘naltirilgan insidentlik matritsasida −1 va +1 nimani bildiradi?</summary>−1: qirra tugundan chiqadi, +1: tugunga kiradi.</details>
+<details><summary>5. Gipergrafni qaysi matritsa ifodalaydi?</summary>Insidentlik matritsasi.</details>
+<details><summary>6. K₃ da nechta karkas daraxt bor?</summary>3 ta (Kirxgof teoremasi: det = 4 − 1 = 3).</details>
+<details><summary>7. 10⁶ tugunli siyrak graf uchun qaysi tuzilma mos va nega?</summary>Nested Hash Map: O(V+E) xotira va O(1) qidiruv; matritsa 10¹² katak talab qiladi.</details>
+<div class="sum">geometrik tasvir ko‘rish uchun, ko‘phadlar graf invariantlari uchun, Map real dasturlash uchun, matritsalar esa chiziqli algebra usullari uchun mos keladi. Vazifaga qarab tuzilmani tanlang.</div>
 </section>
+<div class="pn"><a href="dars-08.html">← Oldingi dars</a><a href="dars-10.html">Keyingi dars →</a></div>
 </main>
+<script src="common.js?v=3"></script>
+<script>
+const PAL=["#e8650a","#0b4f8a","#1f8a4c","#b8329b","#d4a017","#5b6675"];
+const POS={3:[[130,25],[50,140],[210,140]],4:[[60,35],[200,35],[60,135],[200,135]],5:[[130,20],[215,70],[185,145],[75,145],[45,70]]};
+const det=M=>{const n=M.length;if(!n)return 1;if(n==1)return M[0][0];let s=0;for(let j=0;j<n;j++){s+=(j%2?-1:1)*M[0][j]*det(M.slice(1).map(r=>r.filter((_,c)=>c!=j)))}return s};
+const mm=(X,Y)=>X.map((r,i)=>Y[0].map((_,j)=>r.reduce((s,_,k)=>s+X[i][k]*Y[k][j],0)));
+function table(M,rl,cl,hot){let s='<table class="mt"><tr><th></th>'+cl.map(c=>"<th>"+c+"</th>").join("")+"</tr>";M.forEach((r,i)=>{s+="<tr><th>"+rl[i]+"</th>"+r.map((v,j)=>'<td class="pop'+(hot&&hot[0]==i&&hot[1]==j?" hot":"")+'" style="animation-delay:'+(i*0.06+j*0.03)+'s">'+v+"</td>").join("")+"</tr>"});return s+"</table>"}
+
+/* 1. grafni o'zingiz yasang */
+let g={n:4,E:[[0,1],[0,2],[0,3],[1,3],[2,3]],sel:-1,tab:"A"};
+function adjM(){const A=Array.from({length:g.n},()=>new Array(g.n).fill(0));g.E.forEach(([a,b])=>{A[a][b]=1;A[b][a]=1});return A}
+function conn(){const seen=[0],A=adjM();for(let i=0;i<seen.length;i++)A[seen[i]].forEach((v,j)=>{if(v&&seen.indexOf(j)<0)seen.push(j)});return seen.length==g.n}
+function wg(){const s=$("g1"),P=POS[g.n];s.innerHTML="";g.E.forEach(([a,b])=>mk("line",{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],stroke:"var(--acc)","stroke-width":2.5},s));P.forEach((p,i)=>{const c=mk("circle",{cx:p[0],cy:p[1],r:18,class:"nd",style:"cursor:pointer"+(g.sel==i?";stroke:var(--acc);stroke-width:4":"")},s);c.onclick=()=>{if(g.sel<0)g.sel=i;else{if(g.sel!=i){const k=g.E.findIndex(e=>(e[0]==g.sel&&e[1]==i)||(e[0]==i&&e[1]==g.sel));if(k>=0)g.E.splice(k,1);else g.E.push([Math.min(g.sel,i),Math.max(g.sel,i)])}g.sel=-1}wg();wm()};mk("text",{x:p[0],y:p[1]+5,class:"tx"},s).textContent=i+1});}
+function wm(){const n=g.n,m=g.E.length,A=adjM(),deg=A.map(r=>r.reduce((a,b)=>a+b,0)),A3=mm(mm(A,A),A),tri=A3.reduce((s,r,i)=>s+r[i],0)/6;let pl;if(n>=3&&m>3*n-6)pl="planar EMAS (|E| = "+m+" &gt; 3|V| − 6 = "+(3*n-6)+")";else if(conn())pl="Eyler: |F| = 2 − "+n+" + "+m+" = "+(2-n+m);else pl="bog‘lamli emas";$("gm").innerHTML="|V| = "+n+", |E| = "+m+" · darajalar: "+deg.join(", ")+" · uchburchaklar: "+tri+"<br>"+pl;
+const lab=A.map((_,i)=>i+1);let h,t;if(g.tab=="A"){h=table(A,lab,lab);t="Satr yig‘indisi = daraja: "+deg.join(", ")}else if(g.tab=="B"){if(!m){h="<p>Qirra yo‘q.</p>";t=""}else{const B=A.map((_,i)=>g.E.map(e=>e[0]==i||e[1]==i?1:0));h=table(B,lab,g.E.map((_,k)=>"e"+(k+1)));t="Har bir ustun yig‘indisi = 2, satr yig‘indisi = daraja"}}else{const L=A.map((r,i)=>r.map((v,j)=>i==j?deg[i]:-v));h=table(L,lab,lab);const sp=conn()?det(L.slice(1).map(r=>r.slice(1))):0;t="Karkas daraxtlar soni (Kirxgof): "+sp}$("gt").innerHTML=h;$("gm2").textContent=t}
+function setn(){g.n=+$("gn").value;g.E=g.E.filter(e=>e[0]<g.n&&e[1]<g.n);g.sel=-1;wg();wm()}
+$("gn").onchange=setn;
+$("ge").onclick=()=>{$("gn").value=4;g.n=4;g.E=[[0,1],[0,2],[0,3],[1,3],[2,3]];g.sel=-1;wg();wm()};
+$("gk").onclick=()=>{g.E=[];for(let i=0;i<g.n;i++)for(let j=i+1;j<g.n;j++)g.E.push([i,j]);g.sel=-1;wg();wm()};
+$("gc").onclick=()=>{g.E=[];g.sel=-1;wg();wm()};
+[["ta","A"],["tb","B"],["tl","L"]].forEach(x=>$(x[0]).onclick=()=>{g.tab=x[1];wm()});
+wg();wm();
+
+/* 2. xromatik ko'phad */
+const CG=[{n:"Etalon",p:[[60,35],[200,35],[60,135],[200,135]],E:[[0,1],[0,2],[0,3],[1,3],[2,3]],f:k=>k*(k-1)*(k-2)*(k-2),t:"k(k−1)(k−2)²"},{n:"K3",p:POS[3],E:[[0,1],[0,2],[1,2]],f:k=>k*(k-1)*(k-2),t:"k(k−1)(k−2)"},{n:"P3",p:[[40,85],[130,85],[220,85]],E:[[0,1],[1,2]],f:k=>k*(k-1)*(k-1),t:"k(k−1)²"},{n:"K1,3",p:[[130,85],[50,30],[210,30],[130,150]],E:[[0,1],[0,2],[0,3]],f:k=>k*Math.pow(k-1,3),t:"k(k−1)³"}];
+let cols=[],ci=-1;
+function cenum(G,k){const n=G.p.length,out=[];(function r(i,c){if(i==n){out.push(c.slice());return}for(let x=0;x<k;x++){c[i]=x;if(G.E.every(e=>!(e[1]==i&&e[0]<i&&c[e[0]]==x)&&!(e[0]==i&&e[1]<i&&c[e[1]]==x)))r(i+1,c)}})(0,[]);return out}
+function cdraw(c){const G=CG[+$("cg").value],s=$("csv");s.innerHTML="";G.E.forEach(([a,b])=>mk("line",{x1:G.p[a][0],y1:G.p[a][1],x2:G.p[b][0],y2:G.p[b][1],stroke:"var(--mut)","stroke-width":2.5},s));G.p.forEach((p,i)=>{mk("circle",{cx:p[0],cy:p[1],r:18,class:"nd",style:c?"fill:"+PAL[c[i]]+";transition:fill .4s":""},s);mk("text",{x:p[0],y:p[1]+5,class:"tx",style:c?"fill:#fff":""},s).textContent=i+1})}
+function cinit(){const G=CG[+$("cg").value],k=+$("ck").value;$("ckv").textContent=k;cols=cenum(G,k);ci=-1;cdraw(null);$("cm").innerHTML="P(k) = "+G.t+" = <b>"+G.f(k)+"</b> · sanab chiqildi: <b>"+cols.length+"</b>"+(cols.length?"":"<br>bunday bo‘yab bo‘lmaydi")}
+$("cg").onchange=$("ck").oninput=cinit;
+$("cb").onclick=()=>{if(!cols.length)return;ci=(ci+1)%cols.length;cdraw(cols[ci]);const G=CG[+$("cg").value];$("cm").innerHTML="P(k) = "+G.t+" = <b>"+cols.length+"</b> · bo‘yash #"+(ci+1)+" / "+cols.length};
+cinit();
+
+/* 3. Map xotirasi */
+function wmem(){const p=+$("mp").value,d=+$("md").value,V=Math.pow(10,p);$("mpv").textContent=p;$("mdv").textContent=d;count($("m1"),V*V,500);count($("m2"),V*d,500);$("mb1").style.width=(2*p/12*100)+"%";$("mb2").style.width=(Math.log10(V*d)/12*100)+"%";$("mm").textContent="Map taxminan "+fm(V/d)+" marta kam xotira ishlatadi"}
+$("mp").oninput=$("md").oninput=wmem;wmem();
+
+/* 4. A^k */
+const A0=[[0,1,1,1],[1,0,0,1],[1,0,0,1],[1,1,1,0]];
+function wpow(){const k=+$("pk").value,i=+$("pi").value-1,j=+$("pj").value-1;$("pkv").textContent=k;let P=A0;for(let t=1;t<k;t++)P=mm(P,A0);$("pt").innerHTML=table(P,[1,2,3,4],[1,2,3,4],[i,j]);const w=[];(function r(path){if(path.length==k+1){if(path[k]==j)w.push(path.join("→"));return}A0[path[path.length-1]].forEach((v,x)=>{if(v)r(path.concat(x+0))})})([i]);let t="(A^"+k+")("+(i+1)+","+(j+1)+") = "+P[i][j]+" marshrut";if(P[i][j]<=10)t+=": "+w.map(x=>x.split("→").map(y=>+y+1).join("→")).join(", ");const tr=P.reduce((s,r,q)=>s+r[q],0);if(k==2)t+="\nTr(A²) = "+tr+" = 2|E|";if(k==3)t+="\nTr(A³)/6 = "+tr/6+" uchburchak";$("pm").style.whiteSpace="pre-line";$("pm").textContent=t}
+$("pk").oninput=$("pi").onchange=$("pj").onchange=wpow;wpow();
+</script>
 </body>
 </html>
