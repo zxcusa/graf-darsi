@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>8-dars: Graflar nazariyasiga kirish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>8-dars: Graflar nazariyasiga kirish</h1><p>Kyonigsberg ko‘priklari, tugun darajasi, graf turlari, saqlash tuzilmalari, DFS va BFS · <a href="index.html">Bosh sahifa</a></p></header>
+<nav><a href="#s1">Tarix</a><a href="#s2">Ta’rif</a><a href="#s3">Daraja</a><a href="#s4">Turlar</a><a href="#s5">Saqlash</a><a href="#s6">DFS/BFS</a><a href="#s7">Amaliyot</a><a href="#lugat">Atamalar</a><a href="#test">Savollar</a></nav>
+<main>
+
+<section id="s1">
+<h2>1. Kombinatorikadan graflarga: Kyonigsberg ko‘priklari</h2>
+<p>Hozirgacha to‘plamlarni, tanlash va tartiblash qoidalarini (Cₙᵏ, Pₙ, Aₙᵏ) o‘rgandik. Qidiruv daraxtlari, labirintlar, serverlar tarmog‘i va ijtimoiy aloqalar esa matematikaning yangi bo‘limi — <b>graflar nazariyasi</b> obyektlaridir.</p>
+<div class="box"><b class="t">1736-yil, Kyonigsberg masalasi</b>Pregel daryosi shaharni 4 ta quruqlik qismiga (A, B, C, D) ajratgan va ular 7 ta ko‘prik bilan bog‘langan. Savol: har bir ko‘prikdan aynan bir marta o‘tib sayr qilish mumkinmi? Leonhard Eyler quruqliklarni <b>nuqta (tugun)</b>, ko‘priklarni <b>chiziq (qirra)</b> deb belgiladi, ya’ni tarixda birinchi graf modelini yaratdi va bunday yo‘l mavjud emasligini isbotladi.</div>
+<h3>▶ Animatsiya: o‘zingiz sinab ko‘ring</h3>
+<p>Avval boshlang‘ich quruqlikni, keyin qo‘shnisini bosing. O‘tilgan ko‘prik yashil bo‘ladi.</p>
+<div class="w"><div id="kw"></div><div class="m" id="mk2">Boshlang‘ich quruqlikni tanlang</div><button class="k" id="kr">↺ Qaytadan</button></div>
+<p><b>Sabab:</b> deg(A) = 5, deg(B) = deg(C) = deg(D) = 3, ya’ni hamma tugunning darajasi toq. Bunday yo‘lda har bir oraliq tugunga kirib-chiqish juft sondagi qirrani talab qiladi.</p>
+<div class="sum"><b>Xulosa:</b> Eyler real masalani nuqtalar va chiziqlar (graf) ko‘rinishiga keltirib, graflar nazariyasiga asos soldi.</div>
+<details><summary>Savol: graflarga asos solgan olim va u yechgan muammo?</summary><p>Leonhard Eyler (1736), Kyonigsbergning 7 ko‘prigi muammosi.</p></details>
+</section>
+
+<section id="s2">
+<h2>2. Grafning ta’rifi va terminologiya</h2>
+<div class="box"><b class="t">Ta’rif</b><b>Graf</b> deb, bo‘sh bo‘lmagan V tugunlar (uchlar) to‘plami va tugun juftliklarini bog‘lovchi E qirralar to‘plamidan iborat G = (V, E) juftlikka aytiladi. V — Vertices (tugunlar), E — Edges (qirralar).</div>
+<div class="scroll"><table><tr><th>Tushuncha</th><th>Ma’nosi</th></tr>
+<tr><td>Qo‘shni tugunlar (Adjacent)</td><td>bitta qirra bilan bevosita bog‘langan ikki tugun</td></tr>
+<tr><td>Insidentlik</td><td>e = (u, v) qirra u va v tugunlarga insident</td></tr>
+<tr><td>Sirtmoq (Loop)</td><td>tugunni o‘z-o‘ziga bog‘lovchi qirra</td></tr>
+<tr><td>Karrali qirralar</td><td>ikki tugun orasidagi bir nechta parallel qirra</td></tr>
+<tr><td>Oddiy graf</td><td>sirtmoqsiz va karrali qirralarsiz graf</td></tr>
+<tr><td>Marshrut (Walk)</td><td>tugun va qirralarning ixtiyoriy ketma-ketligi, takrorlanishi mumkin: A→B→C→B→D</td></tr>
+<tr><td>Oddiy yo‘l (Path)</td><td>hech bir tugun takrorlanmaydigan marshrut: A→B→C→D</td></tr>
+<tr><td>Sikl (Cycle)</td><td>boshi va oxiri bir xil yopiq yo‘l: A→B→C→A</td></tr></table></div>
+<div class="box ok"><b class="t">Hayotiy misol</b>Kompyuter tarmog‘ida V — kompyuterlar va serverlar, E — ularni bog‘lovchi tarmoq kabellari yoki Wi‑Fi aloqasi.</div>
+<div class="sum"><b>Xulosa:</b> G = (V, E): tugunlar va qirralar; oddiy graf — sirtmoqsiz va karrali qirrasiz.</div>
+<details><summary>Savol: A→B→C→A ketma-ketligi graf nazariyasida nima deyiladi?</summary><p>Sikl (yopiq marshrut).</p></details>
+</section>
+
+<section id="s3">
+<h2>3. Tugun darajasi va qo‘l berib ko‘rishish lemmasi</h2>
+<p><b>deg(v)</b> — v tugunga tutashgan qirralar soni (sirtmoq darajaga +2 qo‘shadi).</p>
+<div class="box warn"><b class="t">Qo‘l berib ko‘rishish lemmasi (Handshaking)</b>Yo‘naltirilmagan grafda barcha tugunlar darajalari yig‘indisi qirralar sonining ikki baravariga teng: <b>Σ deg(v) = 2|E|</b>. Natija: <b>toq darajali tugunlar soni doim juft</b>.</div>
+<p>Har bir qirra ikki tugunning darajasiga 1 tadan qo‘shadi, shuning uchun yig‘indi 2|E| bo‘ladi. Masalan, tarmoqdagi 6 serverning darajalari 4, 4, 3, 3, 2, 2: yig‘indi 18, demak |E| = 9 ta kabel.</p>
+<h3>▶ Animatsiya: o‘z grafingizni yasang</h3>
+<p>Ikki tugunni ketma-ket bosing: qirra paydo bo‘ladi (yana bossangiz, o‘chadi). Darajalar yig‘indisi doim 2|E| ga tengligini kuzating.</p>
+<div class="w"><div id="hw"></div><div class="m" id="mh">Tugunlarni bosing</div><button class="k" id="hr">↺ Tozalash</button></div>
+<h3>Yo‘naltirilgan graflar (digraflar)</h3>
+<p>Yo‘naltirilgan grafda qirra (u, v) u dan chiqib v ga kiradi. <b>deg⁻(v)</b> — kirish darajasi (kiruvchi yoylar), <b>deg⁺(v)</b> — chiqish darajasi. Muvozanat: Σ deg⁻(v) = Σ deg⁺(v) = |E|.</p>
+<p>Tugunni bosing: chiqish yoylari yashil, kirish yoylari ko‘k bo‘ladi.</p>
+<div class="w"><div id="dw"></div><div class="m" id="md">Tugunni bosing</div></div>
+<div class="box ok"><b class="t">IT misoli</b>Telegramdagi shaxsiy yozishmalar yo‘naltirilmagan graf (ikki tomonlama aloqa). Instagramda “Follow” yo‘naltirilgan graf (bir tomonlama obuna). Google PageRank’da eng ko‘p kirish darajasiga ega sahifa qidiruvda birinchi chiqadi.</div>
+<div class="sum"><b>Xulosa:</b> Σ deg(v) = 2|E|; toq darajali tugunlar soni juft; digrafda Σ deg⁻ = Σ deg⁺ = |E|.</div>
+<details><summary>Savol: 5 tugunli grafda darajalar yig‘indisi 14. Nechta qirra bor?</summary><p>2|E| = 14, |E| = 7.</p></details>
+<details><summary>Savol: darajalari 3, 3, 2, 1 bo‘lgan graf bormi?</summary><p>Yo‘q: yig‘indi 9 toq, 2|E| ga bo‘linmaydi.</p></details>
+</section>
+
+<section id="s4">
+<h2>4. Maxsus graf turlari</h2>
+<div class="scroll"><table><tr><th>Tur</th><th>Ta’rif</th><th>Qirralar soni</th></tr>
+<tr><td>To‘liq graf Kₙ</td><td>har bir tugun qolgan barchasi bilan bog‘langan</td><td>Cₙ² = n(n−1)/2</td></tr>
+<tr><td>Ikki bo‘lakli Kₘ,ₙ</td><td>tugunlar V₁ va V₂ ga bo‘linadi, qirralar faqat ular orasida (ishchilar va vazifalar)</td><td>m · n</td></tr>
+<tr><td>Daraxt</td><td>siklsiz bog‘lamli graf</td><td>n − 1</td></tr></table></div>
+<p>Ikki bo‘lakli grafda faqat juft uzunlikdagi sikllar (4, 6, 8, …) bo‘ladi, shuning uchun unda uchburchak hosil bo‘lmaydi.</p>
+<h3>▶ Animatsiya: Kₙ va daraxt</h3>
+<div class="w"><button class="k on" id="bK">To‘liq graf Kₙ</button><button class="k" id="bT">Daraxt</button><div>Tugunlar n: <b id="vkn">5</b> <input type="range" id="rkn" min="2" max="8" value="5"></div><div id="kg"></div><div class="m" id="mkn"></div></div>
+<div class="sum"><b>Xulosa:</b> Kₙ da qirralar soni n(n−1)/2, daraxtda n−1; qirralar soni qisqa formula bilan topiladi.</div>
+<details><summary>Savol: K₆ da nechta qirra bor? K₃,₄ da-chi?</summary><p>K₆: C(6,2) = 15. K₃,₄: 3 · 4 = 12 qirra, 3 + 4 = 7 tugun.</p></details>
+<details><summary>Savol: 10 kompyuter daraxt topologiyasida. Nechta kabel?</summary><p>10 − 1 = 9.</p></details>
+</section>
+
+<section id="s5">
+<h2>5. Kompyuter grafni qanday saqlaydi?</h2>
