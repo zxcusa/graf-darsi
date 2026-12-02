@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>11-dars: Daraxtlar va ostov daraxti</title>
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.c.dim{opacity:.25;text-decoration:line-through}.c.hot{transform:scale(1.06)}
+.big{font-size:1.5rem;font-weight:800;color:var(--ok)}.m b{color:var(--pri)}
+ol.st{text-align:left;padding-left:22px}ol.st li{margin:5px 0}
+input[type=number]{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--bg);color:var(--fg);max-width:100%}
+input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
+.sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
+.pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+nav{padding-left:132px}table.mt{width:auto;margin:6px auto;font-size:.9rem}table.mt td,table.mt th{text-align:center;padding:3px 8px}
+.lg{font:600 .85rem ui-monospace,Menlo,monospace;text-align:left;margin:6px 0;max-height:150px;overflow:auto}
+</style>
+</head>
+<body>
+<header><h1>11-dars. Daraxtlar va ostov daraxti</h1><p>Bog‘lamlilik, daraxt xossalari, Prifer, Kirxgof, Kruskal va Prim · Axmedov D.M., Tashkent International University</p></header>
+<nav><a href="#bg">Bog‘lamlilik</a><a href="#dx">Daraxt</a><a href="#pf">Prifer</a><a href="#os">Ostov</a><a href="#mst">MST</a><a href="#amal">Amaliyot</a><a href="#yak">Savollar</a></nav>
+<main>
+
+<section id="bg">
+<h2>1. Bog‘lamlilik, ko‘prik va cut-vertex</h2>
+<p>Graf <b>bog‘lamli</b>, agar har ikki tugun orasida yo‘l bo‘lsa. Aks holda u komponentalarga bo‘linadi, ularning soni c(G). Daraxt: sikli yo‘q bog‘lamli graf, minimal bog‘lamli tarmoq karkasi.</p>
+<div class="box"><b>Ko‘prik:</b> olib tashlansa c(G) ortadigan qirra (u hech bir siklda yotmaydi). <b>Cut-vertex:</b> olib tashlansa c(G) ortadigan tugun. Daraxtda har bir qirra ko‘prik. Uitni: κ(G) ≤ λ(G) ≤ δ(G).</div>
+<div class="w"><h4>Kabelni bosib uzing (qirraga teging)</h4>
+<button class="k" id="bs">Ko‘prik va cut-vertex</button><button id="br">Tiklash</button>
+<svg id="bsv" viewBox="0 0 280 165" width="100%"></svg><div class="m" id="bm"></div></div>
+<div class="box ok"><b>Metrika.</b> Masofa d(u,v), eksentritet e(v) = max d(v,·), radius = min e(v), diametr = max e(v), markaz = e(v) = radius bo‘lgan tugunlar (Data Center uchun qulay joy). Digrafda: kuchli bog‘lamli (u→v va v→u) va kuchsiz bog‘lamli (yo‘nalishsiz bog‘lamli).</div>
+<div class="sum">kabel uzilishi komponentalar sonini oshirsa, bu qirra ko‘prik: tarmoqning zaif nuqtasi.</div>
+<details><summary>Savol: 20 tugun va 16 qirrali o‘rmonda nechta komponenta bor?</summary>c = |V| − |E| = 20 − 16 = 4.</details>
+</section>
+
+<section id="dx">
+<h2>2. Daraxt xossalari va markaz</h2>
+<div class="f">|E| = |V| − 1 &nbsp;&nbsp; (o‘rmonda |E| = |V| − c)</div>
+<div class="box"><b>5 ekvivalent xossa</b> (n tugunli G): 1) bog‘lamli va siklsiz; 2) har ikki tugun orasida aynan bitta yo‘l; 3) bog‘lamli va |E| = n−1 (hamma qirra ko‘prik); 4) siklsiz va |E| = n−1; 5) siklsiz, lekin ixtiyoriy yangi qirra aynan bitta sikl hosil qiladi.</div>
+<p><b>Barglar teoremasi:</b> n ≥ 2 tugunli daraxtda kamida 2 ta barg bor (Σdeg = 2n−2). Zanjir P<sub>n</sub> da 2 ta, yulduz K<sub>1,n−1</sub> da n−1 ta barg. Binar daraxt: k-bosqichda ≤ 2<sup>k</sup> tugun, balandligi h daraxtda jami ≤ 2<sup>h+1</sup>−1; to‘liq binar daraxtda L = I + 1.</p>
+<div class="w"><h4>Jordan: barglarni qavatma-qavat uzish</h4>
+<select id="ts"><option value="0">7 tugunli daraxt</option><option value="1">5 tugunli daraxt (1-4, 2-4, 3-5, 4-5)</option></select>
+<button class="k" id="tb">Barglarni uz</button><button id="tr">Qayta</button>
+<svg id="tsv" viewBox="0 0 280 165" width="100%"></svg><div class="m" id="tm"></div></div>
+<div class="sum">daraxt markazi Jordan teoremasiga ko‘ra 1 ta tugun yoki 2 ta qo‘shni tugun.</div>
+<details><summary>Savol: 15 serverdan iborat bog‘langan daraxtda nechta kabel bor?</summary>15 − 1 = 14.</details>
+</section>
+
+<section id="pf">
+<h2>3. Keli formulasi va Prifer kodi</h2>
+<p><b>Keli (1889):</b> n ta raqamlangan tugun ustida n<sup>n−2</sup> ta turli daraxt. <b>Prifer kodi:</b> daraxt n−2 uzunlikdagi sonlar ketma-ketligiga bir qiymatli kodlanadi: eng kichik raqamli bargni uzing, uning qo‘shnisini yozing, 2 tugun qolguncha takrorlang. Tugun darajasi = kodda necha marta uchrashi + 1.</p>
+<div class="w"><h4>Kodlash (5 tugunli daraxt) va dekodlash</h4>
+<button class="k" id="pb">Kodlash: qadam</button><button id="pr">Qayta</button>
+<select id="pd"><option value="4,4,5">[4, 4, 5]</option><option value="2,2,2">[2, 2, 2]</option></select><button class="k" id="pdb">Dekodla</button>
+<svg id="psv" viewBox="0 0 280 165" width="100%"></svg><div class="m" id="pm"></div></div>
+<div class="sum">n tugunli daraxt ⇄ (n−2) uzunlikdagi kod, shuning uchun jami n<sup>n−2</sup> ta daraxt bor.</div>
+<details><summary>Savol: n = 6 raqamlangan serverda nechta turli daraxt qurish mumkin?</summary>6⁴ = 1296.</details>
+</section>
+
+<section id="os">
+<h2>4. Ostov daraxti (Spanning tree)</h2>
+<p>Bog‘lamli G ning ostov daraxti: barcha tugunlarni o‘z ichiga olgan daraxt-qism graf. Ortiqcha qirralar (xordalar) soni <b>sikllomatik son</b>:</p>
+<div class="f">ν(G) = |E| − |V| + c(G)</div>
+<p><b>Kirxgof teoremasi:</b> Laplas matritsasi L = D − A dan bir qator va bir ustunni o‘chirib, determinant olinsa, ostov daraxtlar soni chiqadi. <b>BFS ostovi</b> ildizdan eng qisqa yo‘llarni saqlaydi (keng, past), <b>DFS ostovi</b> uzun zanjir hosil qiladi.</p>
+<div class="w"><h4>Ostov daraxtlarni sanaymiz</h4>
+<select id="ks"><option value="0">Olmos (4 tugun, 5 qirra)</option><option value="1">K₄</option><option value="2">Uy (6 qirra)</option><option value="3">Uy + diagonal (7 qirra)</option></select>
+<svg id="ksv" viewBox="0 0 280 165" width="100%"></svg><div id="kt"></div><div class="m" id="km"></div>
+<label>Keli: n = <b id="cnv"></b></label><input type="range" id="cn" min="2" max="8" value="4"><div class="m" id="cm"></div></div>
+<div class="sum">Kirxgof determinanti, to‘g‘ridan-to‘g‘ri sanash va Keli formulasi bir xil natija beradi.</div>
+<details><summary>Savol: |V| = 8, |E| = 12 bog‘lamli grafni ostov daraxtga aylantirish uchun nechta qirra o‘chiriladi?</summary>ν = 12 − 8 + 1 = 5.</details>
+</section>
+
+<section id="mst">
+<h2>5. Minimal ostov daraxti: Kruskal va Prim</h2>
+<p>Tarozili grafda umumiy narxi eng kichik ostov daraxt. Ochko‘z algoritmlar uni aniq topadi.</p>
+<div class="scroll"><table><tr><th></th><th>Kruskal</th><th>Prim</th></tr>
+<tr><td>Tamoyil</td><td>eng arzon qirralarni saralab oladi (o‘rmon)</td><td>bitta tugundan daraxtni o‘stiradi</td></tr>
+<tr><td>Tuzilma</td><td>DSU (Union-Find)</td><td>Min-Heap</td></tr>
+<tr><td>Vaqt</td><td>O(E log E)</td><td>O(E log V)</td></tr>
+<tr><td>Qachon</td><td>siyrak graflar</td><td>zich graflar</td></tr></table></div>
+<div class="w"><h4>6 serverli tarmoqda MST</h4>
+<select id="ms"><option value="k">Kruskal</option><option value="p">Prim (1-tugundan)</option></select>
+<button class="k" id="mb">Qadam</button><button id="mr">Qayta</button>
+<svg id="msv" viewBox="0 0 280 165" width="100%"></svg><div class="lg" id="ml"></div><div class="m" id="mm"></div></div>
+<pre><code>import networkx as nx
+G = nx.Graph()
+G.add_weighted_edges_from([("A","B",2),("B","C",1),("A","C",4),("B","D",5),
+                           ("C","E",3),("B","E",6),("D","E",2)])
+print(nx.is_connected(G), list(nx.bridges(G)))
+mst = nx.minimum_spanning_tree(G, algorithm="kruskal")
+print(mst.size(weight="weight"))   # 8.0</code></pre>
+<div class="box ok"><b>STP (IEEE 802.1D).</b> Ethernet kommutatorlarida paketlar cheksiz aylanmasligi (Broadcast Storm) uchun ostov daraxt quriladi, ortiqcha (xorda) portlar bloklanadi.</div>
+<div class="sum">Kruskal siklga olib keladigan qirrani rad etadi; Prim har safar daraxtni tashqaridagi eng arzon qirra bilan kengaytiradi.</div>
+<details><summary>Savol: Kruskal va Prim asosiy farqi?</summary>Kruskal saralangan qirralarni oladi (o‘rmon), Prim bitta tugundan daraxt o‘stiradi.</details>
+</section>
+
+<section id="amal">
+<h2>Amaliyot: 40 ta animatsion masala</h2>
+<p>Masalani tanlang, javob haqida o‘ylang, so‘ng yechimni qadam-baqadam oching. Sonli savollarda javobni kiritib tekshirish mumkin.</p>
+<div class="w"><select id="tsel"></select>
+<p id="tq" style="margin:8px 0"></p>
+<input type="number" id="tin" placeholder="Javobingiz (sonli savol)"> <button id="tchk">Tekshirish</button><br>
+<button class="k" id="tnx">Keyingi qadam</button><button id="tall">Hammasi</button><button id="trs">Qayta</button>
+<div class="m" id="tfb"></div><ol class="st" id="tst"></ol><div class="big" id="tans"></div></div>
+<details><summary>Barcha javoblar jadvali</summary><div class="scroll"><table><thead><tr><th>#</th><th>Javob</th></tr></thead><tbody id="ttb"></tbody></table></div></details>
+<div class="box warn"><b>PDF bo‘yicha eslatmalar.</b> Amaliyot PDF si skan (rasm) edi, matn OCR bilan o‘qildi va chizmalardagi graflar savol va yechimlar matnidan tiklandi. Javoblar qayta hisoblandi. Aniqliklar:<br>1) Titulda “50 ta masala” yozilgan, aslida 30 ta.<br>2) 14-masalada “Prifer kodi (5 ta son)” deyilgan: 5 tugunli daraxtda kod 3 ta son ([4,4,5]).<br>3) Python izohida MaxST uchun “27.0” yozilgan: to‘g‘risi 25.0.<br>4) Yechimlar slaydida 11–12-masala raqamlari adashgan; 21-masala yechimida 5 ta emas, faqat 3 ta qirra berilgan.<br>5) Ma’ruza 5-savoli darajalari 3, 3, 2, 1, 1, 1, 1 (yig‘indi 12 = 2·6).</div>
+</section>
+
+<section id="yak">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. Daraxtning 3 ta ekvivalent xossasini ayting.</summary>Bog‘lamli va siklsiz; ikki tugun orasida yagona yo‘l; |E| = n−1 va barcha qirralar ko‘prik.</details>
+<details><summary>2. Jordan teoremasiga ko‘ra daraxt markazi nechta tugundan iborat?</summary>Aynan 1 ta yoki o‘zaro qo‘shni 2 ta tugun.</details>
+<details><summary>3. STP qanday xavfning oldini oladi?</summary>Siklik paket aylanishi, ya’ni Broadcast Storm.</details>
+<details><summary>4. To‘liq binar daraxtda 15 ta ichki tugun bo‘lsa, barglar soni?</summary>L = I + 1 = 16.</details>
+<details><summary>5. Ko‘prik MST ga kiradimi?</summary>Ha, har doim: u olinsa graf uziladi.</details>
+</section>
+
+<div class="pn"><a href="dars-10.html">← Oldingi dars</a><a href="dars-12.html">Keyingi dars →</a></div>
+</main>
+<script src="common.js?v=3"></script>
+<script>
+function h(tag,cls,txt,par){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+const BL="#0b4f8a",OR="#e8650a",GN="#1f8a4c",RD="#c0392b",YL="#d4a017",PAL=["#0b4f8a","#e8650a","#1f8a4c","#b8329b","#5b6675","#d4a017"];
+function gr(s,P,E,o){o=o||{};s.innerHTML="";E.forEach((e,i)=>{const a=P[e[0]],b=P[e[1]],c=(o.ec&&o.ec[i])||"var(--mut)",l=mk("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,"stroke-width":(o.ew&&o.ew[i])||2.5,"stroke-dasharray":o.ed&&o.ed[i]?"6 5":""},s);if(o.oe){const t=mk("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"transparent","stroke-width":18,style:"cursor:pointer"},s);t.onclick=()=>o.oe(i)}if(o.el&&o.el[i]!=null)mk("text",{x:(a[0]+b[0])/2+7,y:(a[1]+b[1])/2-4,class:"tx",style:"font-size:12px;fill:var(--acc)"},s).textContent=o.el[i]});P.forEach((p,i)=>{if(o.hide&&o.hide[i])return;mk("circle",{cx:p[0],cy:p[1],r:o.r||15,class:"nd",style:(o.nf&&o.nf[i]?"fill:"+o.nf[i]:"")},s);mk("text",{x:p[0],y:p[1]+5,class:"tx",style:o.nf&&o.nf[i]?"fill:#fff":""},s).textContent=o.lab?o.lab[i]:i+1})}
+const circ=(n,cx,cy,r)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos((-90+i*360/n)*Math.PI/180),cy+r*Math.sin((-90+i*360/n)*Math.PI/180)]);
+function comps(n,E,rv,lab){const p=[];for(let i=0;i<n;i++)p[i]=i;const f=x=>p[x]==x?x:(p[x]=f(p[x]));E.forEach(e=>{if(e[0]!=rv&&e[1]!=rv)p[f(e[0])]=f(e[1])});let c=0;for(let i=0;i<n;i++)if(i!=rv&&f(i)==i)c++;if(lab)for(let i=0;i<n;i++)lab[i]=f(i);return c}
+const det=M=>{const n=M.length;if(!n)return 1;if(n==1)return M[0][0];let s=0;for(let j=0;j<n;j++)s+=(j%2?-1:1)*M[0][j]*det(M.slice(1).map(r=>r.filter((_,c)=>c!=j)));return s};
+
+/* 1. bog'lamlilik */
+const BP=[[25,35],[25,130],[80,82],[135,82],[180,35],[180,130],[255,45],[255,120]],BE=[[0,1],[0,2],[1,2],[2,3],[3,4],[3,5],[6,7]];
+let brem=[],bshow=false;
+function bdraw(){const E=BE.filter((_,i)=>!brem[i]),lab=[],c=comps(8,E,-1,lab),roots=[...new Set(lab)],nf=lab.map(x=>PAL[roots.indexOf(x)%6]),ec=[],ew=[],ed=[];let br=[],cv=[];BE.forEach((e,i)=>{if(brem[i]){ec[i]="var(--line)";ew[i]=1.5;ed[i]=1}else if(bshow&&comps(8,E.filter(x=>x!==e))>c){ec[i]=RD;ew[i]=6;br.push((e[0]+1)+"-"+(e[1]+1))}});if(bshow)for(let v=0;v<8;v++)if(comps(8,E,v)>c-(E.some(e=>e[0]==v||e[1]==v)?0:1)){}
+if(bshow)for(let v=0;v<8;v++){const deg=E.filter(e=>e[0]==v||e[1]==v).length;if(deg&&comps(8,E,v)>c)cv.push(v+1)}
+gr($("bsv"),BP,BE,{ec:ec,ew:ew,ed:ed,nf:nf,oe:i=>{brem[i]=!brem[i];bdraw()}});$("bm").innerHTML="Komponentalar: c(G) = <b>"+c+"</b> · |E| = "+E.length+(bshow?"<br>Ko‘priklar: "+(br.join(", ")||"yo‘q")+" · cut-vertex: "+(cv.join(", ")||"yo‘q"):"")}
+$("bs").onclick=()=>{bshow=!bshow;bdraw()};$("br").onclick=()=>{brem=[];bdraw()};bdraw();
+
+/* 2. markaz */
+const TT=[{P:[[30,40],[30,125],[85,82],[140,82],[195,82],[250,40],[250,125]],E:[[0,2],[1,2],[2,3],[3,4],[4,5],[4,6]]},{P:[[40,40],[40,125],[250,82],[110,82],[190,82]],E:[[0,3],[1,3],[2,4],[3,4]]}];
+let trem=[],trd=0;
+function tinit(){trem=[];trd=0;tdraw();const T=TT[+$("ts").value],n=T.P.length,deg=new Array(n).fill(0);T.E.forEach(e=>{deg[e[0]]++;deg[e[1]]++});$("tm").innerHTML="|V| = "+n+", |E| = "+T.E.length+" = |V| − 1 · barglar: "+deg.filter(d=>d==1).length+" · Σdeg = "+deg.reduce((a,b)=>a+b,0)+" = 2(n−1)"}
+function tdraw(){const T=TT[+$("ts").value],nf=[];T.P.forEach((_,i)=>{if(trem[i])nf[i]="#9aa7b8"});gr($("tsv"),T.P,T.E,{nf:nf,ec:T.E.map(e=>trem[e[0]]||trem[e[1]]?"var(--line)":"var(--mut)")})}
+$("tb").onclick=()=>{const T=TT[+$("ts").value],n=T.P.length,alive=[];for(let i=0;i<n;i++)if(!trem[i])alive.push(i);if(alive.length<=2)return;const deg={};alive.forEach(v=>deg[v]=0);T.E.forEach(e=>{if(!trem[e[0]]&&!trem[e[1]]){deg[e[0]]++;deg[e[1]]++}});const lv=alive.filter(v=>deg[v]<=1);lv.forEach(v=>trem[v]=true);trd++;const left=alive.filter(v=>!trem[v]);tdraw();if(left.length<=2){const nf=[];left.forEach(v=>nf[v]=YL);T.P.forEach((_,i)=>{if(trem[i])nf[i]="#9aa7b8"});gr($("tsv"),T.P,T.E,{nf:nf,ec:T.E.map(e=>trem[e[0]]||trem[e[1]]?"var(--line)":"var(--mut)")});$("tm").innerHTML=trd+"-qadam: "+lv.map(x=>x+1).join(", ")+" uzildi.<br>Markaz: <b>"+left.map(x=>x+1).join(" va ")+"</b> ("+left.length+" ta tugun)"}else $("tm").textContent=trd+"-qadam: barglar "+lv.map(x=>x+1).join(", ")+" uzildi, qolgan "+left.length+" ta"};
+$("tr").onclick=tinit;$("ts").onchange=tinit;tinit();
+
+/* 3. Prifer */
+const PT={P:[[40,40],[40,125],[250,82],[110,82],[190,82]],E:[[0,3],[1,3],[2,4],[3,4]]};
+let prem=[],pcode=[];
+function pinit(){prem=[];pcode=[];gr($("psv"),PT.P,PT.E,{});$("pm").textContent="Daraxt: 1-4, 2-4, 3-5, 4-5. “Kodlash” ni bosing"}
+$("pb").onclick=()=>{const n=5;if(pcode.length>=n-2)return;const deg=new Array(n).fill(0);PT.E.forEach((e,i)=>{if(!prem[i]){deg[e[0]]++;deg[e[1]]++}});let l=-1;for(let v=0;v<n;v++)if(deg[v]==1){l=v;break}const ei=PT.E.findIndex((e,i)=>!prem[i]&&(e[0]==l||e[1]==l)),nb=PT.E[ei][0]==l?PT.E[ei][1]:PT.E[ei][0];prem[ei]=true;pcode.push(nb+1);gr($("psv"),PT.P,PT.E,{ec:PT.E.map((e,i)=>prem[i]?OR:"var(--mut)"),ed:prem,ew:PT.E.map((e,i)=>i==ei?5:2.5)});$("pm").innerHTML=(pcode.length)+"-qadam: eng kichik barg "+(l+1)+" uzildi, qo‘shnisi "+(nb+1)+" yoziladi<br>Kod: <b>["+pcode.join(", ")+"]</b>"+(pcode.length==n-2?" (n − 2 = 3 ta son)":"")};
+$("pr").onclick=pinit;
+$("pdb").onclick=()=>{const code=$("pd").value.split(",").map(Number),n=code.length+2,deg=new Array(n+1).fill(1),E=[],steps=[];code.forEach(x=>deg[x]++);code.forEach(x=>{let l=1;while(deg[l]!=1)l++;E.push([l-1,x-1]);steps.push(l+"–"+x);deg[l]--;deg[x]--});const rest=[];for(let v=1;v<=n;v++)if(deg[v]==1)rest.push(v);E.push([rest[0]-1,rest[1]-1]);steps.push(rest[0]+"–"+rest[1]);gr($("psv"),circ(n,140,82,62),E,{ec:E.map(()=>GN),ew:E.map(()=>4)});$("pm").innerHTML="Kod ["+code.join(", ")+"] → qirralar: "+steps.join(", ")+(code.every(x=>x==code[0])?"<br>Yulduz daraxt: "+code[0]+"-tugun markaz (daraja "+(code.length+1)+")":"")};
+pinit();
+
+/* 4. ostovlar */
+const KG=[{P:[[60,25],[220,25],[60,140],[220,140]],E:[[0,1],[0,2],[0,3],[1,3],[2,3]]},{P:[[60,25],[220,25],[220,140],[60,140]],E:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]},{P:[[140,12],[70,65],[210,65],[70,135],[210,135]],E:[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4]]},{P:[[140,12],[70,65],[210,65],[70,135],[210,135]],E:[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[1,4]]}];
+function wk(){const g=KG[+$("ks").value],n=g.P.length,A=Array.from({length:n},()=>new Array(n).fill(0));g.E.forEach(e=>{A[e[0]][e[1]]=1;A[e[1]][e[0]]=1});const L=A.map((r,i)=>r.map((v,j)=>i==j?r.reduce((a,b)=>a+b,0):-v)),M=L.slice(1).map(r=>r.slice(1)),d=det(M);let cnt=0;(function r(i,ch){if(ch.length==n-1){if(comps(n,ch)==1)cnt++;return}if(g.E.length-i<n-1-ch.length)return;for(let j=i;j<g.E.length;j++)r(j+1,ch.concat([g.E[j]]))})(0,[]);gr($("ksv"),g.P,g.E,{});$("kt").innerHTML="<div class='sm'>1-qator va 1-ustun o‘chirilgan minor:</div><table class='mt'>"+M.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</table>";$("km").innerHTML="Kirxgof det = <b>"+d+"</b> · sanab chiqildi: <b>"+cnt+"</b> · ν = "+g.E.length+" − "+n+" + 1 = "+(g.E.length-n+1)}
+$("ks").onchange=wk;wk();
+function wc(){const n=+$("cn").value;$("cnv").textContent=n;$("cm").innerHTML="Keli: "+n+"^"+(n-2)+" = <b></b> ta daraxt";count($("cm").querySelector("b"),Math.pow(n,n-2),500)}
+$("cn").oninput=wc;wc();
+
+/* 5. Kruskal / Prim */
+const MP=[[30,35],[130,35],[230,35],[30,125],[130,125],[230,125]],ME=[[0,1,2],[1,2,3],[0,3,6],[1,3,1],[1,4,5],[2,4,7],[3,4,4],[2,5,2],[4,5,3]];
+let mst=[],mrej=[],mlog=[],msi=0,mtot=0,dsu=[],pin=[];
+function minit(){mst=[];mrej=[];mlog=[];msi=0;mtot=0;dsu=[0,1,2,3,4,5];pin=[0];mdraw();$("ml").innerHTML="";$("mm").textContent=$("ms").value=="k"?"Qirralar o‘sish tartibida: (2,4)=1, (1,2)=2, (3,6)=2, (2,3)=3, (5,6)=3, (4,5)=4, (2,5)=5, (1,4)=6, (3,5)=7":"Prim 1-tugundan boshlaydi"}
+function mdraw(){const ec=[],ew=[],ed=[];mst.forEach(i=>{ec[i]=GN;ew[i]=6});mrej.forEach(i=>{ec[i]=RD;ed[i]=1});gr($("msv"),MP,ME.map(e=>[e[0],e[1]]),{ec:ec,ew:ew,ed:ed,el:ME.map(e=>e[2]),nf:MP.map((_,i)=>$("ms").value=="p"&&pin.indexOf(i)>=0?GN:null)})}
+const fd=x=>dsu[x]==x?x:(dsu[x]=fd(dsu[x]));
+$("mb").onclick=()=>{const alg=$("ms").value;if(mst.length==5)return;let t;if(alg=="k"){const ord=ME.map((e,i)=>i).sort((a,b)=>ME[a][2]-ME[b][2]||a-b);if(msi>=ord.length)return;const i=ord[msi++],e=ME[i];if(fd(e[0])!=fd(e[1])){dsu[fd(e[0])]=fd(e[1]);mst.push(i);mtot+=e[2];t="("+(e[0]+1)+","+(e[1]+1)+") w="+e[2]+": Find farq qiladi, qabul (Union)"}else{mrej.push(i);t="("+(e[0]+1)+","+(e[1]+1)+") w="+e[2]+": bir to‘plamda, SIKL! rad etildi"}}else{let bi=-1;ME.forEach((e,i)=>{if(mst.indexOf(i)>=0)return;const a=pin.indexOf(e[0])>=0,b=pin.indexOf(e[1])>=0;if(a!=b&&(bi<0||e[2]<ME[bi][2]))bi=i});const e=ME[bi];mst.push(bi);mtot+=e[2];pin.push(pin.indexOf(e[0])>=0?e[1]:e[0]);t="Eng arzon chiquvchi qirra ("+(e[0]+1)+","+(e[1]+1)+") w="+e[2]+" qo‘shildi"}h("div",null,t,$("ml"));mdraw();$("mm").innerHTML="Tanlangan qirralar: "+mst.length+" / 5 · jami og‘irlik: <b>"+mtot+"</b>"+(mst.length==5?" (MST tayyor)":"")};
+$("mr").onclick=minit;$("ms").onchange=minit;minit();
+
+/* masalalar */
+const LV=["Bog‘lamlilik va zaif nuqtalar","Daraxt xossalari, barglar va markaz","Binar daraxt, Keli va Prifer kodi","Ostov daraxti, xordalar va BFS/DFS","Kruskal va Prim (MST)","Boss: STP va kompleks muhandislik"];
+const T=[
+[-1,"Grafning bog‘lamlilik komponentasi va ko‘prik qirrasi nima?","Komponenta: uzilmagan maksimal qism-graf. Ko‘prik: o‘chirilsa grafni uzadigan qirra.",[]],
+[-1,"15 serverdan iborat bog‘langan daraxtda nechta kabel (qirra) bor?","14",["|E| = 15 − 1 = 14"],[14,0.5]],
+[-1,"20 tugun va 16 qirrali siklsiz graf (o‘rmon) nechta komponentaga ega?","4",["c = |V| − |E| = 20 − 16 = 4"],[4,0.5]],
+[-1,"Daraxtning 5 ekvivalent xossasidan kamida uchtasini sanang.","Bog‘lamli + siklsiz; ikki tugun orasida yagona yo‘l; |E| = n − 1 va barcha qirralar ko‘prik.",[]],
+[-1,"Darajalari 3, 3, 2, 1, 1, 1, 1 bo‘lgan 7 tugunli daraxt mavjudmi?","Ha.",["Σdeg = 12 = 2(7 − 1)"]],
+[-1,"Jordan teoremasiga ko‘ra daraxt markazi nechta tugundan iborat bo‘lishi mumkin?","Aynan 1 ta yoki o‘zaro qo‘shni 2 ta.",[]],
+[-1,"Keli formulasiga ko‘ra n = 5 raqamlangan tugun ustida nechta turli daraxt?","125",["5^(5−2) = 5³ = 125"],[125,0.5]],
+[-1,"Bog‘lamli grafda |V| = 8, |E| = 12: ostov daraxt uchun nechta qirra o‘chiriladi?","5",["ν = 12 − 8 + 1 = 5"],[5,0.5]],
+[-1,"Kruskal va Prim algoritmlarining asosiy farqi?","Kruskal saralangan qirralarni oladi, Prim bitta tugundan daraxt o‘stiradi.",[]],
+[-1,"STP kompyuter tarmoqlarida qanday xavfning oldini oladi?","Siklik paket aylanishi, ya’ni Broadcast Storm.",[]],
+[0,"8 serverli tarmoq: chap klaster (uchburchak {1,2,3}, (3,4), (4,5), (4,6)) va o‘ng klaster (7,8). Nechta bog‘lamlilik komponentasi bor?","2",["{1,2,3,4,5,6} va {7,8}: c(G) = 2."],[2,0.5]],
+[0,"Chap klasterda qaysi qirralar ko‘prik?","(3,4), (4,5), (4,6)",["Ular hech bir siklga kirmaydi, qirmizi rangda."]],
+[0,"Chap klasterda qaysi routerlar ishdan chiqsa aloqa uziladi?","3 va 4 (artikulyatsiya nuqtalari).",[]],
+[0,"8 serverni yagona bog‘lamli tarmoqqa aylantirish uchun minimal nechta kabel qo‘shiladi?","1",["c(G) − 1 = 2 − 1 = 1, masalan (6,8)."],[1,0.5]],
+[0,"Chap klasterda d(1,6) va klaster diametrini toping.","d(1,6) = 3 (1→3→4→6), diametr ham 3.",["Eng uzoq juftlar: 1–5, 1–6, 2–5, 2–6 (3 qadam)."]],
+[1,"7 tugunli daraxtda (3 ta o‘rta tugun, 4 ta chekka tugun) nechta barg va ichki tugun bor?","4 barg, 3 ichki tugun.",[]],
+[1,"Darajalari 3, 3, 2, 1, 1, 1, 1 bo‘lgan 7 tugunli daraxt chizmaga mosmi?","Ha.",["3+3+2+1+1+1+1 = 12 = 2(7 − 1)"]],
+[1,"O‘rmonda |V| = 18, |E| = 14: nechta daraxt?","4",["c = |V| − |E| = 18 − 14 = 4"],[4,0.5]],
+[1,"7 tugunli daraxt markazini barglarni qavatma-qavat uzish bilan toping.","Markaz: o‘rtadagi yagona tugun, radius = 2.",["1-qadam: 4 barg uziladi.","2-qadam: 2 ta tugun uziladi, o‘rtadagi bitta tugun qoladi."]],
+[1,"Ikki chap-yuqori va o‘ng-yuqori bargni tutashtirsak sikl uzunligi?","5",["Bargdan chap tugun, markaz, o‘ng tugun, o‘ng barg, yangi qirra: 5 qirra. Radius 2, diametr 4."],[5,0.5]],
+[2,"h = 4 balandlikdagi to‘liq binar daraxtda maksimal nechta tugun va barg bor?","31 tugun, 16 barg.",["2^(h+1) − 1 = 31","2^h = 16"]],
+[2,"To‘liq binar daraxtda 15 ta ichki tugun bo‘lsa, nechta barg?","16",["L = I + 1 = 16 (jami 31 tugun)."],[16,0.5]],
+[2,"n = 6 raqamlangan server ustida nechta turli daraxt?","1296",["6^(6−2) = 6⁴ = 1296"],[1296,0.5]],
+[2,"Daraxt 1-4, 2-4, 3-5, 4-5. Prifer kodini toping.","[4, 4, 5]",["1-barg uziladi: qo‘shnisi 4","2-barg uziladi: qo‘shnisi 4","3-barg uziladi: qo‘shnisi 5","Eslatma: PDF “5 ta son” deydi, n−2 = 3 ta son."]],
+[2,"5 tugunli daraxtning Prifer kodi [2, 2, 2]. U qanday daraxt?","Yulduz K₁,₄: markazda 2-tugun, barglar 1, 3, 4, 5.",["2-tugun kodda 3 marta: daraja 3 + 1 = 4."]],
+[3,"“Uy” grafi (5 tugun, 7 qirra): ostov daraxt uchun nechta qirra (xorda) o‘chiriladi?","3",["ν = 7 − 5 + 1 = 3"],[3,0.5]],
+[3,"Har qanday ostov daraxtda nechta tugun va qirra qoladi?","5 tugun, 4 qirra.",["n = 5, n − 1 = 4"]],
+[3,"1-tugundan boshlab BFS ostov daraxtini quring.","(1,2), (1,3), (2,4), (2,5): balandligi 2.",[]],
+[3,"1-tugundan boshlab DFS ostov daraxtini quring.","1 → 2 → 4 → 5 → 3: zanjir, balandligi 4.",[]],
+[3,"Uchburchak (1-2-3) va kvadrat (2-3-4-5) umumiy (2,3) qirraga ega. Nechta ostov daraxt?","Diagonalsiz 11, diagonal bilan 21.",["3·4 − 1 = 11","Diagonal bilan Kirxgof minori: 21 (yuqoridagi vidjetda tekshiring)."]],
+[4,"Qirralar: (1,2)=2, (2,3)=3, (1,4)=6, (2,4)=1, (2,5)=5, (3,5)=7, (4,5)=4, (3,6)=2, (5,6)=3. Kruskal birinchi 5 ta qabul qiladigan qirralar?","(2,4)=1, (1,2)=2, (3,6)=2, (2,3)=3, (5,6)=3",["PDF yechimida faqat 3 tasi sanalgan, to‘liq ro‘yxat shu 5 ta."]],
+[4,"Qaysi qirra birinchi bo‘lib sikl hosil qilgani uchun rad etiladi?","(4,5)=4",["Sikl: 4-2-3-6-5-4."]],
+[4,"1-tugundan Prim algoritmi qirralarni qanday ketma-ketlikda qo‘shadi?","(1,2)=2, (2,4)=1, (2,3)=3, (3,6)=2, (6,5)=3",[]],
+[4,"MST ning jami og‘irligi W(T)?","11",["1 + 2 + 2 + 3 + 3 = 11"],[11,0.5]],
+[4,"Bu tarmoqda MST yagonami?","Yagona.",["Tanlangan 5 qirra sikl hosil qilmaydi va muqobil bir xil narxli almashtirish yo‘q."]],
+[5,"4 ta switch (SW1–SW4), 5 kabel: (1,2)=4, (1,3)=2, (2,3)=5, (2,4)=1, (3,4)=6. STP nechta portni bloklaydi?","2 ta: (2,3)=5 va (3,4)=6.",["ν = 5 − 4 + 1 = 2","Qoladigan: 2 + 1 + 4 = 7."]],
+[5,"Qirralar narx emas, tezlik (Mbit/s) bo‘lsa, Maksimal Ostov Daraxti yig‘indisi?","15",["Eng katta tezliklar: (3,4)=6, (2,3)=5, (1,2)=4: 6+5+4 = 15."],[15,0.5]],
+[5,"Og‘irligi 1000 bo‘lgan qimmat ko‘prik MST ga kiradimi?","Ha, har doim.",["Ko‘prik olinsa graf uziladi, shuning uchun u har qanday ostov daraxtda bo‘ladi."]],
+[5,"4 ta switch to‘liq K₄ bo‘lsa, nechta turli ostov daraxt bor?","16",["Keli: 4^(4−2) = 16"],[16,0.5]],
+[5,"100 tugun, 99 kabel va sikl yo‘q: tarmoq bog‘lamlimi?","Ha (daraxt).",["Daraxtning 4-xossasi: siklsiz va |E| = n − 1."]]];
+let cur=0,sx=0;
+(function(){const sel=$("tsel");let g=-2,og,n=0,m=0;T.forEach((t,i)=>{if(t[0]!=g){g=t[0];og=h("optgroup",0,null,sel);og.label=g<0?"Ma’ruza masalalari":(g+1)+"-level"}const id=t[0]<0?"M"+(++m):""+(++n);const o=h("option",0,id+". "+t[1],og);o.value=i;const r=h("tr",0,null,$("ttb"));h("td",0,id,r);h("td",0,t[2],r)})})();
+function tload(i){cur=i;sx=0;$("tq").textContent=T[i][1];$("tst").innerHTML="";$("tans").textContent="";$("tfb").textContent="";$("tin").value=""}
+const steps=i=>(T[i][0]<0?[]:[LV[T[i][0]]]).concat(T[i][3]);
+function tnext(){const s=steps(cur);if(sx>=s.length){$("tans").textContent="Javob: "+T[cur][2];return}h("li","pop",s[sx],$("tst"));sx++;if(sx>=s.length)$("tans").textContent="Javob: "+T[cur][2]}
+$("tsel").onchange=()=>tload(+$("tsel").value);
+$("tnx").onclick=tnext;$("tall").onclick=()=>{do{tnext()}while(sx<steps(cur).length)};$("trs").onclick=()=>tload(cur);
+$("tchk").onclick=()=>{const t=T[cur];if(!t[4]){$("tfb").textContent="Bu savol matnli: qadamlarni oching.";$("tfb").style.color="var(--acc)";return}const v=$("tin").value;if(v==="")return;const ok=Math.abs(+v-t[4][0])<=t[4][1];$("tfb").textContent=ok?"To‘g‘ri! Yechimni ko‘ring.":"Hali emas. Qadamlarni birma-bir oching.";$("tfb").style.color=ok?"var(--ok)":"var(--acc)";if(ok)$("tall").onclick()};
+tload(0);
+</script>
+</body>
+</html>
