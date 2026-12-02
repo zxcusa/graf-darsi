@@ -3,24 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graf darsi</title>
+    <title>Graf nazariyasi — Darslar</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #172554, #312e81);
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            background: #172033;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .lesson {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #172033;
+            border: 1px solid #29364d;
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .lesson:hover {
+            transform: translateY(-6px);
+            border-color: #818cf8;
+            background: #202d48;
+        }
+
+        .number {
+            display: inline-block;
+            background: #4338ca;
+            padding: 9px 14px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .lesson h2 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .lesson p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Graf darslariga xush kelibsiz!</h1>
 
-    <h2>Darslar ro‘yxati</h2>
+<header>
+    <h1>Graf nazariyasi</h1>
+    <p>Fan bo‘yicha elektron darslar platformasi</p>
+</header>
 
-    <ul>
-        <li><a href="dars-01.html">1-dars</a></li>
-        <li><a href="dars-02.html">2-dars</a></li>
-        <li><a href="dars-03.html">3-dars</a></li>
-        <li><a href="dars-04.html">4-dars</a></li>
-        <li><a href="dars-05.html">5-dars</a></li>
-        <li><a href="dars-06.html">6-dars</a></li>
-        <li><a href="dars-07.html">7-dars</a></li>
-        <li><a href="dars-08.html">8-dars</a></li>
-        <li><a href="dars-10.html">10-dars</a></li>
-        <li><a href="dars-11.html">11-dars</a></li>
-    </ul>
+<div class="container">
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Darslarni qidirish..."
+    >
+
+    <div class="lessons" id="lessons">
+
+        <a class="lesson" href="dars-01.html">
+            <span class="number">01-DARS</span>
+            <h2>1-dars</h2>
+            <p>Birinchi dars materiallari bilan tanishing.</p>
+        </a>
+
+        <a class="lesson" href="dars-02.html">
+            <span class="number">02-DARS</span>
+            <h2>2-dars</h2>
+            <p>Ikkinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-03.html">
+            <span class="number">03-DARS</span>
+            <h2>3-dars</h2>
+            <p>Uchinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-04.html">
+            <span class="number">04-DARS</span>
+            <h2>4-dars</h2>
+            <p>To‘rtinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-05.html">
+            <span class="number">05-DARS</span>
+            <h2>5-dars</h2>
+            <p>Beshinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-06.html">
+            <span class="number">06-DARS</span>
+            <h2>6-dars</h2>
+            <p>Oltinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-07.html">
+            <span class="number">07-DARS</span>
+            <h2>7-dars</h2>
+            <p>Yettinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-08.html">
+            <span class="number">08-DARS</span>
+            <h2>8-dars</h2>
+            <p>Sakkizinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-09.html">
+            <span class="number">09-DARS</span>
+            <h2>9-dars</h2>
+            <p>To‘qqizinchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-10.html">
+            <span class="number">10-DARS</span>
+            <h2>10-dars</h2>
+            <p>O‘ninchi dars materiallari.</p>
+        </a>
+
+        <a class="lesson" href="dars-11.html">
+            <span class="number">11-DARS</span>
+            <h2>11-dars</h2>
+            <p>O‘n birinchi dars materiallari.</p>
+        </a>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Graf nazariyasi — Elektron ta'lim platformasi
+</footer>
+
+<script>
+    const search = document.getElementById("search");
+    const lessons = document.querySelectorAll(".lesson");
+
+    search.addEventListener("input", function () {
+        const value = this.value.toLowerCase();
+
+        lessons.forEach(function (lesson) {
+            lesson.style.display =
+                lesson.innerText.toLowerCase().includes(value)
+                ? "block"
+                : "none";
+        });
+    });
+</script>
+
 </body>
 </html>
