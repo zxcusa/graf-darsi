@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10-dars: Graf amallari, Eyler va Gamilton</title>
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.c.dim{opacity:.25;text-decoration:line-through}.c.hot{transform:scale(1.06)}
+.big{font-size:1.5rem;font-weight:800;color:var(--ok)}.m b{color:var(--pri)}
+ol.st{text-align:left;padding-left:22px}ol.st li{margin:5px 0}
+input[type=number]{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--bg);color:var(--fg);max-width:100%}
+input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
+.sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
+.pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+nav{padding-left:132px}.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;width:0;transition:width .5s}
+</style>
+</head>
+<body>
+<header><h1>10-dars. Graf amallari, Eyler va Gamilton</h1><p>Marshrutlar, zanjirlar, Eyler, Gamilton va planar graflar · Axmedov D.M., Tashkent International University</p></header>
+<nav><a href="#op">Amallar</a><a href="#wk">Marshrut</a><a href="#ey">Eyler</a><a href="#ha">Gamilton</a><a href="#pl">Planar</a><a href="#amal">Amaliyot</a><a href="#yak">Savollar</a></nav>
+<main>
+
+<section id="op">
+<h2>1. Graflar ustida amallar</h2>
+<p>Kichik tarmoqlardan murakkab tarmoq quriladi: birlashma (∪), kesishma (∩), to‘ldiruvchi, biriktirish (+) va Dekart ko‘paytma (□).</p>
+<div class="box"><b>Birlashma:</b> G₁ ∪ G₂ = (V₁ ∪ V₂, E₁ ∪ E₂). <b>Kesishma:</b> G₁ ∩ G₂ = (V₁ ∩ V₂, E₁ ∩ E₂). <b>To‘ldiruvchi Ḡ:</b> o‘sha tugunlar, faqat G da yo‘q qirralar, |E(G)| + |E(Ḡ)| = n(n−1)/2.</div>
+<div class="f">|E(G₁ + G₂)| = |E₁| + |E₂| + |V₁|·|V₂|</div>
+<div class="f">|V(G₁ □ G₂)| = |V₁|·|V₂|, &nbsp; |E(G₁ □ G₂)| = |V₁|·|E₂| + |V₂|·|E₁|</div>
+<div class="w"><h4>Amalni tanlang (ko‘k: G₁, to‘q sariq: G₂, yashil: yangi/umumiy)</h4>
+<select id="os"><option value="u">G₁ ∪ G₂ (P₃ va P₃)</option><option value="i">G₁ ∩ G₂</option><option value="c">C₅ va uning to‘ldiruvchisi</option><option value="j">P₃ + K₁ (biriktirish)</option><option value="w">G‘ildirak W_n = C_n + K₁</option><option value="p">P₂ □ P₃ (Grid)</option></select>
+<label id="owl"> n = <b id="onv"></b><input type="range" id="on" min="3" max="8" value="5"></label>
+<svg id="osv" viewBox="0 0 260 160" width="100%"></svg><div class="m" id="om"></div></div>
+<div class="box warn"><b>Eslatma.</b> K<sub>m,n</sub> = K̄<sub>m</sub> + K̄<sub>n</sub> (bo‘sh graflarni biriktirish). PDF da “K<sub>m,n</sub> = K<sub>m</sub> + K<sub>n</sub>” deb yozilgan, lekin K<sub>m</sub> + K<sub>n</sub> to‘liq graf K<sub>m+n</sub> bo‘ladi.</div>
+<pre><code>import networkx as nx
+P2 = nx.path_graph(2); P3 = nx.path_graph(3)
+G_join = nx.full_join(P2, P3, rename=("a", "b"))  # P2 + P3
+G_grid = nx.cartesian_product(P2, P3)             # P2 □ P3
+print(G_join.number_of_edges())   # 1 + 2 + 2*3 = 9
+print(G_grid.number_of_edges())   # 2*2 + 3*1 = 7</code></pre>
+<div class="sum">amallar yordamida Grid, giperkub Q₃ = K₂□K₂□K₂ va g‘ildirak kabi tarmoqlar quriladi.</div>
+<details><summary>Savol: P₃ va P₄ ning Dekart ko‘paytmasida nechta tugun va qirra bor?</summary>12 tugun, 3·3 + 4·2 = 17 qirra.</details>
+</section>
+
+<section id="wk">
+<h2>2. Marshrut, zanjir, yo‘l va sikl</h2>
+<div class="scroll"><table><tr><th>Tushuncha</th><th>Qirra takrori</th><th>Tugun takrori</th></tr>
+<tr><td>Marshrut (Walk)</td><td>mumkin</td><td>mumkin</td></tr><tr><td>Zanjir (Trail)</td><td>yo‘q</td><td>mumkin</td></tr>
+<tr><td>Oddiy yo‘l (Path)</td><td>yo‘q</td><td>yo‘q</td></tr><tr><td>Sikl (Cycle)</td><td>yo‘q</td><td>faqat boshi = oxiri</td></tr></table></div>
+<p><b>Ko‘prik</b>: olib tashlansa grafni uzadigan qirra. <b>Artikulyatsiya nuqtasi (cut-vertex)</b>: olib tashlansa grafni uzadigan tugun.</p>
+<div class="w"><h4>Tugunlarni ketma-ket bosib yurish yasang</h4>
+<button class="k" id="w1">1-2-3-1-2</button><button class="k" id="w2">1-2-3-4-5-6-4</button><button id="wu">Orqaga</button><button id="wc">Tozalash</button><button class="k" id="wb">Ko‘prik va cut-vertex</button>
+<svg id="wsv" viewBox="0 0 280 165" width="100%"></svg><div class="m" id="wm"></div></div>
+<div class="sum">qirra takrorlansa: marshrut; qirra takrorlanmasa, tugun takrorlansa: zanjir; hech narsa takrorlanmasa: yo‘l.</div>
+<details><summary>Savol: 1→2→3→1→2 nima?</summary>(1,2) qirra ikki marta o‘tilgani uchun oddiy marshrut (Walk), zanjir emas.</details>
+</section>
+
+<section id="ey">
+<h2>3. Eyler graflari</h2>
+<p>Eyler zanjiri barcha <b>qirralardan</b> aynan bir marta o‘tadi. Bog‘lamli grafda:</p>
+<div class="box ok">• Barcha darajalar juft ⇔ Eyler sikli bor.<br>• Aynan 2 ta toq daraja ⇔ Eyler zanjiri bor (toq tugundan boshlanib, ikkinchisida tugaydi).<br>• 4, 6, … toq tugun ⇒ qalamni uzmasdan chizib bo‘lmaydi.</div>
+<div class="w"><h4>Qalamni uzmasdan chizamiz</h4>
+<select id="es"></select><button class="k" id="eb">Qadam</button><button id="er">Qayta</button>
+<svg id="esv" viewBox="0 0 260 165" width="100%"></svg><div class="m" id="em"></div></div>
+<div class="sum">Eyler tekshiruvi tugun darajalarini sanashga keladi: faqat juft/toq darajalar kerak.</div>
+<details><summary>Savol: darajalari 3, 3, 3, 3, 2, 2 bo‘lgan bog‘lamli grafni uzmasdan chizish mumkinmi?</summary>Yo‘q: toq darajali tugunlar 4 ta (4 &gt; 2).</details>
+</section>
+
+<section id="ha">
+<h2>4. Gamilton graflari</h2>
+<p>Gamilton sikli barcha <b>tugunlardan</b> aynan bir marta o‘tib qaytadi. Eyler grafini tekshirish oson (O(V)), Gamilton siklini topish esa NP-to‘liq. Yetarli shartlar (n ≥ 3):</p>
+<div class="box"><b>Dirak:</b> ∀v: deg(v) ≥ n/2. &nbsp; <b>Ore:</b> o‘zaro qo‘shni bo‘lmagan har bir (u,v) uchun deg(u) + deg(v) ≥ n. Ikkalasi ham Gamilton sikli kafolatini beradi.</div>
+<div class="w"><h4>Shartlarni tekshiring va siklni qidiring</h4>
+<select id="hs"></select><button class="k" id="hb">Sikl qidir</button>
+<svg id="hsv" viewBox="0 0 260 165" width="100%"></svg><div class="m" id="hm"></div></div>
+<div class="sum">Dirak va Ore shartlari bajarilsa sikl bor, lekin bajarilmasa ham sikl bo‘lishi mumkin (masalan, g‘ildirak).</div>
+<details><summary>Savol: kapalak (bowtie) grafi Eyler va Gamilton grafimi?</summary>Eyler: ha (darajalar 2, 2, 4, 2, 2). Gamilton: yo‘q, markaziy tugundan ikki marta o‘tishga majbur bo‘lamiz.</details>
+</section>
+
+<section id="pl">
+<h2>5. Planar graflar</h2>
+<p>Planar grafda |E| ≤ 3|V| − 6, uchburchaksiz planar grafda esa |E| ≤ 2|V| − 4. <b>Kuratovskiy:</b> graf planar bo‘lishi uchun u K₅ yoki K₃,₃ ga gomeomorf qism-graf saqlamasligi zarur va yetarli.</p>
+<div class="w"><h4>Chegara kalkulyatori</h4>
+<label>|V| = <b id="pvv"></b></label><input type="range" id="pv" min="3" max="12" value="5">
+<label>|E| = <b id="pev"></b></label><input type="range" id="pe" min="0" max="40" value="10">
+<label><input type="checkbox" id="pt"> uchburchaksiz (masalan K₃,₃)</label><br>
+<button class="k" id="p5">K₅</button><button class="k" id="p33">K₃,₃</button>
+<div class="bar"><i id="pb" style="background:var(--acc)"></i></div><div class="m" id="pm"></div></div>
+<div class="sum">chegaradan oshsa graf planar emas: K₅ (10 &gt; 9) va K₃,₃ (9 &gt; 8).</div>
+<details><summary>Savol: planar grafda |V| = 8 bo‘lsa, |E| eng ko‘pi bilan nechta?</summary>3·8 − 6 = 18.</details>
+</section>
+
+<section id="amal">
+<h2>Amaliyot: 40 ta animatsion masala</h2>
+<p>Masalani tanlang, javob haqida o‘ylang, so‘ng yechimni qadam-baqadam oching. Sonli savollarda javobni kiritib tekshirish mumkin.</p>
+<div class="w"><select id="tsel"></select>
+<p id="tq" style="margin:8px 0"></p>
+<input type="number" id="tin" placeholder="Javobingiz (sonli savol)"> <button id="tchk">Tekshirish</button><br>
+<button class="k" id="tnx">Keyingi qadam</button><button id="tall">Hammasi</button><button id="trs">Qayta</button>
+<div class="m" id="tfb"></div><ol class="st" id="tst"></ol><div class="big" id="tans"></div></div>
+<details><summary>Barcha javoblar jadvali</summary><div class="scroll"><table><thead><tr><th>#</th><th>Javob</th></tr></thead><tbody id="ttb"></tbody></table></div></details>
+<div class="box warn"><b>PDF bo‘yicha eslatmalar.</b> Javoblar qayta hisoblandi. Aniqliklar:<br>1) Ma’ruzadagi <code>nx.join(P2, P3)</code> NetworkX da mavjud emas: <code>nx.full_join</code> ishlating.<br>2) K<sub>m,n</sub> = K<sub>m</sub> + K<sub>n</sub> noto‘g‘ri (yuqoridagi eslatma). Amaliyot 6-masalada “K₃” deganda 3 ta yakkalangan tugun nazarda tutilgan (to‘g‘risi K̄₃).<br>3) Ma’ruzada “Eyler–iyerxolser” deb yozilgan, to‘g‘risi Eyler–Hierholzer. Reja Fleri algoritmini va’da qiladi, lekin ma’ruzada u yo‘q.<br>4) 20-masalada “ko‘prik ustidan hech qachon yurmaslik kerak” deyilgan: Fleri qoidasiga ko‘ra ko‘prikdan boshqa tanlov qolmaganda yuriladi.<br>5) 19-masalada K₄ da yangi oddiy qirra yo‘q: shuning uchun mavjud qirra dublikat (karrali) qilinadi.</div>
+</section>
+
+<section id="yak">
+<h2>Yakuniy savollar</h2>
+<details><summary>1. Eyler sikli va Gamilton siklining asosiy farqi?</summary>Eyler barcha qirralardan, Gamilton barcha tugunlardan bir martadan o‘tadi.</details>
+<details><summary>2. Kuratovskiy teoremasidagi ikki “taqiqlangan” graf?</summary>K₅ va K₃,₃.</details>
+<details><summary>3. n = 8, deg(v) ≥ 4: Dirak teoremasi nima deydi?</summary>deg(v) ≥ 8/2 = 4 bajariladi, demak Gamilton sikli kafolatli bor.</details>
+<details><summary>4. C₅ + K₁ qanday graf?</summary>G‘ildirak W₅: 6 tugun, 10 qirra.</details>
+<details><summary>5. K₅ da nechta turli Gamilton sikli bor?</summary>(5−1)!/2 = 12.</details>
+</section>
+
+<div class="pn"><a href="dars-09.html">← Oldingi dars</a><a href="dars-11.html">Keyingi dars →</a></div>
+</main>
+<script src="common.js?v=3"></script>
+<script>
+function h(tag,cls,txt,par){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+const BL="#0b4f8a",OR="#e8650a",GN="#1f8a4c",RD="#c0392b",YL="#d4a017";
+function gr(s,P,E,o){o=o||{};s.innerHTML="";E.forEach((e,i)=>{const a=P[e[0]],b=P[e[1]],c=e[2]||(o.ec&&o.ec[i])||"var(--mut)";mk("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,"stroke-width":(o.ew&&o.ew[i])||2.5},s);if(o.el&&o.el[i]!=null){mk("text",{x:(a[0]+b[0])/2+6,y:(a[1]+b[1])/2-4,class:"tx",style:"font-size:12px;fill:var(--acc)"},s).textContent=o.el[i]}});P.forEach((p,i)=>{const c=mk("circle",{cx:p[0],cy:p[1],r:o.r||15,class:"nd",style:(o.nf&&o.nf[i]?"fill:"+o.nf[i]:"")+(o.ns&&o.ns[i]?";stroke:"+o.ns[i]+";stroke-width:4":"")},s);if(o.on){c.onclick=()=>o.on(i);c.style.cursor="pointer"}mk("text",{x:p[0],y:p[1]+5,class:"tx",style:o.nf&&o.nf[i]?"fill:#fff":""},s).textContent=o.lab?o.lab[i]:i+1})}
+const circ=(n,cx,cy,r,a0)=>Array.from({length:n},(_,i)=>{const a=(a0==null?-90:a0)+i*360/n;return [cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)]});
+function comps(n,E,rv){const p=[];for(let i=0;i<n;i++)p[i]=i;const f=x=>p[x]==x?x:(p[x]=f(p[x]));E.forEach(e=>{if(e[0]!=rv&&e[1]!=rv)p[f(e[0])]=f(e[1])});let c=0;for(let i=0;i<n;i++)if(i!=rv&&f(i)==i)c++;return c}
+
+/* 1. amallar */
+function w1(){const op=$("os").value,n=+$("on").value;$("owl").style.display=op=="w"?"block":"none";$("onv").textContent=n;let P,E,lab,t;
+if(op=="u"){P=[[40,80],[110,80],[180,80],[250,80]];E=[[0,1,BL],[1,2,GN],[2,3,OR]];t="G₁: 1-2-3, G₂: 2-3-4. |V| = 4, |E| = 2 + 2 − 1 = 3 (umumiy (2,3) bir marta)"}
+else if(op=="i"){P=[[90,80],[170,80]];lab=[2,3];E=[[0,1,GN]];t="Umumiy tugunlar {2,3}, umumiy qirra (2,3): |V| = 2, |E| = 1"}
+else if(op=="c"){P=circ(5,130,82,60);E=[];for(let i=0;i<5;i++)E.push([i,(i+1)%5,BL]);for(let i=0;i<5;i++)E.push([i,(i+2)%5,GN]);t="C₅ da 5 qirra (ko‘k). To‘ldiruvchi: 10 − 5 = 5 qirra (yashil yulduz), u ham C₅ ga izomorf"}
+else if(op=="j"){P=[[50,125],[130,125],[210,125],[130,30]];E=[[0,1,BL],[1,2,BL],[3,0,GN],[3,1,GN],[3,2,GN]];t="|E(P₃ + K₁)| = 2 + 0 + 3·1 = 5"}
+else if(op=="w"){P=circ(n,130,82,62);P.push([130,82]);E=[];for(let i=0;i<n;i++)E.push([i,(i+1)%n,BL]);for(let i=0;i<n;i++)E.push([i,n,GN]);lab=P.map((_,i)=>i==n?"H":i+1);t="W"+n+" = C"+n+" + K₁: |V| = "+(n+1)+", |E| = "+n+" + 0 + "+n+"·1 = "+2*n}
+else{P=[];for(let i=0;i<2;i++)for(let j=0;j<3;j++)P.push([60+j*70,45+i*75]);E=[];for(let i=0;i<2;i++)for(let j=0;j<2;j++)E.push([i*3+j,i*3+j+1,OR]);for(let j=0;j<3;j++)E.push([j,3+j,BL]);t="|V| = 2·3 = 6, |E| = 2·2 + 3·1 = 7"}
+gr($("osv"),P,E,{lab:lab});$("om").textContent=t}
+$("os").onchange=$("on").oninput=w1;w1();
+
+/* 2. marshrut */
+const WP=[[40,40],[40,125],[110,82],[170,82],[240,40],[240,125]],WE=[[0,1],[0,2],[1,2],[2,3],[3,4],[3,5],[4,5]];
+let wk=[],showB=false;
+const eid=(a,b)=>WE.findIndex(e=>(e[0]==a&&e[1]==b)||(e[0]==b&&e[1]==a));
+function wdraw(){const ec=WE.map((_,i)=>"var(--mut)"),ew=WE.map(()=>2.5),nf=[];for(let i=1;i<wk.length;i++){const k=eid(wk[i-1],wk[i]);ec[k]=OR;ew[k]=5}if(showB){WE.forEach((e,i)=>{if(comps(6,WE.filter((_,j)=>j!=i))>1){ec[i]=RD;ew[i]=6}});for(let v=0;v<6;v++)if(comps(6,WE,v)>1)nf[v]=YL}gr($("wsv"),WP,WE.map((e,i)=>[e[0],e[1],ec[i]]),{ew:ew,nf:nf,on:i=>{if(wk.length&&eid(wk[wk.length-1],i)<0)return;wk.push(i);wdraw()}});wm()}
+function wm(){if(!wk.length){$("wm").textContent="Tugunni bosing";return}let t=wk.map(x=>x+1).join("→")+" : ";if(wk.length<2){$("wm").textContent=t+"boshlang‘ich tugun";return}const used={};let rep=false;for(let i=1;i<wk.length;i++){const k=eid(wk[i-1],wk[i]);if(used[k])rep=true;used[k]=1}const vs=wk.slice(0,-1),closed=wk[0]==wk[wk.length-1],vr=new Set(closed?vs:wk).size<(closed?vs.length:wk.length);if(rep)t+="Marshrut (Walk): qirra takrorlandi";else if(closed&&!vr)t+="Sikl (Cycle)";else if(vr||closed)t+="Zanjir (Trail): qirra takrorlanmagan, tugun takrorlangan";else t+="Oddiy yo‘l (Path)";$("wm").textContent=t}
+$("w1").onclick=()=>{wk=[0,1,2,0,1];wdraw()};$("w2").onclick=()=>{wk=[0,1,2,3,4,5,3];wdraw()};$("wu").onclick=()=>{wk.pop();wdraw()};$("wc").onclick=()=>{wk=[];wdraw()};$("wb").onclick=()=>{showB=!showB;wdraw();if(showB)$("wm").textContent="Qizil: ko‘prik (3,4). Sariq: cut-vertex 3 va 4"};wdraw();
+
+/* 3. Eyler */
+const SQ=[[60,35],[200,35],[60,135],[200,135]];
+const EG=[
+{n:"Eyler grafi (2,2,4,4,2)",P:[[130,10],[130,55],[60,85],[200,85],[130,150]],E:[[2,0],[3,0],[2,1],[3,1],[2,4],[3,4],[2,3]]},
+{n:"Konvert (3,3,4,4,2)",P:[[50,125],[210,125],[210,60],[50,60],[130,15]],E:[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3],[3,4],[4,2]]},
+{n:"K₄ (3,3,3,3)",P:[[60,35],[200,35],[200,135],[60,135]],E:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]},
+{n:"K₂,₄ (4,4,2,2,2,2)",P:[[50,55],[50,115],[210,20],[210,65],[210,110],[210,155]],E:[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5]]},
+{n:"Olmos K₄−e (3,2,2,3)",P:SQ,E:[[0,1],[0,2],[0,3],[1,3],[2,3]]}];
+EG.forEach((g,i)=>h("option",0,g.n,$("es")).value=i);
+let ecur=[],estep=0;
+function einit(){const g=EG[+$("es").value],n=g.P.length,deg=new Array(n).fill(0);g.E.forEach(e=>{deg[e[0]]++;deg[e[1]]++});const odd=deg.map((d,i)=>d%2?i:-1).filter(x=>x>=0),cn=comps(n,g.E)==1;let v;if(!cn)v="Bog‘lamsiz";else if(!odd.length)v="Eyler sikli BOR (hamma daraja juft)";else if(odd.length==2)v="Eyler zanjiri bor: "+(odd[0]+1)+" dan boshlanib "+(odd[1]+1)+" da tugaydi";else v="Eyler zanjiri ham, sikli ham YO‘Q ("+odd.length+" ta toq tugun)";ecur=[];estep=0;if(cn&&odd.length<=2){const s=odd.length?odd[0]:0;ecur=euler(n,g.E,s)}gr($("esv"),g.P,g.E,{});$("em").innerHTML="Darajalar: "+deg.join(", ")+"<br>"+v+(ecur.length?"<br>“Qadam” bosing":"")}
+function euler(n,E,s){const adj=Array.from({length:n},()=>[]);E.forEach((e,i)=>{adj[e[0]].push([e[1],i]);adj[e[1]].push([e[0],i])});const used=[],st=[[s,-1]],out=[];while(st.length){const v=st[st.length-1][0];let nx=null;while(adj[v].length){const c=adj[v].pop();if(!used[c[1]]){used[c[1]]=1;nx=c;break}}if(nx)st.push([nx[0],nx[1]]);else out.push(st.pop())}return out.reverse().map(x=>x[1]).filter(x=>x>=0)}
+$("es").onchange=einit;$("er").onclick=einit;
+$("eb").onclick=()=>{if(!ecur.length||estep>=ecur.length)return;const g=EG[+$("es").value],ec=[],el=[],ew=[];estep++;for(let i=0;i<estep;i++){ec[ecur[i]]=i==estep-1?GN:OR;ew[ecur[i]]=5;el[ecur[i]]=i+1}gr($("esv"),g.P,g.E,{ec:ec,el:el,ew:ew});if(estep==ecur.length)$("em").innerHTML+="<br>Hamma "+ecur.length+" qirra bir martadan o‘tildi"};
+einit();
+
+/* 4. Gamilton */
+const HG=[
+{n:"G‘ildirak W₄",P:[[60,35],[200,35],[200,135],[60,135],[130,85]],E:[[0,1],[1,2],[2,3],[3,0],[4,0],[4,1],[4,2],[4,3]]},
+{n:"Kapalak (bowtie)",P:[[30,40],[30,130],[110,85],[190,40],[190,130]],E:[[0,1],[0,2],[1,2],[2,3],[2,4],[3,4]]},
+{n:"K₃,₃",P:[[60,25],[60,80],[60,135],[200,25],[200,80],[200,135]],E:[[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]]},
+{n:"K₃,₄",P:[[50,25],[50,80],[50,135],[210,15],[210,60],[210,105],[210,150]],E:[[0,3],[0,4],[0,5],[0,6],[1,3],[1,4],[1,5],[1,6],[2,3],[2,4],[2,5],[2,6]]},
+{n:"Kub Q₃",P:[[40,30],[220,30],[220,140],[40,140],[100,65],[160,65],[160,105],[100,105]],E:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]}];
+HG.forEach((g,i)=>h("option",0,g.n,$("hs")).value=i);
+let ht=[];
+function hinit(){ht.forEach(clearTimeout);ht=[];const g=HG[+$("hs").value],n=g.P.length,deg=new Array(n).fill(0),A=g.P.map(()=>[]);g.E.forEach(e=>{deg[e[0]]++;deg[e[1]]++;A[e[0]][e[1]]=1;A[e[1]][e[0]]=1});const dirac=deg.every(d=>d>=n/2);let ore=true;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(!A[i][j]&&deg[i]+deg[j]<n)ore=false;gr($("hsv"),g.P,g.E,{});$("hm").innerHTML="n = "+n+", darajalar: "+deg.join(", ")+"<br>Dirak (deg ≥ "+n/2+"): "+(dirac?"bajarildi":"bajarilmadi")+" · Ore: "+(ore?"bajarildi":"bajarilmadi")}
+$("hs").onchange=hinit;
+$("hb").onclick=()=>{hinit();const g=HG[+$("hs").value],n=g.P.length,A=g.P.map(()=>[]);g.E.forEach(e=>{A[e[0]].push(e[1]);A[e[1]].push(e[0])});let tries=0,res=null;const path=[0],vis=[];vis[0]=1;(function r(){if(res)return;tries++;if(path.length==n){if(A[path[n-1]].indexOf(0)>=0)res=path.slice();return}A[path[path.length-1]].forEach(x=>{if(!vis[x]&&!res){vis[x]=1;path.push(x);r();if(!res){path.pop();vis[x]=0}}})})();const base=$("hm").innerHTML;if(!res){$("hm").innerHTML=base+"<br>Gamilton sikli YO‘Q ("+tries+" ta urinish sinaldi)";return}const cyc=res.concat([res[0]]);cyc.forEach((v,i)=>{if(!i)return;ht.push(setTimeout(()=>{const ec=[],ew=[];for(let k=1;k<=i;k++){const id=g.E.findIndex(e=>(e[0]==cyc[k-1]&&e[1]==cyc[k])||(e[1]==cyc[k-1]&&e[0]==cyc[k]));ec[id]=GN;ew[id]=5}gr($("hsv"),g.P,g.E,{ec:ec,ew:ew});if(i==cyc.length-1)$("hm").innerHTML=base+"<br>Gamilton sikli: "+cyc.map(x=>x+1).join("→")},i*450))})};
+hinit();
+
+/* 5. planarlik */
+function wpl(){const v=+$("pv").value,e=+$("pe").value,t=$("pt").checked,b=t?2*v-4:3*v-6;$("pvv").textContent=v;$("pev").textContent=e;$("pb").style.width=Math.min(e/40*100,100)+"%";$("pb").style.background=e>b?RD:GN;$("pm").innerHTML="Chegara: "+(t?"2|V| − 4":"3|V| − 6")+" = "+b+" · |E| = "+e+"<br><b>"+(e>b?"planar EMAS (|E| > chegara)":"planar bo‘lishi mumkin (|E| ≤ chegara)")+"</b>"}
+$("pv").oninput=$("pe").oninput=$("pt").onchange=wpl;
+$("p5").onclick=()=>{$("pv").value=5;$("pe").value=10;$("pt").checked=false;wpl()};
+$("p33").onclick=()=>{$("pv").value=6;$("pe").value=9;$("pt").checked=true;wpl()};wpl();
+
+/* masalalar */
+const LV=["Birlashma, kesishma va to‘ldiruvchi graf","Biriktirish (+) va Dekart ko‘paytma (□)","Marshrut, zanjir va ko‘priklar","Eyler graflari","Gamilton graflari","Planarlik va Boss"];
+const T=[
+[-1,"G₁ (|V|=3, |E|=2) va G₂ (|V|=4, |E|=3) ajralgan: G₁ + G₂ da nechta qirra?","17",["2 + 3 + 3·4 = 17"],[17,0.5]],
+[-1,"P₃ □ P₄ da nechta tugun va qirra?","12 tugun, 17 qirra",["Tugunlar: 3·4 = 12","Qirralar: 3·3 + 4·2 = 17"]],
+[-1,"C₅ + K₁ qanday graf?","G‘ildirak grafi W₅ (6 tugun, 10 qirra).",["Markaziy tugun halqa bilan biriktirildi."]],
+[-1,"Qirralari takrorlanmaydigan, tugunlari takrorlanishi mumkin bo‘lgan marshrut nima?","Zanjir (Trail).",["Tugunlar ham takrorlanmasa: oddiy yo‘l (Path)."]],
+[-1,"Bog‘lamli grafda darajalar 4, 4, 2, 2, 2, 2. Eyler sikli bormi?","Ha.",["Barcha darajalar juft."]],
+[-1,"Bog‘lamli grafda darajalar 3, 3, 3, 3, 2, 2. Qalamni uzmasdan chizish mumkinmi?","Yo‘q.",["Toq darajali tugunlar 4 ta (4 > 2)."]],
+[-1,"Eyler sikli va Gamilton siklining asosiy farqi nima?","Eyler: barcha qirralardan, Gamilton: barcha tugunlardan bir martadan o‘tadi.",[]],
+[-1,"n = 8, har bir tugun darajasi kamida 4. Dirak teoremasiga ko‘ra nima deyish mumkin?","Gamilton sikli kafolatli mavjud.",["deg(v) ≥ n/2 = 4 bajarildi."]],
+[-1,"Planar grafda |V| = 8 bo‘lsa, |E| eng ko‘pi bilan nechta?","18",["3·8 − 6 = 18"],[18,0.5]],
+[-1,"Kuratovskiy teoremasidagi ikki fundamental graf?","K₅ va K₃,₃.",[]],
+[0,"G₁: V={1,2,3}, E={(1,2),(2,3)}; G₂: V={2,3,4}, E={(2,3),(3,4)}. G₁ ∪ G₂ da nechta tugun va qirra?","4 tugun, 3 qirra",["V = {1,2,3,4}","E = {(1,2),(2,3),(3,4)}: (2,3) ustma-ust tushadi."]],
+[0,"Yuqoridagi G₁ ∩ G₂ da nechta tugun va umumiy qirra?","2 tugun, 1 qirra",["V₁ ∩ V₂ = {2,3}, E₁ ∩ E₂ = {(2,3)}."]],
+[0,"5 ta server C₅ halqada. Uning to‘ldiruvchisining qirralar soni?","5",["K₅ da 10 qirra, C₅ da 5: 10 − 5 = 5 (ichki yulduz)."],[5,0.5]],
+[0,"Nega C₅ o‘zining to‘ldiruvchisiga izomorf?","Tashqi beshburchak ham, ichki yulduz ham 5 uzunlikdagi bitta yopiq sikl.",[]],
+[0,"6 serverli tarmoqda 9 kabel bor. K₆ ga yetkazish uchun yana nechta kabel kerak?","6",["|E(K₆)| = 6·5/2 = 15","15 − 9 = 6"],[6,0.5]],
+[1,"K₂ va 3 ta yakkalangan tugun biriktirilsa jami nechta qirra?","7",["1 + 0 + 2·3 = 7","Eslatma: PDF “K₃” deb yozgan, lekin 3 ta yakkalangan tugun nazarda tutilgan (K̄₃)."],[7,0.5]],
+[1,"W₆ = C₆ + K₁ da nechta tugun va qirra?","7 tugun, 12 qirra",["Tugunlar: 6 + 1 = 7","Qirralar: 6 + 0 + 6·1 = 12"]],
+[1,"P₃ □ P₃ (3×3 protsessorlar to‘ri): tugunlar va qirralar?","9 tugun, 12 qirra",["|V| = 3·3 = 9","|E| = 3·2 + 3·2 = 12"]],
+[1,"C₃ □ K₂ qanday fazoviy shakl?","Uchburchakli prizma (6 tugun, 9 qirra).",["|E| = 3·1 + 2·3 = 9"]],
+[1,"Q₃ = K₂□K₂□K₂ da nechta server va aloqa kanali bor?","8 server, 12 kanal",["|V| = 2³ = 8","|E| = 3·2² = 12"]],
+[2,"1 − 2 − 3 − 1 − 2 ketma-ketligi zanjirmi yoki marshrutmi?","Oddiy marshrut (Walk), zanjir emas.",["(1,2) qirra 2 marta takrorlandi."]],
+[2,"1 → 2 → 3 → 4 → 5 → 6 → 4 oddiy yo‘lmi yoki zanjirmi?","Zanjir (Trail), oddiy yo‘l emas.",["Qirralar takrorlanmadi, lekin 4-tugun 2 marta qatnashdi."]],
+[2,"Tarmoq: chap uchburchak {1,2,3}, o‘ng uchburchak {4,5,6}, magistral (3,4). 1-serverdan 6-gacha eng qisqa oddiy yo‘l uzunligi?","3",["1 → 3 → 4 → 6: 3 qadam."],[3,0.5]],
+[2,"Qaysi yagona qirra uzilsa tarmoq ikkiga ajraladi?","(3,4): ko‘prik.",["Qolgan qirralar siklda yotadi."]],
+[2,"Qaysi tugunlar ishdan chiqsa aloqa uziladi?","3 va 4 (artikulyatsiya nuqtalari).",[]],
+[3,"K₅ va K₆ dan qaysi birida Eyler sikli bor?","Faqat K₅.",["K₅ da daraja 4 (juft), K₆ da 5 (toq)."]],
+[3,"K₂,₄ da Eyler sikli bormi?","Ha.",["Chap 2 tugun darajasi 4, o‘ng 4 tugun darajasi 2: hammasi juft."]],
+[3,"K₄ dan (2,3) qirra olib tashlansa Eyler zanjiri qaysi tugundan boshlanadi?","1-tugundan (yoki 4-tugundan), ikkinchisida tugaydi.",["deg(1) = deg(4) = 3 (toq), deg(2) = deg(3) = 2."]],
+[3,"K₄ ni Eyler zanjirli qilish uchun minimal nechta qirra qo‘shish kerak?","1",["Bitta qirra dublikat qilinsa, faqat 2 ta toq tugun qoladi.","Izoh: K₄ da yangi oddiy qirra yo‘q, shuning uchun karrali qirra."],[1,0.5]],
+[3,"Fleri algoritmi: qanday qirra eng oxirida tanlanadi?","Ko‘prik: faqat boshqa tanlov bo‘lmaganda ustidan yuriladi.",["PDF da “hech qachon” deyilgan, aniq qoida: faqat boshqa yo‘l qolmaganda."]],
+[4,"10 serverli tarmoqda Gamilton sikli kafolati uchun har server kamida nechta qo‘shniga ulanishi kerak (Dirak)?","5",["deg(v) ≥ n/2 = 10/2 = 5"],[5,0.5]],
+[4,"n = 6, ulanmagan u, v: deg(u) = deg(v) = 3. Ore sharti bajariladimi?","Ha.",["3 + 3 = 6 ≥ n = 6."]],
+[4,"K₃,₃ va K₃,₄ dan qaysi birida Gamilton sikli bor?","Faqat K₃,₃.",["Sikl bo‘laklar orasida navbatma-navbat o‘tadi, shuning uchun |V₁| = |V₂| shart (3 ≠ 4)."]],
+[4,"Q₃ kubida Gamilton siklini toping.","Masalan Grey kodi bo‘yicha 000 → 001 → 011 → 010 → 110 → 111 → 101 → 100 → 000.",["Har bosqichda bitta bit o‘zgaradi."]],
+[4,"K₅ da 1-shahardan boshlab nechta turli Gamilton sikli bor (TSP)?","12",["(n−1)!/2 = 4!/2 = 12"],[12,0.5]],
+[5,"K₅ dan kamida nechta qirra olinsa planar bo‘ladi?","1",["10 > 9, bitta qirra olinsa 9 ≤ 9."],[1,0.5]],
+[5,"K₃,₃ dan 1 qirra olinsa, u nechta sohaga bo‘linadi?","4",["|V| = 6, |E| = 8: 6 − 8 + F = 2 ⇒ F = 4."],[4,0.5]],
+[5,"Ham Eyler, ham Gamilton, ham planar bo‘lgan 4 tugunli graf?","C₄ (oddiy kvadrat sikl).",["Darajalar 2 (juft), yopiq sikl, kesishmaydi."]],
+[5,"6 tugunning hammasi darajasi 4 bo‘lgan planar grafda nechta soha bor?","8",["2|E| = 24, |E| = 12 (oktaedr)","6 − 12 + F = 2 ⇒ F = 8"],[8,0.5]],
+[5,"Kabel tekshiruvchi robot va server yig‘uvchi kuryer qaysi sikldan foydalanadi?","Robot: Eyler sikli (qirralar). Kuryer: Gamilton sikli (tugunlar).",[]]];
+let cur=0,sx=0;
+(function(){const sel=$("tsel");let g=-2,og,n=0,m=0;T.forEach((t,i)=>{if(t[0]!=g){g=t[0];og=h("optgroup",0,null,sel);og.label=g<0?"Ma’ruza masalalari":(g+1)+"-level"}const id=t[0]<0?"M"+(++m):""+(++n);const o=h("option",0,id+". "+t[1],og);o.value=i;const r=h("tr",0,null,$("ttb"));h("td",0,id,r);h("td",0,t[2],r)})})();
+function tload(i){cur=i;sx=0;$("tq").textContent=T[i][1];$("tst").innerHTML="";$("tans").textContent="";$("tfb").textContent="";$("tin").value=""}
+const steps=i=>(T[i][0]<0?[]:[LV[T[i][0]]]).concat(T[i][3]);
+function tnext(){const s=steps(cur);if(sx>=s.length){$("tans").textContent="Javob: "+T[cur][2];return}h("li","pop",s[sx],$("tst"));sx++;if(sx>=s.length)$("tans").textContent="Javob: "+T[cur][2]}
+$("tsel").onchange=()=>tload(+$("tsel").value);
+$("tnx").onclick=tnext;$("tall").onclick=()=>{do{tnext()}while(sx<steps(cur).length)};$("trs").onclick=()=>tload(cur);
+$("tchk").onclick=()=>{const t=T[cur];if(!t[4]){$("tfb").textContent="Bu savol matnli: qadamlarni oching.";$("tfb").style.color="var(--acc)";return}const v=$("tin").value;if(v==="")return;const ok=Math.abs(+v-t[4][0])<=t[4][1];$("tfb").textContent=ok?"To‘g‘ri! Yechimni ko‘ring.":"Hali emas. Qadamlarni birma-bir oching.";$("tfb").style.color=ok?"var(--ok)":"var(--acc)";if(ok)$("tall").onclick()};
+tload(0);
+</script>
+</body>
+</html>
