@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12-dars: Graflarda masofa va DFS</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1f2430;--card:#fff;--ln:#d8dce8;--ac:#3b4cca;--ok:#16a34a;--wr:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#14161d;--fg:#e6e8ef;--card:#1d2029;--ln:#333847;--ac:#8ea0ff;--ok:#4ade80;--wr:#f87171}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+h1{font-size:1.6rem;color:var(--ac)}h2{margin-top:2rem;padding-bottom:4px;border-bottom:2px solid var(--ac)}
+nav.c3nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap}
+a{color:var(--ac)}.box,.w,.sum,details{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box{border-left:5px solid var(--ac)}.box.ok{border-left-color:var(--ok)}.box.warn{border-left-color:var(--wr)}
+.w{border-top:4px solid var(--ac)}.sum{border-style:dashed;font-weight:600}.f{margin:8px 0;padding:8px;text-align:center;font:600 1.05rem monospace;background:var(--bg);border-radius:6px}
+summary{cursor:pointer;font-weight:600}dt{font-weight:700;margin-top:6px}dd{margin:0 0 4px 16px}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
+button,select{padding:6px 12px;border:1px solid var(--ac);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}button:hover{background:var(--ac);color:#fff}
+.c3svg{background:var(--card)}
+.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid #888;border-radius:12px;font-size:13px;transition:all .3s}
+.chip.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.c3row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid #8884;padding:4px 6px;text-align:left}
+.c3svg{width:100%;max-width:420px;height:auto;display:block}
+.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.c3svg .nd{cursor:pointer}
+.cell{width:34px;height:34px;display:inline-block;border:1px solid #8886;margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
+pre.c3log{max-height:130px;overflow:auto;font-size:12px;white-space:pre-wrap}
+nav.c3nav a{margin-right:10px}
+</style></head><body>
+<h1>12-dars: Graflarda masofa va DFS (chuqurlik bo‘yicha izlash)</h1>
+<nav class="c3nav"><a href="index.html">Bosh sahifa</a><a href="#s1">Kirish</a><a href="#s2">Masofa</a><a href="#s3">DFS</a><a href="#s4">Qo‘llanishlar</a><a href="#s5">DFS va BFS</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
+
+<h2 id="s1">1. Nega graflarda o‘tish kerak?</h2>
+<div class="box">Navigatsiya (chorrahalar — uchlar, ko‘chalar — qirralar), ijtimoiy tarmoqlarda «2-darajali tanishlar», veb-kraulerlar, paket menejerlari (pip, npm), labirint va backtracking, operatsion tizimlarda deadlock aniqlash — hammasi <b>grafni tizimli aylanib chiqish</b>ga tayanadi.</div>
+<div class="box ok"><b>Asosiy savol:</b> grafning barcha uchlarini hech birini tashlamay va takrorlamay qanday aylanib chiqamiz?</div>
+<table class="c3tbl"><tr><th></th><th>Qo‘shnilik matritsasi</th><th>Qo‘shnilik ro‘yxati</th></tr><tr><td>Xotira</td><td>O(n²)</td><td>O(n+m)</td></tr><tr><td>«u–v qirra bormi?»</td><td>O(1)</td><td>O(deg v)</td></tr></table>
+<div class="box warn">Telegramda ≈10⁹ foydalanuvchi bor: matritsa uchun 10¹⁸ katak kerak bo‘lardi. Shuning uchun siyrak graflar ro‘yxat bilan saqlanadi.</div>
+<div class="sum">Xulosa: katta graflar uchun qo‘shnilik ro‘yxati; o‘tish algoritmlari — DFS va BFS.</div>
+
+<h2 id="s2">2. Graflarda masofa</h2>
+<div class="box"><b>Ta’rif.</b> d(u,v) — u dan v gacha eng qisqa yo‘ldagi qirralar soni; d(u,u)=0; turli komponentalarda d=∞. Eng qisqa yo‘l yagona bo‘lmasligi mumkin, masofa esa — yagona son.
+<div class="f">d(u,v) ≥ 0;  d(u,v)=d(v,u);  d(u,w) ≤ d(u,v)+d(v,w)</div>Bu uch xossa masofani <b>metrika</b> qiladi. Orientirlangan grafda simmetriklik buzilishi mumkin.</div>
+<dl><dt>Eksentrisitet e(v)</dt><dd>v dan eng uzoq uchgacha masofa.</dd><dt>Radius / diametr</dt><dd>e(v) larning eng kichigi / eng kattasi.</dd><dt>Markaz</dt><dd>e(v)=rad bo‘lgan uchlar (tez yordam, ombor, server joyi).</dd><dt>Periferiya</dt><dd>e(v)=diam bo‘lgan uchlar.</dd></dl>
+<div class="f">rad(G) ≤ diam(G) ≤ 2·rad(G)</div>
+<div class="w"><b>Vidjet 1: masofa va eksentrisitet</b> (G₁ grafi; uchni bosing)
+<svg class="c3svg" id="g1" viewBox="0 0 380 150"></svg><div id="g1o"></div></div>
+<div class="w"><b>Vidjet 2: standart graflar uchun rad va diam</b>
+<div class="c3row"><select id="w3f"><option value="K">K<sub>n</sub> to‘liq</option><option value="P">P<sub>n</sub> yo‘l</option><option value="C">C<sub>n</sub> sikl</option><option value="S">K<sub>1,n</sub> yulduz</option><option value="Q">Q<sub>k</sub> kub</option></select> n = <input type="range" id="w3n" min="2" max="12" value="5"> <b id="w3v"></b></div><div id="w3o"></div></div>
+<div class="box warn"><b>Diqqat:</b> DFS masofani topmaydi! DFS daraxtidagi chuqurlik ≠ graf masofasi. Eng qisqa masofa uchun BFS (navbat) kerak.</div>
+<div class="sum">Xulosa: masofa — metrika; rad ≤ diam ≤ 2·rad; markaz serverni joylashtirish uchun foydali.</div>
+<details><summary>Javobni ko‘rish: nega diam ≤ 2·rad?</summary>c — markaz bo‘lsin. Istalgan u,v uchun d(u,v) ≤ d(u,c)+d(c,v) ≤ e(c)+e(c) = 2·rad.</details>
+
+<h2 id="s3">3. DFS algoritmi</h2>
+<div class="box"><b>Qoida:</b> (1) joriy uchdan ko‘rilmagan qo‘shniga o‘t; (2) bunday qo‘shni bo‘lmasa — orqaga qayt; (3) boshlang‘ich uchga qaytib, yo‘l qolmasa — tugat. «Iloji boricha chuqurroq bor, keyin qayt» — Ariadna ipi (stek).</div>
+<dl><dt>Oq</dt><dd>hali ko‘rilmagan</dd><dt>Kulrang</dt><dd>ochilgan, tugamagan (stekda); d[v] — kirish vaqti</dd><dt>Qora</dt><dd>barcha qo‘shnilari ko‘rilgan; f[v] — chiqish vaqti</dd></dl>
+<pre><code>def dfs(graph):
+    color = {u: 'W' for u in graph}
+    d, f, parent = {}, {}, {}
+    time = 0
+    def visit(u):
+        nonlocal time
+        time += 1; d[u] = time
+        color[u] = 'G'          # kulrang
+        for v in graph[u]:
+            if color[v] == 'W':
+                parent[v] = u
+                visit(v)
+        color[u] = 'B'          # qora
+        time += 1; f[u] = time
+    for u in graph:
+        if color[u] == 'W':
+            parent[u] = None
+            visit(u)
+    return d, f, parent</code></pre>
+<div class="box ok"><b>Murakkablik:</b> qo‘shnilik ro‘yxatida Θ(n+m): har bir uch bir marta, ichki sikllar jami 2m marta. Rekursiv DFS Python’da ≈1000 chuqurlikda to‘xtaydi — katta graflar uchun stekli (iterativ) variant kerak.</div>
+<div class="w"><b>Vidjet 3: DFS qadam-baqadam</b> (G₂, A dan, qo‘shnilar alifbo tartibida)
+<svg class="c3svg" id="g2" viewBox="0 0 380 230"></svg>
+<div class="c3row"><button id="dB">◀ Orqaga</button><button id="dF">Keyingi ▶</button><button id="dA">Avto</button><button id="dR">Boshidan</button></div>
+<div id="dO"></div><pre class="c3log" id="dL"></pre></div>
+<div class="sum">Xulosa: DFS = stek/rekursiya; d[v] < f[v]; vaqt 1…2n; stek har doim ildizdan joriy uchgacha yo‘l.</div>
+<details><summary>Javobni ko‘rish: G₂ da A dan DFS tartibi va f[A]</summary>A, B, D, H, E, F, C, G; f[A] = 16, f[C] = 10; bitta teskari qirra C–A (m−n+1 = 8−8+1 = 1).</details>
+
+<h2 id="s4">4. DFS ning qo‘llanishlari</h2>
+<div class="box"><b>Qirralar tasnifi</b> (u,v) ko‘rilayotganda v rangi: oq — daraxt qirrasi; kulrang — teskari (sikl!); qora va d[u]&lt;d[v] — to‘g‘ri; qora va d[u]&gt;d[v] — ko‘ndalang. Yo‘naltirilmagan grafda faqat daraxt va teskari qirralar bo‘ladi; teskari qirralar soni = m−n+1.</div>
+<div class="box"><b>Qavslar teoremasi:</b> [d[u],f[u]] va [d[v],f[v]] yo kesishmaydi, yo biri ikkinchisini o‘z ichiga oladi (ajdod–avlod). G₂: (A (B (D (H )H )D (E (F (C )C (G )G )F )E )B )A.</div>
+<ul><li><b>Komponentalar:</b> tashqi sikldagi DFS-Visit chaqiruvlari soni = komponentalar soni.</li><li><b>Deadlock:</b> yo‘naltirilgan grafda sikl ⇔ teskari qirra.</li><li><b>Topologik tartib:</b> DAG da f[v] kamayish tartibi (make, pip, npm).</li><li><b>Ko‘priklar:</b> (u,v) ko‘prik ⇔ low[v] &gt; d[u]; Tarjan, O(n+m).</li></ul>
+<div class="w"><b>Vidjet 4: orollar soni</b> (kataklarni bosib o‘zgartiring)
+<div id="isl"></div><div class="c3row"><button id="iB">DFS bilan sanash</button><b id="iO"></b></div></div>
+<div class="sum">Xulosa: bitta DFS komponentalar, sikl, tartib va ko‘priklarni ochib beradi.</div>
+<details><summary>Javobni ko‘rish: ma’ruzadagi 5 topshiriq</summary><table class="c3tbl"><tr><td>1. Kasalxona</td><td>Markaz C, rad=2, diam=4; 2×20 = 40 daqiqa (A da qurilsa — 80)</td></tr><tr><td>2. DFS (G₃)</td><td>Tartib 1,2,3,5,4,6; teskari 1–3, 2–4 (7−6+1=2 ✓)</td></tr><tr><td>3. O‘quv reja</td><td>DS→DM→AL→CA→H1→H2→ML→DT</td></tr><tr><td>4. Orollar</td><td>5 ta</td></tr><tr><td>5. Deadlock</td><td>P2→P3→P4→P2</td></tr></table></details>
+
+<h2 id="s5">5. DFS va BFS</h2>
+<table class="c3tbl"><tr><th></th><th>DFS</th><th>BFS</th></tr><tr><td>Tuzilma</td><td>Stek</td><td>Navbat</td></tr><tr><td>Vaqt</td><td>O(n+m)</td><td>O(n+m)</td></tr><tr><td>Eng qisqa masofa</td><td>bermaydi</td><td>beradi</td></tr><tr><td>Sikl, ko‘prik, topologik tartib</td><td>tabiiy</td><td>murakkabroq</td></tr><tr><td>Xotira</td><td>O(chuqurlik)</td><td>O(kenglik)</td></tr></table>
+<div class="sum">Xulosa: stekni navbatga almashtirsangiz DFS dan BFS hosil bo‘ladi.</div>
+
+<h2 id="s6">6. Amaliyot: 30 ta masala yechimlari</h2><p>Avval o‘zingiz yeching, so‘ng bo‘limni oching.</p><div id="prac"></div>
+<div class="box warn"><b>Tekshiruv:</b> sonli javoblar (masalan, 4-, 12-, 20-, 26-, 27-masalalar) qayta hisoblandi — mos keldi. Ma’ruzaning mustaqil ish 3-topshirig‘idagi «diam(G) ≥ 3 bo‘lsa, diam(G) ≤ 3» da’vosi umumiy graf uchun noto‘g‘ri (P₅ da diam = 4). U odatda to‘ldiruvchi graf uchun qo‘llanadi: diam(G) ≥ 3 ⇒ diam(Ḡ) ≤ 3. Muallif bilan aniqlashtiring.</div>
+
+<h2 id="s7">7. Nazorat savollari</h2>
+<details><summary>Masofa qaysi aksiomalarni qanoatlantiradi? Nega DFS eng qisqa masofani topmaydi?</summary>Manfiymaslik, simmetriklik, uchburchak tengsizligi. DFS birinchi topilgan yo‘lni oladi, u eng qisqa bo‘lishi shart emas (A→B→C da chuqurlik 2, haqiqiy d(A,C)=1).</details>
+<details><summary>DFS nega O(n+m)?</summary>Har uch uchun DFS-Visit bir marta chaqiriladi, qo‘shnilik ro‘yxatlari uzunligi yig‘indisi 2m.</details>
+<details><summary>Teskari qirra va sikl orasidagi bog‘lanish?</summary>Orientirlangan grafda sikl bor ⇔ DFS kamida bitta teskari qirra topadi.</details>
+<div class="sum">Xulosa: masofa va DFS grafning tuzilishini o‘rganishning asosiy vositalari.</div>
+
+<p><a href="dars-11.html">← Oldingi dars</a> &nbsp; <a href="dars-13.html">Keyingi dars →</a></p>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function mk(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;par.appendChild(e);return e}
+function draw(svg,P,E){svg.innerHTML='';const L={};E.forEach(([a,b])=>{L[a+b]=L[b+a]=mk('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],stroke:'#888','stroke-width':2},svg)});
+const N={};for(const k in P){const g=mk('g',{class:'nd'},svg);N[k]={c:mk('circle',{cx:P[k][0],cy:P[k][1],r:15,fill:'#fff',stroke:'#444','stroke-width':2},g),t:mk('text',{x:P[k][0],y:P[k][1],fill:'#111'},g,k),g,x:P[k][0],y:P[k][1]}}return{L,N}}
+function adjOf(E){const a={};E.forEach(([x,y])=>{(a[x]=a[x]||[]).push(y);(a[y]=a[y]||[]).push(x)});for(const k in a)a[k].sort();return a}
+function bfs(a,s){const d={[s]:0},q=[s];while(q.length){const u=q.shift();a[u].forEach(v=>{if(d[v]==null){d[v]=d[u]+1;q.push(v)}})}return d}
+// W1
+const P1={A:[40,75],B:[110,30],C:[110,120],D:[180,75],E:[250,75],F:[330,75]},E1=['AB','AC','BD','CD','DE','EF'].map(s=>[s[0],s[1]]),A1=adjOf(E1),g1=draw($('g1'),P1,E1);
+const ecc={};for(const u in P1)ecc[u]=Math.max(...Object.values(bfs(A1,u)));const rad=Math.min(...Object.values(ecc)),diam=Math.max(...Object.values(ecc));
+function w1(s){const d=bfs(A1,s),cols=['#fde68a','#bbf7d0','#bfdbfe','#e9d5ff','#fecaca'];for(const k in g1.N){g1.N[k].c.setAttribute('fill',cols[d[k]%5]);g1.N[k].t.textContent=k+'·'+d[k]}
+$('g1o').innerHTML='Manba: <b>'+s+'</b>; e('+s+') = <b>'+ecc[s]+'</b>. Butun graf: rad = '+rad+', diam = '+diam+', markaz = {'+Object.keys(ecc).filter(k=>ecc[k]==rad).join(', ')+'}. Uch yonidagi son — manbadan masofa.'}
+for(const k in g1.N)g1.N[k].g.onclick=()=>w1(k);w1('A');
+// W2
+const FAM={K:n=>[1,1],P:n=>[n>>1,n-1],C:n=>[n>>1,n>>1],S:n=>[1,2],Q:n=>[Math.min(n,6),Math.min(n,6)]};
+function w3(){const f=$('w3f').value,n=+$('w3n').value,[r,d]=FAM[f](n);$('w3v').textContent=n;$('w3o').innerHTML='rad = <b>'+r+'</b>, diam = <b>'+d+'</b>. Tekshiruv: '+r+' ≤ '+d+' ≤ '+2*r+(d<=2*r&&r<=d?' ✓':' ✗')+(f=='Q'?' (Q<sub>k</sub> da k = '+Math.min(n,6)+')':'')+(f=='P'&&d==2*r?' — chegara 2·rad ga erishdi!':'')}
+$('w3f').onchange=$('w3n').oninput=w3;w3();
+// W3 DFS
+const P2={A:[180,25],B:[100,85],C:[260,85],D:[40,150],E:[140,150],F:[260,150],G:[340,150],H:[40,205]},E2=['AB','AC','BD','BE','CF','DH','EF','FG'].map(s=>[s[0],s[1]]),A2=adjOf(E2),g2=draw($('g2'),P2,E2);
+const ev=[],col={},par={};let tm=0;
+function visit(u,st){col[u]=1;tm++;ev.push({t:'in',u,tm,st:[...st,u]});for(const v of A2[u]){if(!col[v]){par[v]=u;visit(v,[...st,u])}else if(col[v]==1&&v!=par[u])ev.push({t:'back',u,v,tm})}col[u]=2;tm++;ev.push({t:'out',u,tm,st})}
+visit('A',[]);let ix=-1,timer;
+function dfsR(){const c={},d={},f={},tree=new Set();let st=[],log=[];for(let k=0;k<=ix;k++){const e=ev[k];if(e.t=='in'){c[e.u]=1;d[e.u]=e.tm;st=e.st;if(par[e.u])tree.add(par[e.u]+e.u);log.push(e.tm+': '+e.u+' ga kirish')}else if(e.t=='out'){c[e.u]=2;f[e.u]=e.tm;st=e.st;log.push(e.tm+': '+e.u+' yopildi')}else log.push('   teskari qirra '+e.u+'–'+e.v+' (sikl!)')}
+for(const k in g2.N){const s=c[k]||0;g2.N[k].c.setAttribute('fill',['#fff','#9ca3af','#111'][s]);g2.N[k].t.setAttribute('fill',s==2?'#fff':'#111');g2.N[k].t.textContent=k+(d[k]?' '+d[k]+(f[k]?'/'+f[k]:'/'):'')}
+E2.forEach(([a,b])=>{const l=g2.L[a+b];l.setAttribute('stroke',tree.has(a+b)||tree.has(b+a)?'#2563eb':'#888');l.setAttribute('stroke-width',tree.has(a+b)||tree.has(b+a)?4:2)});
+$('dO').innerHTML='Qadam '+(ix+1)+'/'+ev.length+'. Stek: <b>['+st.join(', ')+']</b>';$('dL').textContent=log.join('\n');$('dL').scrollTop=1e5}
+$('dF').onclick=()=>{if(ix<ev.length-1){ix++;dfsR()}};$('dB').onclick=()=>{if(ix>=0){ix--;dfsR()}};
+$('dR').onclick=()=>{clearInterval(timer);ix=-1;dfsR()};
+$('dA').onclick=()=>{clearInterval(timer);timer=setInterval(()=>{if(ix>=ev.length-1)return clearInterval(timer);ix++;dfsR()},700)};dfsR();
+// W4 islands
+let G=[[1,1,0,0,0],[1,1,0,0,1],[0,0,1,0,1],[0,0,0,0,1],[1,0,1,1,0]];const ic=[];
+function ig(){const o=$('isl');o.innerHTML='';G.forEach((r,i)=>{r.forEach((v,j)=>{const b=document.createElement('span');b.className='cell';b.style.background=v?'#86efac':'#bae6fd';b.onclick=()=>{G[i][j]^=1;ig();$('iO').textContent=''};ic[i*5+j]=b;o.appendChild(b)});o.appendChild(document.createElement('br'))})}ig();
+$('iB').onclick=()=>{ig();const seen=G.map(r=>r.map(()=>0)),pal=['#f87171','#fbbf24','#a78bfa','#f472b6','#34d399','#60a5fa','#fb923c'],isl=[];
+function dfs(r,c,L){if(r<0||c<0||r>4||c>4||!G[r][c]||seen[r][c])return;seen[r][c]=1;L.push(r*5+c);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>dfs(r+a,c+b,L))}
+for(let r=0;r<5;r++)for(let c=0;c<5;c++){if(G[r][c]&&!seen[r][c]){const L=[];dfs(r,c,L);isl.push(L)}}
+let k=0;$('iO').textContent='';const t=setInterval(()=>{if(k>=isl.length){clearInterval(t);$('iO').textContent=isl.length+' ta orol (DFS chaqiruvlari soni)';return}isl[k].forEach(i=>ic[i].style.background=pal[k%7]);k++;$('iO').textContent=k+' …'},600)};
+// Amaliyot
+const T=[['Uycha graf','d(5,3)=d(5,4)=2; d(1,3)=2, 2 ta eng qisqa yo‘l (1–2–3, 1–4–3); e(5)=2'],['C6 masofa matritsasi','Har satr {0,1,1,2,2,3}; rad=diam=3; markaz — barcha uchlar; umuman ⌊n/2⌋'],['Kub Q3','d(000,111)=3, d(010,101)=3; 3!=6 ta yo‘l; Xemming masofasi; diam=3'],['Eksentrisitet, markaz','e: a4 b3 c2 d3 e4 f3 g4; rad=2, diam=4; markaz {c}, periferiya {a,e,g}; 4≤2·2 ✓'],['Daraxt markazi (barg yulish)','1-qadam: 1,5,7,9; 2-qadam: 4,6,8; markaz {2,3}; rad=3, diam=5'],['Standart graflar','Kn: 1,1; Pn: ⌊n/2⌋, n−1; Cn: ⌊n/2⌋,⌊n/2⌋; Km,n: 2,2; K1,n: 1,2'],['Taksi geometriyasi','d=5; C(5,2)=10 marshrut; umumiy: d=p+q, yo‘llar C(p+q,p)'],['Bir tomonlama ko‘chalar','d(A,B)=1, d(B,A)=2, d(A,D)=3, d(D,A)=∞; D, E dan A, B, C ga qaytib bo‘lmaydi'],['Vaznli graf','Qirralar bo‘yicha 2 (s–a–t, narxi 10); eng arzon s–b–a–c–t = 7'],['Tanishlik darajalari','1: Vali, Gulnora; 2: Dilshod, Madina; 3: Sardor, Nodira; d(Ali,Jasur)=4; diam 4, rad 3'],['Rad va diam bo‘yicha graf','a) P5 b) C6 (yoki Q3) c) mavjud emas (4<5) d) P4'],['Viner indeksi','Butan 10, izobutan 9; pentan izomerlari 20, 18, 16'],['DFS 1-uchdan (G13)','1,2,3,6,5,4,7; d: 1,2,3,6,5,4,9; f: 14,13,12,7,8,11,10; teskari 2–5, 1–4; m−n+1=2 ✓'],['DFS 7-uchdan','7,6,3,2,1,4,5 (daraxt — yo‘l); teskari 5–2, 5–6; soni o‘zgarmaydi'],['Harfli graf','A,B,E,C,F,D,G,H; teskari C–A, D–A, G–E (3=10−8+1 ✓)'],['Iterativ DFS (stek)','1,2,3,6,5,4,7; 5 va 4 stekdan ikki marta chiqadi; stek O(m) gacha'],['Qirralar tasnifi','1→2, 2→4, 4→6, 1→3, 3→5: T; 4→1: B; 1→4: F; 3→4, 5→6: C; sikl 1→2→4→1'],['Vaqtlardan daraxt','p→q,t; q→r,s; t→w; r va s aka-uka; p — w ning ajdodi; (p (q (r )r (s )s )q (t (w )w )t )p'],['Robot labirint','DFS yo‘li 11; eng qisqa 7; DFS birinchi topilgan yo‘lni qaytaradi'],['DFS o‘rmoni','3 komponenta (ildizlar 1, 4, 8); 2 ta kabel yetarli'],['DFS va BFS','BFS 1,2,4,3,5,6,7; qatlamlar {1},{2,4},{3,5},{6},{7}; 4 ning DFS chuqurligi 5, d(1,4)=1'],['DFS tartibi bo‘la oladimi','1, 3, 5, 6 to‘g‘ri; jami 4 ta tartib'],['Ikki bo‘lakli graf','(A) ha: {1,3,5} va {2,4,6}; (B) yo‘q — toq sikl 1−2−3−4−5−1'],['O‘quv rejadagi xato','Sikl DS→AL→MB→DS; MB→DS ni o‘chirish'],['Osh: topologik tartib','Y,R,S,P,G,Q,Pq,Sq,Z,Gs,D'],['Ko‘priklar','3–4, 6–7, 7–8'],['Artikulyatsiya nuqtalari','Kritik routerlar 3, 4, 6, 7; har biri tarmoqni 2 bo‘lakka ajratadi'],['Kuchli bog‘lanish (Kosaraju)','{a,b,c}, {d,e,f}, {g,h}; kondensatsiya abc→def←gh'],['Orollar (7×7)','5 orol; eng kattasi 5 km²; murakkablik O(R·C)'],['4 farzin (backtracking)','(2,4,1,3) va (3,1,4,2); 17 holat, barcha joylashuvlar C(16,4)=1820']];
+const R=[[1,12,'I bo‘lim: masofa'],[13,22,'II bo‘lim: DFS ni qo‘lda bajarish'],[23,30,'III bo‘lim: qo‘llanishlar']];
+$('prac').innerHTML=R.map(r=>'<details><summary>'+r[2]+' ('+r[0]+'–'+r[1]+')</summary><table class="c3tbl"><tr><th>№</th><th>Masala</th><th>Javob</th></tr>'+T.slice(r[0]-1,r[1]).map((x,i)=>'<tr><td>'+(r[0]+i)+'</td><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table></details>').join('');
+</script></body></html>
