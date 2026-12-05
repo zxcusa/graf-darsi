@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>14-amaliy mashg‘ulot | Deykstra algoritmi</title>
+<style>
+:root{--bg:#f4f6fc;--panel:#fff;--text:#182033;--muted:#65708a;--line:#e3e8f2;--primary:#5146e5;--primary2:#7c3aed;--soft:#eeedff;--green:#0f9f6e;--red:#dc4545;--amber:#d68b12;--shadow:0 14px 40px #25345b12}
+[data-theme=dark]{--bg:#0b1020;--panel:#141c30;--text:#edf1ff;--muted:#a5b0ca;--line:#29344e;--primary:#9a91ff;--primary2:#b18aff;--soft:#252344;--green:#42d6a0;--red:#ff7777;--amber:#f4bd57;--shadow:0 14px 40px #0005}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,system-ui,-apple-system,Segoe UI,sans-serif;transition:.25s}
+a{color:var(--primary);text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1200px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:18px}
+.brand{font-weight:850;letter-spacing:-.5px;white-space:nowrap}
+.brand span{color:var(--primary)}
+.nav{display:flex;gap:16px;overflow:auto;margin-left:auto;white-space:nowrap;font-size:13px}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--primary)}
+.theme{background:var(--soft);color:var(--primary);padding:8px 12px;border-radius:11px}
+.progressline{height:3px;background:var(--line)}
+#progress{height:3px;width:0;background:linear-gradient(90deg,var(--primary),#b76cff)}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 80px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:48px;color:white;background:radial-gradient(circle at 85% 20%,#9b8cff 0,transparent 28%),linear-gradient(125deg,#171b55,#3f36a8 55%,#713fc1);box-shadow:0 22px 55px #302b8a35}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff30;border-radius:50%;right:-65px;bottom:-170px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;color:#d9d5ff}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;letter-spacing:-1.5px;max-width:760px;margin:12px 0}
+.hero p{max-width:700px;color:#e2e2ff}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.pill{padding:7px 12px;border:1px solid #ffffff40;background:#ffffff15;border-radius:30px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0 34px}
+.stat,.card,.section,.lesson,.problem,.callout,.quizbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:17px}
+.stat b{display:block;font-size:23px;color:var(--primary)}
+.stat small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:82px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.sidebar strong{display:block;margin-bottom:10px}
+.sidegroup{margin:13px 0}
+.sidegroup small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.3px;font-weight:800;margin-bottom:5px}
+.sidegroup a{display:block;padding:6px 9px;border-radius:9px;color:var(--muted);font-size:13px}
+.sidegroup a:hover{background:var(--soft);color:var(--primary)}
+main{min-width:0}
+.section{padding:27px;margin-bottom:22px}
+.section h2{font-size:25px;letter-spacing:-.5px;margin:0 0 8px}
+.section h3{margin:22px 0 8px}
+.sub{color:var(--muted);margin-top:0}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--primary);background:var(--soft);padding:4px 9px;border-radius:7px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mini{background:var(--bg);border:1px solid var(--line);padding:16px;border-radius:14px}
+.mini b{display:block;margin-bottom:4px}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--soft);color:var(--primary);padding:13px 15px;border-radius:12px;overflow:auto;text-align:center;font-size:15px;font-weight:750;margin:14px 0}
+.callout{padding:16px 18px;margin:14px 0;box-shadow:none;border-left:4px solid var(--primary)}
+.callout.good{border-left-color:var(--green)}
+.callout.warn{border-left-color:var(--amber)}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+tr:last-child td{border-bottom:0}
+.graphbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.graphbox svg{width:100%;height:auto;max-height:350px}
+.edge{stroke:#98a2b8;stroke-width:3}
+.edge.active{stroke:var(--primary);stroke-width:5}
+.edge.path{stroke:var(--green);stroke-width:5}
+.edge-label{fill:var(--muted);font-size:13px;font-weight:800}
+.node circle{fill:var(--panel);stroke:#9aa5bd;stroke-width:2.5}
+.node text{fill:var(--text);font-weight:850;font-size:14px;text-anchor:middle;dominant-baseline:middle}
+.node.done circle{fill:var(--primary);stroke:var(--primary)}
+.node.done text{fill:white}
+.node.current circle{fill:#f5b942;stroke:#d68b12;stroke-width:4}
+.node.current text{fill:#342100}
+.node.start circle{stroke:var(--green);stroke-width:4}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{padding:9px 14px;border-radius:10px;background:var(--soft);color:var(--primary);font-weight:750}
+.btn.primary{background:var(--primary);color:white}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.status{padding:12px 14px;background:var(--soft);border-radius:12px;margin-top:12px}
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:9px 0}
+summary{cursor:pointer;font-weight:750}
+details p{margin-bottom:4px}
+.problem{padding:17px;margin:10px 0;box-shadow:none}
+.problem-head{display:flex;align-items:center;gap:12px}
+.num{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--primary);font-weight:900;flex:none}
+.problem h4{margin:0;font-size:15px}
+.problem .answer{margin-top:12px;padding:12px;background:var(--bg);border-radius:10px}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:inherit;margin:10px 0}
+.quiz-option{display:block;width:100%;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--bg);color:var(--text)}
+.quiz-option.selected{border-color:var(--primary);background:var(--soft)}
+.quiz-option.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--panel))}
+.quiz-option.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--panel))}
+.footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.sidebar{position:static;display:none}
+.nav{display:none}
+.stats{grid-template-columns:repeat(2,1fr)}
+.hero{padding:32px 24px}
+.section{padding:20px}
+}
+@media(max-width:520px){
+.wrap{padding:16px 12px 55px}
+.stats{gap:8px}
+.stat{padding:12px}
+.stat b{font-size:20px}
+.grid2{grid-template-columns:1fr}
+.hero h1{font-size:32px}
+.topinner{padding:9px 13px}
+.section h2{font-size:22px}
+}
+@media print{
+.topbar,.sidebar,.controls,.theme,.search{display:none!important}
+.layout{display:block}
+.section,.problem{box-shadow:none;break-inside:avoid}
+.hero{background:#333!important;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner"><div class="brand">GRAPH<span>LAB</span> <span style="color:var(--muted);font-weight:500">/ 14-dars</span></div>
+<nav class="nav"><a href="#kirish">Kirish</a><a href="#nazariya">Nazariya</a><a href="#algoritm">Algoritm</a><a href="#amaliyot">30 masala</a><a href="#test">Test</a></nav>
+<button class="theme" id="themeBtn" aria-label="Rang rejimini almashtirish">☾ / ☀</button></div><div class="progressline"><div id="progress"></div></div></header>
+<div class="wrap">
+<section class="hero" id="kirish">
+<div class="eyebrow">Kombinatorika va graflar nazariyasi · 14-amaliy mashg‘ulot</div>
+<h1>Eng qisqa yo‘llar.<br>Deykstra algoritmi</h1>
+<p>Vaznli graflarda eng qisqa marshrutni topish, relaksatsiya, masofalar buluti va algoritmni amaliy masalalarda qo‘llash.</p>
+<div class="hero-meta"><span class="pill">📘 30 ta amaliy masala</span><span class="pill">⚡ Interaktiv algoritm</span><span class="pill">⏱ Taxminan 45–60 daqiqa</span><span class="pill">🇺🇿 O‘zbek tili</span></div>
+</section>
+<div class="stats">
+<div class="stat"><b>30</b><small>Amaliy masala</small></div><div class="stat"><b>3</b><small>O‘quv bo‘limi</small></div><div class="stat"><b>O((n+m)log n)</b><small>Uyumli Deykstra</small></div><div class="stat"><b>10</b><small>Nazorat savoli</small></div>
+</div>
+<div class="layout">
+<aside class="sidebar"><strong>📚 Dars navigatsiyasi</strong>
+<div class="sidegroup"><small>Boshlanish</small><a href="#kirish">Dars haqida</a><a href="#maqsad">Maqsad va reja</a></div>
+<div class="sidegroup"><small>I bo‘lim · 1–10</small><a href="#nazariya">Eng qisqa yo‘l</a><a href="#relax">Relaksatsiya</a><a href="#misol1">Birinchi misol</a></div>
+<div class="sidegroup"><small>II bo‘lim · 11–20</small><a href="#algoritm">Deykstra algoritmi</a><a href="#demo">Jonli simulyator</a><a href="#murakkablik">Murakkablik</a></div>
+<div class="sidegroup"><small>III bo‘lim · 21–30</small><a href="#amaliyot">Amaliy masalalar</a><a href="#qollanish">Qo‘llanishlar</a></div>
+<div class="sidegroup"><small>Yakun</small><a href="#test">Nazorat testi</a><a href="#xulosa">Xulosa va uyga vazifa</a></div>
+</aside>
+<main>
+<section class="section" id="maqsad"><span class="tag">Dars maqsadi</span><h2>Nimani o‘rganamiz?</h2>
+<p class="sub">Dars yakunida talaba vaznli grafda eng qisqa yo‘lni topa olishi va Deykstra algoritmining ishlash tamoyilini tushuntira olishi kerak.</p>
+<div class="grid2">
+<div class="mini"><b>01 · Nazariy bilim</b>Yo‘l vazni, masofa, eng qisqa yo‘l va optimal qism-tuzilma xossasi.</div>
+<div class="mini"><b>02 · Algoritm</b>Relaksatsiya, masofalar buluti, ota massiv va Deykstra bosqichlari.</div>
+<div class="mini"><b>03 · Amaliy ko‘nikma</b>Jadvalni qo‘lda to‘ldirish, marshrutni tiklash va natijani tekshirish.</div>
+<div class="mini"><b>04 · Tatbiq</b>Navigatsiya, logistika, aloqa tarmoqlari va resurslarni rejalash.</div>
+</div>
+<div class="callout"><b>Mashg‘ulot rejasi:</b> I bo‘lim — eng qisqa yo‘l va relaksatsiya (1–10); II bo‘lim — Deykstrani qo‘lda bajarish va bulut (11–20); III bo‘lim — amaliy masalalar (21–30); yakun — test va uyga vazifa.</div>
+</section>
+<section class="section" id="nazariya"><span class="tag">I bo‘lim · Asosiy tushunchalar</span><h2>1. Eng qisqa yo‘l nima?</h2>
+<p>Vaznli grafda har bir qirraga sonli qiymat — <b>vazn</b> biriktiriladi. Bu qiymat masofa, vaqt, narx yoki energiya sarfini ifodalashi mumkin. Yo‘lning umumiy vazni undagi qirralar vaznlari yig‘indisidir.</p>
+<div class="formula">w(P) = w(v₀,v₁) + w(v₁,v₂) + … + w(vₖ₋₁,vₖ)</div>
+<p><b>Eng qisqa masofa</b> δ(s,v) — boshlang‘ich s uchidan v uchigacha bo‘lgan barcha yo‘llar orasidagi eng kichik umumiy vazn.</p>
+<div class="formula">δ(s,v) = min { w(P) : P — s dan v gacha yo‘l }</div>
+<div class="grid2">
+<div class="mini"><b>Yo‘l uzunligi</b>Qirralar soni emas, qirralar vaznlari yig‘indisi. 4 qirrali yo‘l 2 qirrali yo‘ldan arzonroq bo‘lishi mumkin.</div>
+<div class="mini"><b>Yetib bo‘lmas uch</b>Agar s dan v ga yo‘l mavjud bo‘lmasa, masofa ∞ deb olinadi.</div>
+</div>
+<h3>Eng qisqa yo‘lning muhim xossalari</h3>
+<ul><li>δ(s,s) = 0.</li><li>Vaznlar manfiy bo‘lmasa, masofalar ham manfiy bo‘lmaydi.</li><li>Yo‘naltirilmagan grafda δ(u,v) = δ(v,u); yo‘naltirilgan grafda bu tenglik shart emas.</li><li>Eng qisqa yo‘lning har qanday qism yo‘li ham o‘z uchlari orasida eng qisqa yo‘l bo‘ladi.</li></ul>
+<div class="callout good"><b>Optimal qism-tuzilma:</b> agar s–x–y–t yo‘li eng qisqa bo‘lsa, s–x–y qismi ham eng qisqa. Aks holda uning o‘rniga arzonroq qism qo‘yib, umumiy yo‘lni qisqartirish mumkin bo‘lardi.</div>
+</section>
+<section class="section" id="relax"><span class="tag">Asosiy amal</span><h2>2. Relaksatsiya (Relax)</h2>
+<p>Relaksatsiya — qo‘shni uchga hozirgidan arzonroq yo‘l topilgan-topilmaganini tekshirish. Agar u orqali borish arzonroq bo‘lsa, masofa va oldingi uch yangilanadi.</p>
+<div class="formula">Agar d[v] &gt; d[u] + w(u,v) bo‘lsa:<br>d[v] ← d[u] + w(u,v), &nbsp; π[v] ← u</div>
+<div class="grid2">
+<div class="mini"><b>d[v]</b>s dan v gacha hozircha ma’lum bo‘lgan eng yaxshi masofa.</div>
+<div class="mini"><b>π[v]</b>v ga eng yaxshi yo‘l bilan kelishdagi oldingi uch (ota).</div>
+</div>
+<h3>Kichik misol</h3>
+<p>s dan a ga vazn 5, s dan b ga vazn 2, b dan a ga vazn 1 bo‘lsin.</p>
+<table><thead><tr><th>Qadam</th><th>d[a]</th><th>d[b]</th><th>Izoh</th></tr></thead><tbody><tr><td>Boshlanish</td><td>∞</td><td>∞</td><td>s dan boshlaymiz</td></tr><tr><td>Relax(s,a)</td><td>5</td><td>∞</td><td>Bevosita yo‘l: 5</td></tr><tr><td>Relax(s,b)</td><td>5</td><td>2</td><td>b ga masofa 2</td></tr><tr><td>Relax(b,a)</td><td><b style="color:var(--green)">3</b></td><td>2</td><td>2 + 1 = 3, demak 5 dan yaxshi</td></tr></tbody></table>
+<div class="callout warn"><b>Muhim:</b> Deykstra algoritmi faqat barcha qirra vaznlari w ≥ 0 bo‘lganda to‘g‘ri ishlaydi. Manfiy qirralar yoki manfiy sikllar mavjud bo‘lsa, Bellman–Ford kabi algoritmdan foydalanish kerak.</div>
+</section>
+
+<section class="section" id="misol1"><span class="tag">1-masala · Yetkazib berish</span><h2>3. Yo‘llar uzunligini solishtirish</h2>
+<p>A ombordan E manzilga borish kerak. Qirralardagi sonlar kilometrni bildiradi.</p>
+<div class="graphbox"><svg viewBox="0 0 520 230" role="img" aria-label="A dan E gacha vaznli graf">
+<line class="edge" x1="65" y1="115" x2="180" y2="45"/><line class="edge" x1="65" y1="115" x2="180" y2="185"/><line class="edge" x1="180" y1="45" x2="300" y2="115"/><line class="edge" x1="180" y1="185" x2="300" y2="115"/><line class="edge" x1="180" y1="45" x2="180" y2="185"/><line class="edge" x1="300" y1="115" x2="440" y2="115"/><line class="edge" x1="180" y1="185" x2="440" y2="115"/>
+<g class="edge-label"><text x="115" y="65">3</text><text x="115" y="180">7</text><text x="245" y="65">6</text><text x="245" y="174">1</text><text x="192" y="117">2</text><text x="370" y="102">3</text><text x="330" y="190">8</text></g>
+<g class="node"><circle cx="65" cy="115" r="22"/><text x="65" y="115">A</text></g><g class="node"><circle cx="180" cy="45" r="22"/><text x="180" y="45">B</text></g><g class="node"><circle cx="180" cy="185" r="22"/><text x="180" y="185">C</text></g><g class="node"><circle cx="300" cy="115" r="22"/><text x="300" y="115">D</text></g><g class="node"><circle cx="440" cy="115" r="22"/><text x="440" y="115">E</text></g></svg></div>
+<table><tr><th>Marshrut</th><th>Hisob</th><th>Jami</th></tr><tr><td>A–C–E</td><td>7 + 8</td><td>15 km</td></tr><tr><td>A–B–D–E</td><td>3 + 6 + 3</td><td>12 km</td></tr><tr><td>A–B–C–D–E</td><td>3 + 2 + 1 + 3</td><td><b style="color:var(--green)">9 km</b></td></tr></table>
+<div class="callout good"><b>Javob:</b> δ(A,E) = 9 km. Eng qisqa yo‘l A–B–C–D–E. U 4 ta qirraga ega bo‘lsa ham, vaznlar yig‘indisi eng kichik.</div>
+</section>
+
+<section class="section" id="algoritm"><span class="tag">II bo‘lim · Deykstra</span><h2>4. Deykstra algoritmining ishlash tartibi</h2>
+<p>Deykstra algoritmi boshlang‘ich s uchidan boshqa barcha uchlargacha bo‘lgan eng qisqa masofalarni topadi. U har safar hali yakuniy masofasi aniqlanmagan chegaradagi eng kichik d qiymatli uchni tanlaydi.</p>
+<div class="grid2">
+<div class="mini"><b>Bulut C</b>Masofasi yakuniy aniqlangan va algoritm tomonidan tanlangan uchlar to‘plami.</div>
+<div class="mini"><b>Chegara</b>Bulutga qo‘shni, ammo hali bulutga kirmagan, d qiymati chekli bo‘lgan uchlar.</div>
+</div>
+<h3>Algoritm bosqichlari</h3>
+<ol><li>Barcha d qiymatlarini ∞, boshlang‘ich uchnikini 0 qilib belgilang.</li><li>Chegaradagi eng kichik d qiymatli uchni tanlang.</li><li>Uni bulutga qo‘shing.</li><li>Uning barcha qo‘shnilari uchun relaksatsiya bajaring.</li><li>Bulutga kirmagan, yetib boriladigan uchlar qolmaguncha davom eting.</li></ol>
+<div class="formula">Boshlanish: d[s] = 0; barcha v ≠ s uchun d[v] = ∞</div>
+<div class="callout"><b>Teng qiymatlar:</b> d qiymatlari teng bo‘lsa, ushbu darsdagi kelishuv bo‘yicha alifbo yoki raqam tartibida kichik uch avval tanlanadi.</div>
+</section>
+
+<section class="section" id="demo"><span class="tag">Interaktiv simulyator</span><h2>5. Deykstrani o‘zingiz bajarib ko‘ring</h2>
+<p class="sub">Quyidagi grafda A dan boshlang. “Keyingi qadam” tugmasini bosib, bulut qanday o‘sishini kuzating. Ko‘k tugunlar yakunlangan, sariq tugun joriy tanlangan uch.</p>
+<div class="graphbox"><svg id="demoGraph" viewBox="0 0 520 270" aria-label="Deykstra simulyatori grafigi"></svg></div>
+<div class="controls"><button class="btn" id="prevStep">← Orqaga</button><button class="btn primary" id="nextStep">Keyingi qadam →</button><button class="btn" id="autoStep">▶ Avto</button><button class="btn" id="resetStep">↺ Boshidan</button></div>
+<div class="status" id="stepStatus" aria-live="polite">Boshlang‘ich holat: A dan boshlaymiz. d(A)=0, qolgan masofalar ∞.</div>
+<table><thead><tr><th>Uch</th><th>Masofa d</th><th>Oldingi uch π</th><th>Holat</th></tr></thead><tbody id="distanceRows"></tbody></table>
+<div class="callout good" id="pathResult">Yakuniy natija shu yerda ko‘rsatiladi.</div>
+</section>
+
+<section class="section" id="murakkablik"><span class="tag">Tahlil</span><h2>6. Algoritm murakkabligi</h2>
+<table><thead><tr><th>Realizatsiya</th><th>Vaqt murakkabligi</th><th>Qachon qulay?</th></tr></thead><tbody>
+<tr><td>Massiv bilan</td><td>O(n² + m), odatda O(n²)</td><td>Zich graflar uchun</td></tr>
+<tr><td>Binary heap / uyum</td><td>O((n + m) log n)</td><td>Siyrak graflar uchun</td></tr>
+<tr><td>Qo‘shnilik ro‘yxati</td><td>Xotira O(n + m)</td><td>Qirralar soni kam bo‘lgan graflar</td></tr></tbody></table>
+<p><b>n</b> — uchlar soni, <b>m</b> — qirralar soni. Qo‘shnilik ro‘yxatida har bir uch bir marta ko‘riladi, qirralar esa umumiy hisobda chiziqli miqdorda tekshiriladi.</p>
+<div class="callout warn"><b>Python eslatmasi:</b> rekursiv DFS kabi rekursiya cheklovlari Deykstra uchun odatda kerak emas. Amaliy Python yechimida <code>heapq</code> ustuvor navbatidan foydalanish mumkin. Uyumda eski masofa yozuvlari qolishi mumkin; pop qilinganda joriy d qiymati bilan solishtirib, eskirgan yozuv tashlab yuboriladi.</div>
+</section>
+
+<section class="section" id="qollanish"><span class="tag">Real hayotdagi tatbiqlar</span><h2>7. Deykstra qayerda ishlatiladi?</h2>
+<div class="grid2">
+<div class="mini"><b>🗺 Navigatsiya</b>Yo‘l uzunligi yoki vaqt bo‘yicha eng qulay marshrutni topish.</div>
+<div class="mini"><b>🌐 Kompyuter tarmoqlari</b>OSPF protokoli routerlar orasidagi eng past xarajatli yo‘lni hisoblaydi.</div>
+<div class="mini"><b>📦 Logistika</b>Ombor, yetkazib berish markazi va mijoz orasidagi xarajatni kamaytirish.</div>
+<div class="mini"><b>✈️ Transport</b>Parvozlar, bekatlar yoki yo‘nalishlar bo‘yicha umumiy narxni solishtirish.</div>
+<div class="mini"><b>🏥 Favqulodda xizmat</b>Tez yordam yoki yong‘in o‘chirish brigadasi uchun yetib borish vaqtini baholash.</div>
+<div class="mini"><b>🤖 Robototexnika</b>Katakli xaritada to‘siq va harakat narxlarini hisobga olib yo‘l tanlash.</div>
+</div>
+</section>
+
+<section class="section" id="amaliyot"><span class="tag">III bo‘lim · 30 ta masala</span><h2>8. Amaliy masalalar va javoblar</h2>
+<p class="sub">Masalalarni avval mustaqil yeching. So‘ng “Yechimni ko‘rish” tugmasini ochib, natijangizni tekshiring. Javoblar yuklangan 14-amaliy mashg‘ulot materialidagi yechimlar va yakuniy javoblar jadvali asosida jamlandi.</p>
+<input class="search" id="problemSearch" placeholder="Masala nomi yoki raqami bo‘yicha qidirish…">
+<div id="problemList"></div>
+</section>
+
+<section class="section" id="test"><span class="tag">Bilimingizni tekshiring</span><h2>9. Nazorat testi</h2>
+<p class="sub">10 ta savol. Har bir savol uchun bitta javobni tanlang, yakunda natijani hisoblang.</p>
+<div id="quiz"></div><div class="controls"><button class="btn primary" id="checkQuiz">Natijani tekshirish</button><button class="btn" id="restartQuiz">Qayta boshlash</button></div><div class="status hidden" id="quizResult"></div>
+</section>
+
+<section class="section" id="xulosa"><span class="tag">Yakun</span><h2>10. Xulosa va uyga vazifa</h2>
+<div class="callout good"><b>Esda tuting:</b> Deykstra — manfiy bo‘lmagan vaznli grafda bitta boshlang‘ich uchdan barcha uchlargacha eng qisqa masofalarni topish algoritmi. Uning markaziy amali — relaksatsiya; har qadamda chegaradagi eng kichik vaqtinchalik masofali uch bulutga qo‘shiladi.</div>
+<h3>Uyga vazifa</h3>
+<ol><li>11-masala grafida barcha juftliklar uchun masofa matritsasini 6 marta Deykstra bilan to‘ldiring. Diametr va markazni toping.</li><li>12-masala grafida δ(·,s) ni barcha uchlardan s ga toping. Teskari grafdan foydalaning.</li><li>Deykstra algoritmini s dan t ga eng kam qirrali eng qisqa yo‘lni topadigan qilib o‘zgartiring.</li><li>28-masalani 50×50 tasodifiy relyefda yeching va natijani rasm sifatida chizing.</li><li>30-masalani k ta kupon uchun umumlashtiring. Holatlar soni n(k+1) bo‘ladi.</li><li>A* algoritmini 28-masala uchun Manxetten masofasi evristikasi bilan yozing va ochilgan kataklar sonini Deykstra bilan solishtiring.</li></ol>
+</section>
+</main></div>
+<footer class="footer">GRAPH LAB · Kombinatorika va graflar nazariyasi · 14-amaliy mashg‘ulot<br>O‘quv materiali asosida interaktiv elektron dars shaklida tayyorlandi.</footer>
+</div>
+const $=id=>document.getElementById(id);
+
+const problemData=[
+["Yo‘llar uzunligini solishtirish","A dan E gacha uchta marshrut uzunligini hisoblash.","A–C–E = 15; A–B–D–E = 12; A–B–C–D–E = 9. Eng qisqa yo‘l A–B–C–D–E, δ(A,E)=9."],
+["Eng kam bekat yoki eng kam vaqt?","BFS bilan eng kam qirrali yo‘l va Deykstra bilan eng tez yo‘lni solishtirish.","BFS: s–t, 1 qirra, 12 daqiqa. Eng tez: s–a–b–t, 9 daqiqa. s–c–t = 13 daqiqa."],
+["Relaksatsiyalar ketma-ketligi","(s,a), (s,b), (b,c), (b,a), (a,c) qirralarini berilgan tartibda relax qilish.","Yakuniy d[a]=3, d[b]=2, d[c]=6. Ota uchlar: π[a]=b, π[b]=s, π[c]=a. (a,c) birinchi bajarilsa, d[a]=∞ sabab yangilanmaydi."],
+["Optimal qism-tuzilma","s–x–y–t yo‘li 9 bo‘lsa, berilgan tasdiqlarni tekshirish.","a), b), d), e) — to‘g‘ri; c) — noto‘g‘ri. Eng qisqa yo‘l yagona bo‘lishi shart emas."],
+["Masofalar to‘g‘ri hisoblanganmi?","To‘rtta masofa jadvalidan to‘g‘risini tanlash.","Faqat (i) jadval to‘g‘ri. Har qirra uchun d[v] ≤ d[u]+w sharti va har bir v uchun kamida bitta tarang qirra bo‘lishi kerak."],
+["Manfiy sikl","Manfiy vaznli siklni ko‘p marta aylanish natijasini tahlil qilish.","Boshlang‘ich yo‘l uzunligi 2; sikl vazni −1, k marta aylansa 2−k; manfiy sikldan erishiladigan uchlar uchun masofa −∞. −4 o‘rniga −3 bo‘lsa, sikl vazni 0 va δ(s,t)=3."],
+["Tarang qirralar va eng qisqa yo‘llar daraxti","Barcha δ qiymatlari, tarang qirralar va daraxtlar sonini topish.","δ: s=0, a=2, b=4, c=7, t=8. Tarang qirralar: s→a, s→b, a→b, a→c, b→c, c→t. 4 ta turli eng qisqa yo‘llar daraxti."],
+["Eng qisqa yo‘llar soni","7-masaladagi grafda eng qisqa yo‘llar sonini hisoblash.","σ(t)=3. Yo‘llar: s–a–c–t; s–b–c–t; s–a–b–c–t. c uchi uchala yo‘lda ham qatnashadi."],
+["Grafga yangi qirra qo‘shish","Yangi qirra qo‘shilganda eng qisqa masofa qanday o‘zgarishini tahlil qilish.","Yakuniy javoblar jadvali: s–a–b–t; yangi qirra vazni w+2 bo‘lsa, s–t yo‘li; 2w holatida masofa o‘zgarmaydi."],
+["Graf o‘lchamlari","Berilgan grafning uchlari va qirralari sonini sanash.","28 ta uch va 30 ta qirra."],
+["Deykstrani qo‘lda bajarish","1-uchdan boshlab bulutga kirish tartibi va masofalarni aniqlash.","Bulut tartibi: 1, 2, 3, 6, 4, 5. Masofalar: 1=0, 2=7, 3=9, 6=11, 4=20, 5=20."],
+["Orientirlangan grafda Deykstra","Bir tomonlama yo‘llarda masofalarni topish va yo‘lni tiklash.","Bulut: s, y, z, t, x. d(y)=5, d(z)=7, d(t)=8, d(x)=9. δ(s,x)=9, yo‘l s→y→t→x. δ(x,s)=11, yo‘l x→z→s."],
+["Bulut qanday o‘sadi?","11-masala grafida 2- va 4-qadamlardan keyingi bulut va chegarani ko‘rsatish.","2-qadam: C={1,2}; chegara 3(9), 6(14), 4(22). 4-qadam: C={1,2,3,6}; chegara 4(20), 5(20)."],
+["Algoritm o‘rtasidan davom ettirish","C={s,a}, d[b]=3, d[c]=7 bo‘lgan holatdan davom etish.","Keyingi uch b, chunki d=3 eng kichik. Yakuniy: b=3, c=6, d=7, e=9. c: 7→6; d: ∞→10→7; e: ∞→11→9."],
+["π massividan yo‘lni tiklash","Ota massiv orqali s dan e gacha yo‘lni qayta qurish.","s–a–b–c–d–e; uzunligi 9. Eng qisqa yo‘llar daraxti zanjir shaklida."],
+["Teng qiymatlar: < yoki ≤?","Relaksatsiyada tenglik bo‘lganda ota massiv qanday o‘zgarishini ko‘rish.","Masofalar bir xil: a=2, b=4, c=7, t=8. π va eng qisqa yo‘llar daraxti farq qilishi mumkin; masofalar yagona."],
+["Manfiy qirra bilan Deykstra","Manfiy qirra bo‘lganda Deykstra natijasini haqiqiy masofa bilan solishtirish.","Deykstra: a=3,b=5,c=5,t=6; haqiqiy masofalar: a=2,b=5,c=4,t=5. Manfiy vazn sabab bulut lemmasi buziladi; Bellman–Ford kerak."],
+["Bulutga kirish tartibi bo‘la oladimi?","Berilgan besh tartibning qaysilari Deykstra uchun mumkinligini aniqlash.","Faqat 1) 1,2,3,6,4,5 va 2) 1,2,3,6,5,4 mumkin. Bulutga kirish masofalari kamaymasligi kerak."],
+["Qaysi realizatsiya tezroq?","Siyrak va zich graflarda massivli va uyumli Deykstrani solishtirish.","Siyrak graf: massiv 2,8 soat, uyum 1,2 s. Zich graf: massiv 1 s, uyum 6,7 s. Siyrakda uyum, zichda massiv qulay."],
+["heapq ichida nima bo‘ladi?","Ustuvor navbatdagi yozuvlar, eskirgan yozuvlar va maksimal o‘lchamni aniqlash.","Jami 8 ta yozuv, 2 tasi eskirgan, maksimal uyum o‘lchami 4."],
+["Uydan universitetga eng tez yo‘l","U dan T gacha eng tez yo‘l va D→C yopilgandagi yangi yo‘lni topish.","Asosiy yo‘l U–B–D–C–T = 11 daqiqa. D→C yopilsa, ikki teng yo‘l: U–A–C–T va U–B–C–T = 12 daqiqa. 8:39 yoki 8:38 da chiqish."],
+["Tez yoki arzon? Ikki mezonli tanlov","Vaqt va narx mezonlari bo‘yicha marshrut tanlash.","Eng tez: s–b–t (22 daq.). Eng arzon: s–a–t (bepul, 35 daq.). λ=1: s–b–t; λ=2: s–a–t."],
+["OSPF: marshrutlar jadvali","A routerdan barcha manzillargacha narx va next hopni topish.","B:2 (B); C:3 (C); D:6 (B); E:6 (C); F:8 (C). A–C uzilsa C, E, F yozuvlari o‘zgaradi; D o‘zgarmaydi."],
+["Eng arzon aviachipta","TAS dan LHR gacha eng arzon yo‘nalishni aniqlash.","Eng arzon yo‘l TAS→IST→LHR, $480. Eng arzon birinchi reysni tanlash har doim optimal emas."],
+["Ikki yong‘in o‘chirish stansiyasi","Ko‘p manbali Deykstra bilan mahallalarni eng yaqin stansiyaga biriktirish.","Vaqtlar: 2=3, 3=2, 4=8, 5=6, 6=2, 7=3. 1-stansiya: {1,2,3}; 8-stansiya: {5,6,7,8}. 4-mahalla uchun teng masofa 8 daqiqa."],
+["Eng ishonchli aloqa kanali","Ehtimollik ko‘paytmasini −ln p orqali eng qisqa yo‘l masalasiga aylantirish.","Eng ishonchli yo‘l s→a→b→t. Ishonchlilik 0,9×0,9×0,95≈0,77."],
+["Do‘kon orqali universitetga","Majburiy oraliq nuqta orqali eng qisqa yo‘lni topish.","δ(1,5)=20. δ(1,2)=7, δ(2,5)=21, jami 28. Do‘konga kirish 8 daqiqa qo‘shimcha."],
+["Tog‘li hudud: eng kam kuch sarfi","5×5 katakli xaritada katakka kirish narxi bo‘yicha eng arzon yo‘lni topish.","Graf uchlari — kataklar, qirralar — qo‘shni kataklar, vazn — kirilayotgan katak qiymati. Eng kam kuch 12."],
+["Eng keng kanal (bottleneck)","Yo‘lning eng tor qirrasi imkon qadar katta bo‘ladigan marshrutni topish.","Eng keng yo‘l s–a–b–c–t, o‘tkazuvchanligi 7 Mbit/s. Eng kam qirrali s–a–c–t yo‘li 3 Mbit/s."],
+["Bitta bepul yo‘l kuponi","Holatli graf yordamida bitta qirrani bepul qilish imkoniyatini hisobga olish.","Kuponsiz eng arzon yo‘l s–b–c–t = 15. Kupon bilan s→a→t yo‘li: 2 ming so‘m; kupon a–t qirrasiga ishlatiladi."]
+];
+
+function renderProblems(filter=""){
+ const root=$("problemList");
+ root.innerHTML="";
+ problemData.forEach((p,i)=>{
+  if(filter&&!(`${i+1} ${p[0]} ${p[1]}`.toLowerCase().includes(filter.toLowerCase())))return;
+  const d=document.createElement("details");
+  d.className="problem";
+  d.innerHTML=`<summary><span class="problem-head"><span class="num">${i+1}</span><span><h4>${p[0]}</h4><span class="muted" style="font-size:12px">${p[1]}</span></span></span></summary><div class="answer"><b>Yechim / javob:</b><p>${p[2]}</p></div>`;
+  root.appendChild(d);
+ });
+ if(!root.children.length)root.innerHTML='<p class="muted">Mos masala topilmadi.</p>';
+}
+renderProblems();
+$("problemSearch").addEventListener("input",e=>renderProblems(e.target.value));
+
+const graph={
+ nodes:{A:[65,130],B:[190,48],C:[190,212],D:[330,130],E:[465,130]},
+ edges:[["A","B",3],["A","C",7],["B","C",2],["B","D",6],["C","D",1],["C","E",8],["D","E",3]]
+};
+
+function dijkstraSteps(g,start){
+ let dist={},prev={},done=[],steps=[];
+ Object.keys(g.nodes).forEach(v=>dist[v]=Infinity);
+ dist[start]=0;
+ steps.push({dist:{...dist},prev:{...prev},done:[...done],current:null,log:"Boshlanish: "+start+" dan boshlaymiz. d("+start+")=0, qolganlari ∞."});
+ while(true){
+  let u=Object.keys(dist).filter(v=>!done.includes(v)).sort((a,b)=>dist[a]-dist[b]||a.localeCompare(b))[0];
+  if(!u||dist[u]===Infinity)break;
+  done.push(u);
+  let changes=[];
+  g.edges.forEach(([a,b,w])=>{
+   let v=null;
+   if(a===u)v=b;
+   else if(b===u)v=a;
+   if(v&&!done.includes(v)&&dist[u]+w<dist[v]){
+    let old=dist[v];
+    dist[v]=dist[u]+w;
+    prev[v]=u;
+    changes.push(`${v}: ${old===Infinity?"∞":old} → ${dist[v]} (π=${u})`);
+   }
+  });
+  steps.push({dist:{...dist},prev:{...prev},done:[...done],current:u,log:`${u} bulutga qo‘shildi (d=${dist[u]}). ${changes.length?"Relaksatsiya: "+changes.join("; "):"Masofalar o‘zgarmadi."}`});
+ }
+ return steps;
+}
+
+const steps=dijkstraSteps(graph,"A");
+let step=0,auto=null;
+
+function renderDemo(){
+ const s=steps[step],svg=$("demoGraph");
+ svg.innerHTML="";
+ graph.edges.forEach(([a,b,w])=>{
+  let p=graph.nodes[a],q=graph.nodes[b];
+  let line=document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1",p[0]);
+  line.setAttribute("y1",p[1]);
+  line.setAttribute("x2",q[0]);
+  line.setAttribute("y2",q[1]);
+  line.setAttribute("class","edge");
+  if(s.prev[b]===a||s.prev[a]===b)line.classList.add("path");
+  svg.appendChild(line);
+  let t=document.createElementNS("http://www.w3.org/2000/svg","text");
+  t.setAttribute("x",(p[0]+q[0])/2);
+  t.setAttribute("y",(p[1]+q[1])/2-9);
+  t.setAttribute("class","edge-label");
+  t.textContent=w;
+  svg.appendChild(t);
+ });
+ Object.entries(graph.nodes).forEach(([v,p])=>{
+  let g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","node"+(s.done.includes(v)?" done":"")+(s.current===v?" current":"")+(v==="A"?" start":""));
+  let c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  c.setAttribute("cx",p[0]);
+  c.setAttribute("cy",p[1]);
+  c.setAttribute("r",22);
+  let t=document.createElementNS("http://www.w3.org/2000/svg","text");
+  t.setAttribute("x",p[0]);
+  t.setAttribute("y",p[1]);
+  t.textContent=v;
+  g.append(c,t);
+  svg.appendChild(g);
+ });
+ $("stepStatus").textContent=`Qadam ${step}/${steps.length-1}. `+s.log;
+ $("distanceRows").innerHTML=Object.keys(graph.nodes).map(v=>`<tr><td><b>${v}</b></td><td>${s.dist[v]===Infinity?"∞":s.dist[v]}</td><td>${s.prev[v]||"—"}</td><td>${s.done.includes(v)?"<span style='color:var(--green)'>Yakunlangan</span>":s.dist[v]===Infinity?"Yetib borilmagan":"Chegarada"}</td></tr>`).join("");
+ $("prevStep").disabled=step===0;
+ $("nextStep").disabled=step===steps.length-1;
+ if(step===steps.length-1){
+  $("pathResult").innerHTML="<b>Yakuniy masofalar:</b> A=0, B=3, C=5, D=6, E=9. <b>A dan E gacha eng qisqa yo‘l:</b> A–B–C–D–E (9).";
+ }else{
+  $("pathResult").textContent="Yakuniy yo‘l va masofalar barcha uchlar bulutga qo‘shilgach ko‘rsatiladi.";
+ }
+}
+
+$("nextStep").onclick=()=>{if(step<steps.length-1){step++;renderDemo()}};
+$("prevStep").onclick=()=>{if(step>0){step--;renderDemo()}};
+$("resetStep").onclick=()=>{
+ clearInterval(auto);
+ auto=null;
+ step=0;
+ renderDemo();
+ $("autoStep").textContent="▶ Avto";
+};
+$("autoStep").onclick=()=>{
+ if(auto){
+  clearInterval(auto);
+  auto=null;
+  $("autoStep").textContent="▶ Avto";
+  return;
+ }
+ if(step===steps.length-1)step=0;
+ $("autoStep").textContent="Ⅱ To‘xtatish";
+ auto=setInterval(()=>{
+  if(step<steps.length-1){
+   step++;
+   renderDemo();
+  }else{
+   clearInterval(auto);
+   auto=null;
+   $("autoStep").textContent="▶ Avto";
+  }
+ },1100);
+};
+renderDemo();
+
+const questions=[
+["Deykstra algoritmi qaysi holatda to‘g‘ri ishlaydi?",["Barcha qirra vaznlari manfiy bo‘lmaganda","Kamida bitta manfiy qirra bo‘lsa","Faqat barcha vaznlar teng bo‘lsa","Faqat yo‘naltirilgan grafda"],0],
+["Relaksatsiya qachon bajariladi?",["d[v] = ∞ bo‘lgandagina","d[v] > d[u] + w(u,v) bo‘lsa","d[u] > d[v] bo‘lsa","Har doim masofa o‘zgarmasa"],1],
+["Deykstrada keyingi uch qanday tanlanadi?",["Eng ko‘p qo‘shnisi bor uch","Tasodifiy uch","Chegaradagi eng kichik d qiymatli uch","Eng katta vaznli qirra"],2],
+["π[v] nimani bildiradi?",["v uchning darajasi","v ga eng yaxshi yo‘ldagi oldingi uch","v dan eng uzoq uch","Graf diametri"],1],
+["Deykstra algoritmi nimani topadi?",["Faqat minimal qirralar sonini","Barcha sikllarni","Bitta boshlang‘ich uchdan eng qisqa masofalarni","Grafning ranglanishini"],2],
+["Manfiy qirrali graf uchun qaysi algoritm mosroq?",["Bellman–Ford","BFS har doim","Binary search","Prim"],0],
+["Qirrali yo‘l sonini minimallashtirish uchun qaysi algoritm ishlatiladi?",["Deykstra vaznlar bilan","BFS (vaznsiz yoki teng vaznli grafda)","Kruskal","Topologik sort"],1],
+["Agar yo‘l vaznlari 3, 2, 1 bo‘lsa, umumiy vazn qancha?",["5","6","3","2"],1],
+["Siyrak grafda odatda qaysi Deykstra realizatsiyasi qulay?",["Uyum (heap) bilan","n×n matritsa orqali doim","Faqat rekursiya","DFS bilan"],0],
+["Deykstra bulutiga kirgan uchning masofasi qanday bo‘ladi?",["Vaqtinchalik","Yakuniy (w≥0 shartida)","Har doim ∞","Manfiy"],1]
+];
+
+let answers={};
+
+function renderQuiz(){
+ let root=$("quiz");
+ root.innerHTML="";
+ questions.forEach((q,i)=>{
+  let box=document.createElement("div");
+  box.className="problem";
+  box.innerHTML=`<b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="quiz-option ${answers[i]===j?"selected":""}" data-q="${i}" data-a="${j}">${"ABCD"[j]}. ${o}</button>`).join("");
+  root.appendChild(box);
+ });
+ root.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  answers[+b.dataset.q]=+b.dataset.a;
+  renderQuiz();
+ });
+}
+renderQuiz();
+
+$("checkQuiz").onclick=()=>{
+ let score=0;
+ questions.forEach((q,i)=>{if(answers[i]===q[2])score++});
+ let r=$("quizResult");
+ r.classList.remove("hidden");
+ r.innerHTML=`<b>Natija: ${score}/${questions.length} (${Math.round(score/questions.length*100)}%)</b><br>${score>=8?"Ajoyib! Mavzuni yaxshi o‘zlashtirgansiz.":score>=5?"Yaxshi. Xato javoblarni ko‘rib, mavzuni takrorlang.":"Nazariyani yana bir bor o‘qib, testni qayta bajaring."}`;
+};
+
+$("restartQuiz").onclick=()=>{
+ answers={};
+ renderQuiz();
+ $("quizResult").classList.add("hidden");
+};
+
+$("themeBtn").onclick=()=>{
+ let dark=document.documentElement.getAttribute("data-theme")==="dark";
+ document.documentElement.setAttribute("data-theme",dark?"light":"dark");
+ localStorage.setItem("graphlab-theme",dark?"light":"dark");
+};
+
+if(localStorage.getItem("graphlab-theme")==="dark"){
+ document.documentElement.setAttribute("data-theme","dark");
+}
+
+window.addEventListener("scroll",()=>{
+ let max=document.documentElement.scrollHeight-window.innerHeight;
+ $("progress").style.width=(max>0?window.scrollY/max*100:0)+"%";
+});
+</script>
+</body>
+</html>
