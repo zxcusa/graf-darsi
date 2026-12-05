@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13-dars: BFS — sath bo‘yicha izlash</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1f2430;--card:#fff;--ln:#d8dce8;--ac:#3b4cca;--ok:#16a34a;--wr:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#14161d;--fg:#e6e8ef;--card:#1d2029;--ln:#333847;--ac:#8ea0ff;--ok:#4ade80;--wr:#f87171}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+h1{font-size:1.6rem;color:var(--ac)}h2{margin-top:2rem;padding-bottom:4px;border-bottom:2px solid var(--ac)}
+nav.c3nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap}nav.c3nav a{margin-right:10px}
+a{color:var(--ac)}.box,.w,.sum,details{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box{border-left:5px solid var(--ac)}.box.ok{border-left-color:var(--ok)}.box.warn{border-left-color:var(--wr)}
+.w{border-top:4px solid var(--ac)}.sum{border-style:dashed;font-weight:600}.f{margin:8px 0;padding:8px;text-align:center;font:600 1.05rem monospace;background:var(--bg);border-radius:6px;overflow-x:auto}
+summary{cursor:pointer;font-weight:600}dt{font-weight:700;margin-top:6px}dd{margin:0 0 4px 16px}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
+button,select{padding:6px 12px;border:1px solid var(--ac);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}button:hover{background:var(--ac);color:#fff}
+.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid #888;border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.c3row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid #8884;padding:4px 6px;text-align:left}
+.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card)}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
+.cell{width:34px;height:34px;display:inline-block;border:1px solid #8886;margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
+pre.c3log{max-height:130px;overflow:auto;font-size:12px;white-space:pre-wrap}
+</style></head><body>
+<h1>13-dars: BFS — sath bo‘yicha izlash (Breadth-First Search)</h1>
+<nav class="c3nav"><a href="index.html">Bosh sahifa</a><a href="#s1">Kirish</a><a href="#s2">Sathlar</a><a href="#s3">BFS</a><a href="#s4">Qo‘llanishlar</a><a href="#s5">DFS va BFS</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
 
+<h2 id="s1">1. Kirish: suvga tashlangan tosh</h2>
+<div class="box">Suvga tosh tashlansa, to‘lqinlar doira bo‘lib tarqaladi. BFS ham shunday: avval s ga masofasi 1 bo‘lgan uchlar, keyin 2, 3, … bo‘lganlar ochiladi. Har bir «doira» — sath: <b>S<sub>k</sub>(s) = {v : d(s,v) = k}</b>.</div>
+<div class="box ok"><b>Asosiy natija:</b> BFS vaznsiz grafda s dan barcha uchlargacha eng qisqa masofalarni <b>O(n+m)</b> vaqtda topadi.</div>
+<ul><li>Ijtimoiy tarmoq: «Siz bilishingiz mumkin bo‘lgan odamlar» — masofasi 2 bo‘lganlar.</li><li>Epidemiologiya: kasallik kontaktlar grafi bo‘ylab «to‘lqin» bo‘lib tarqaladi.</li><li>O‘yinlar, robototexnika, mikrosxemada o‘tkazgich yo‘li (Li algoritmi), tarmoqda broadcast.</li><li>Rubik kubi: har qanday holat ko‘pi bilan 20 yurishda yechiladi (2010) — holatlar grafining diametri.</li></ul>
+<div class="box">Tarixdan: E. F. Moore (1959) — labirintdan eng qisqa chiqish yo‘li; C. Y. Lee (1961) — elektr sxemalarida o‘tkazgich yo‘li.</div>
+<div class="sum">Xulosa: BFS — sath-sath tarqaluvchi to‘lqin; sathlar masofaga teng.</div>
+
+<h2 id="s2">2. Masofaning sathli tuzilishi</h2>
+<div class="box"><b>Sfera va shar.</b> S<sub>k</sub>(s) = {v : d(s,v)=k}, B<sub>k</sub>(s) = S<sub>0</sub>∪…∪S<sub>k</sub>. Wi-Fi qamrovi yoki «k ta bekat ichida» borish mumkin bo‘lgan joylar — shar.
+<div class="f">{u,v} ∈ E  ⇒  |d(s,u) − d(s,v)| ≤ 1</div><b>Sathlar lemmasi:</b> s→u eng qisqa yo‘lga {u,v} ni qo‘shsak, d(s,v) ≤ d(s,u)+1; simmetrik tarzda teskarisi. Demak, har bir qirra yoki bitta sath ichida, yoki qo‘shni sathlar orasida bo‘ladi.</div>
+<div class="box"><b>Rekurrent xossa:</b> <div class="f">d(s,v) = 1 + min d(s,u), u ∈ N(v)</div>Eng qisqa yo‘lning har bir qismi ham eng qisqa yo‘l. Eng qisqa yo‘llar soni: σ(s)=1, σ(v)=Σσ(u) (d(s,u)=d(s,v)−1). Oraliq markaziylik (betweenness) shunga tayanadi.</div>
+<div class="box warn">Matritsa bilan: (A<sup>k</sup>)<sub>uv</sub> — uzunligi k bo‘lgan marshrutlar soni, d(u,v) = min{k : (A<sup>k</sup>)<sub>uv</sub> &gt; 0}. Lekin har daraja O(n³), BFS esa bitta uchdan O(n+m) da topadi.</div>
+<div class="sum">Xulosa: sathlar qo‘shni uchlarda ko‘pi bilan 1 ga farq qiladi; d(s,v)=1+min d(s,u).</div>
+<details><summary>Javobni ko‘rish: s dan e gacha nechta eng qisqa yo‘l (σ(c)=2, σ(d)=1)?</summary>σ(e) = σ(c)+σ(d) = 3: s a c e, s b c e, s b d e.</details>
+
+<h2 id="s3">3. BFS algoritmi</h2>
+<div class="box">Navbat (FIFO): birinchi kelgan — birinchi xizmat. (1) s ni navbatga qo‘y, d[s]=0. (2) Navbat boshidagi u ni ol. (3) u ning ochilmagan har bir v qo‘shnisi uchun d[v]=d[u]+1, π[v]=u, v ni navbat oxiriga qo‘y. (4) Navbat bo‘shaguncha takrorla. <b>DFS dan farqi faqat tuzilmada: stek → navbat.</b></div>
+<dl><dt>Oq</dt><dd>hali ochilmagan</dd><dt>Kulrang</dt><dd>ochilgan, navbatda</dd><dt>Qora</dt><dd>qayta ishlangan; d[v] — masofa, π[v] — BFS daraxtidagi ota</dd></dl>
+<pre><code>from collections import deque
+
+def bfs(graph, s):
+    dist = {s: 0}
+    parent = {s: None}
+    q = deque([s])
+    while q:
+        u = q.popleft()          # Dequeue
+        for v in graph[u]:
+            if v not in dist:    # oq uch
+                dist[v] = dist[u] + 1
+                parent[v] = u
+                q.append(v)      # Enqueue
+    return dist, parent
+
+def path(parent, v):
+    p = []
+    while v is not None:
+        p.append(v); v = parent[v]
+    return p[::-1]</code></pre>
+<div class="box warn">Oddiy <code>list.pop(0)</code> — O(n)! Navbat uchun doim <code>collections.deque</code> (popleft — O(1)).</div>
+<div class="w"><b>Vidjet 1: BFS qadam-baqadam</b> (G₂, A dan; uch yonidagi son — d[v])
+<svg class="c3svg" id="g2" viewBox="0 0 380 230"></svg><div class="c3row"><button id="bB">◀ Orqaga</button><button id="bF">Keyingi ▶</button><button id="bA">Avto</button><button id="bR">Boshidan</button></div><div id="bO"></div></div>
+<div class="box ok"><b>Murakkablik:</b> har uch navbatga bir marta kiradi-chiqadi (O(n)), har bir ro‘yxat bir marta ko‘riladi (2m ⇒ O(m)); jami O(n+m). <b>To‘g‘rilik:</b> (1) d[v] ≥ d(s,v), chunki d[v] — haqiqiy yo‘l uzunligi; (2) navbatda d[v₁] ≤ … ≤ d[v_r] ≤ d[v₁]+1; (3) d[v] &gt; d(s,v) bo‘lgan eng kichik v ziddiyatga olib keladi.</div>
+<div class="sum">Xulosa: BFS = navbat + d va π massivlari; uchlar d ning kamaymaslik tartibida ochiladi.</div>
+<details><summary>Javobni ko‘rish: G₂ da BFS tartibi va sathlar</summary>A, B, C, D, E, F, H, G; sathlar {A}, {B,C}, {D,E,F}, {G,H}. Yo‘l A–C–F–G, d[G]=3. E–F qirra bitta sathda ⇒ toq sikl A–B–E–F–C–A (uzunligi 5).</details>
+
+<h2 id="s4">4. BFS ning qo‘llanishlari</h2>
+<div class="w"><b>Vidjet 2: labirintda eng qisqa yo‘l</b> (devor kataklarini bosib o‘zgartiring)
+<div id="mz"></div><div class="c3row"><button id="mzB">BFS to‘lqinini ishga tushir</button><b id="mzo"></b></div></div>
+<div class="w"><b>Vidjet 3: suv idishlari (holatlar fazosida BFS)</b>
+<div class="c3row">Idish A = <input type="range" id="ja" min="2" max="6" value="3"> <b id="jav"></b> l &nbsp; Idish B = <input type="range" id="jb" min="3" max="9" value="5"> <b id="jbv"></b> l &nbsp; Maqsad = <input type="range" id="jt" min="1" max="9" value="4"> <b id="jtv"></b> l</div><div id="jo"></div></div>
+<div class="w"><b>Vidjet 4: ikki bo‘laklilikni BFS bilan tekshirish</b>
+<div class="c3row"><select id="bs"><option value="C6">C₆ (juft sikl)</option><option value="C5">C₅ (toq sikl)</option><option value="G2">G₂</option></select></div>
+<svg class="c3svg" id="gb" viewBox="0 0 380 230"></svg><div id="bsO"></div></div>
+<ul><li><b>Ko‘p manbali BFS:</b> barcha manbalar d=0 bilan birdan navbatga qo‘yiladi (yong‘in tarqalishi, eng yaqin shifoxona).</li><li><b>Daraxt diametri:</b> ixtiyoriy s dan BFS → eng uzoq u; u dan BFS → eng uzoq w; diam = d(u,w). Bu faqat daraxtlar uchun kafolatlangan.</li><li><b>Ikki tomonlama BFS:</b> b<sup>k</sup> o‘rniga 2·b<sup>k/2</sup> (b=10, k=6: ≈10⁶ o‘rniga ≈2·10³ uch).</li><li><b>0–1 BFS:</b> vaznlar 0 yoki 1 bo‘lsa, navbat o‘rniga dek.</li></ul>
+<div class="sum">Xulosa: BFS — eng qisqa yo‘l, ikki bo‘laklilik, ko‘p manbali tarqalish va jumboqlar uchun asos. Vaznli graflarda Deykstra kerak.</div>
+<details><summary>Javobni ko‘rish: ma’ruzadagi topshiriqlar</summary><table class="c3tbl"><tr><td>Robot labirinti</td><td>d(S,T)=7: yuqori qator bo‘ylab 5 qadam o‘ngga, 2 qadam pastga (DFS 11 qadam topgan edi)</td></tr><tr><td>Imtihon jadvali</td><td>BFS: d: 1:0; 2,4:1; 3,5:2; 6:3; juft sath — 1-kun {1,3,5}, toq — 2-kun {2,4,6}; ikki bo‘lakli</td></tr><tr><td>Yong‘in (2 manba)</td><td>Eng katta qiymat 7 daqiqa</td></tr><tr><td>Idishlar 3 va 5 l</td><td>4 l uchun 6 amal: (0,0)→(0,5)→(3,2)→(0,2)→(2,0)→(2,5)→(3,4)</td></tr><tr><td>Daraxt diametri</td><td>diam=6, yo‘l 7–6–5–2–3–9–10</td></tr></table></details>
+
+<h2 id="s5">5. DFS va BFS</h2>
+<table class="c3tbl"><tr><th></th><th>DFS</th><th>BFS</th></tr><tr><td>Tuzilma</td><td>Stek</td><td>Navbat</td></tr><tr><td>Yurish</td><td>iloji boricha chuqurga</td><td>sath-sath</td></tr><tr><td>Eng qisqa masofa</td><td>bermaydi</td><td>beradi</td></tr><tr><td>Xotira</td><td>O(chuqurlik)</td><td>O(eng keng sath)</td></tr><tr><td>Masalalar</td><td>sikl, topologik tartib, ko‘priklar</td><td>masofa, labirint, ikki bo‘laklilik</td></tr></table>
+<div class="sum">Xulosa: bir xil sxema, boshqa tuzilma — natija tubdan boshqacha.</div>
+
+<h2 id="s6">6. Amaliyot: 30 ta masala yechimlari</h2><p>Avval o‘zingiz yeching, so‘ng bo‘limni oching.</p><div id="prac"></div>
+<div class="box warn"><b>Tekshiruv:</b> G₂ dagi BFS masofalari va 22-masala (4 va 9 l idishlar: 6 l uchun 8 amal, 1 l uchun 4 amal) kod bilan qayta hisoblandi — mos keldi. Boshqa javoblar PDF dagi jadval bo‘yicha berildi.</div>
+
+<h2 id="s7">7. Nazorat savollari</h2>
+<details><summary>10 ta savol</summary><ol><li>Sfera S<sub>k</sub>(s) va shar B<sub>k</sub>(s) ta’riflari.</li><li>Nega qo‘shni uchlarning masofalari 1 dan ortiq farq qilmaydi?</li><li>Eng qisqa yo‘llar soni qanday sanaladi?</li><li>A<sup>k</sup> elementlari nimani bildiradi?</li><li>BFS qaysi tuzilmadan foydalanadi va nega?</li><li>To‘g‘rilik isbotining uch qadami.</li><li>Nega murakkablik O(n+m)?</li><li>Ikki bo‘laklilik BFS bilan qanday tekshiriladi?</li><li>Ko‘p manbali va ikki tomonlama BFS g‘oyasi.</li><li>Qachon BFS o‘rniga Deykstra kerak?</li></ol></details>
+<div class="sum">Xulosa: BFS vaznsiz graflarda masofa, eng qisqa yo‘llar daraxti va ko‘plab amaliy masalalarni O(n+m) da yechadi.</div>
+
+<p><a href="dars-12.html">← Oldingi dars</a> &nbsp; <a href="dars-14.html">Keyingi dars →</a></p>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',COL={g:'#888',r:'#dc2626',b:'#2563eb',k:'#16a34a'};
+function mk(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;par.appendChild(e);return e}
+function draw(svg,P,E,o){o=o||{};svg.innerHTML='';const id=svg.id,L={},has=new Set(E.map(e=>e[0]+'>'+e[1]));
+if(o.dir){const df=mk('defs',{},svg);for(const c in COL){const m=mk('marker',{id:id+'_'+c,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},df);mk('path',{d:'M0,0L10,5L0,10z',fill:COL[c]},m)}}
+const u=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+E.forEach(([a,b,w])=>{const A=P[a],B=P[b];let mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+if(o.dir&&has.has(b+'>'+a)){const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;mx+=-dy/l*24;my+=dx/l*24}
+const s=u(A,[mx,my]),t=u(B,[mx,my]),r2=o.dir?18:16,x1=A[0]+s[0]*16,y1=A[1]+s[1]*16,x2=B[0]+t[0]*r2,y2=B[1]+t[1]*r2;
+const at={d:'M'+x1+','+y1+'Q'+mx+','+my+' '+x2+','+y2,fill:'none',stroke:COL.g,'stroke-width':2};if(o.dir)at['marker-end']='url(#'+id+'_g)';
+const p=mk('path',at,svg);L[a+'>'+b]=p;if(!o.dir)L[b+'>'+a]=p;
+if(w!=null){const lx=.25*x1+.5*mx+.25*x2,ly=.25*y1+.5*my+.25*y2;mk('text',{x:lx,y:ly-9,fill:'#888',style:'stroke:var(--card);stroke-width:3px;paint-order:stroke'},svg,w)}});
+const N={};for(const k in P){const g=mk('g',{class:'nd'},svg);N[k]={c:mk('circle',{cx:P[k][0],cy:P[k][1],r:15,fill:'#fff',stroke:'#444','stroke-width':2},g),t:mk('text',{x:P[k][0],y:P[k][1],fill:'#111'},g,k),g}}
+return{L,N}}
+function setE(svg,L,k,c,w){const p=L[k];if(!p)return;p.setAttribute('stroke',COL[c]);p.setAttribute('stroke-width',w||2);if(p.hasAttribute('marker-end'))p.setAttribute('marker-end','url(#'+svg.id+'_'+c+')')}
+function nd(n,fill,txt,label){n.c.setAttribute('fill',fill);n.t.setAttribute('fill',txt||'#111');if(label!=null)n.t.textContent=label}
+function adjOf(E,dir){const a={};E.forEach(([x,y])=>{(a[x]=a[x]||[]).push(y);if(!dir)(a[y]=a[y]||[]).push(x)});for(const k in a)a[k].sort();return a}
+function stepper(p,n,render){let i=-1,t;const go=k=>{i=Math.max(-1,Math.min(n-1,k));render(i)};$(p+'F').onclick=()=>go(i+1);$(p+'B').onclick=()=>go(i-1);$(p+'R').onclick=()=>{clearInterval(t);go(-1)};$(p+'A').onclick=()=>{clearInterval(t);t=setInterval(()=>{if(i>=n-1)clearInterval(t);else go(i+1)},800)};go(-1)}
+function prac(T,R){$('prac').innerHTML=R.map(r=>'<details><summary>'+r[2]+' ('+r[0]+'–'+r[1]+')</summary><table class="c3tbl"><tr><th>№</th><th>Masala</th><th>Javob</th></tr>'+T.slice(r[0]-1,r[1]).map((x,i)=>'<tr><td>'+(r[0]+i)+'</td><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table></details>').join('')}
+
+
+const P2={A:[180,25],B:[100,85],C:[260,85],D:[40,150],E:[140,150],F:[260,150],G:[340,150],H:[40,205]},E2=['AB','AC','BD','BE','CF','DH','EF','FG'].map(s=>[s[0],s[1]]),A2=adjOf(E2),g2=draw($('g2'),P2,E2);
+const lvc=['#fde68a','#bbf7d0','#bfdbfe','#e9d5ff','#fecaca'];
+{let q=['A'],d={A:0},pi={},steps=[];while(q.length){const u=q.shift(),nw=[];A2[u].forEach(v=>{if(d[v]==null){d[v]=d[u]+1;pi[v]=u;q.push(v);nw.push(v)}});steps.push({u,nw,q:[...q],d:{...d},pi:{...pi}})}
+stepper('b',steps.length,i=>{const s=i<0?{d:{A:0},pi:{},q:['A'],u:null,nw:[]}:steps[i],done=steps.slice(0,i+1).map(x=>x.u);
+for(const k in g2.N){const dv=s.d[k];nd(g2.N[k],dv==null?'#fff':done.includes(k)?'#111':lvc[dv%5],done.includes(k)?'#fff':'#111',dv==null?k:k+' '+dv)}
+E2.forEach(([a,b])=>setE(g2,g2.L,a+'>'+b,'g',2));for(const v in s.pi)setE(g2,g2.L,s.pi[v]+'>'+v,'b',4);
+$('bO').innerHTML=i<0?'Boshida navbat: <b>[A]</b>, d[A]=0.':(i+1)+'-qadam: <b>'+s.u+'</b> olindi'+(s.nw.length?', ochildi: '+s.nw.map(v=>v+' (d='+s.d[v]+')').join(', '):', yangi uch yo‘q')+'. Navbat: <b>['+s.q.join(', ')+']</b>'})}
+// maze
+let M=['S.....','.####.','.#...T','...##.','##....'];const C=6,cells=[];
+function mz(){const o=$('mz');o.innerHTML='';M.forEach((r,i)=>{[...r].forEach((c,j)=>{const b=document.createElement('span');b.className='cell';b.style.cssText='text-align:center;line-height:32px;font-size:12px;background:'+(c=='#'?'#334155':c=='S'?'#22c55e':c=='T'?'#ef4444':'transparent');b.textContent=c=='S'||c=='T'?c:'';if(c=='#'||c=='.')b.onclick=()=>{M[i]=M[i].slice(0,j)+(c=='#'?'.':'#')+M[i].slice(j+1);mz();$('mzo').textContent=''};cells[i*C+j]=b;o.appendChild(b)});o.appendChild(document.createElement('br'))})}mz();
+$('mzB').onclick=()=>{mz();let s,t;M.forEach((r,i)=>[...r].forEach((c,j)=>{if(c=='S')s=i*C+j;if(c=='T')t=i*C+j}));const d={[s]:0},par={};let cur=[s];const lv=[];
+while(cur.length){const nx=[];cur.forEach(k=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const i=(k/C|0)+a,j=k%C+b;if(i<0||j<0||i>=M.length||j>=C||M[i][j]=='#')return;const n=i*C+j;if(d[n]==null){d[n]=d[k]+1;par[n]=k;nx.push(n)}}));if(nx.length)lv.push(nx);cur=nx}
+let l=0;$('mzo').textContent='';const tm=setInterval(()=>{if(l>=lv.length){clearInterval(tm);if(d[t]==null){$('mzo').textContent='Yo‘l yo‘q';return}let k=t;while(k!=s){if(k!=t)cells[k].style.background='#fde047';k=par[k]}$('mzo').textContent='d(S,T) = '+d[t]+' (sariq — eng qisqa yo‘l)';return}
+lv[l].forEach(k=>{if(k!=t){cells[k].style.background='#bfdbfe';cells[k].textContent=l+1}});l++},450)};
+// jugs
+function jug(){const a=+$('ja').value,b=+$('jb').value,t=+$('jt').value;$('jav').textContent=a;$('jbv').textContent=b;$('jtv').textContent=t;
+if(t>Math.max(a,b)){$('jo').textContent='Maqsad idishlardan kattaroq — mumkin emas.';return}
+const key=(x,y)=>x+','+y,d={[key(0,0)]:0},par={},q=[[0,0]];let hit=null;
+while(q.length){const[x,y]=q.shift();if(x==t||y==t){hit=[x,y];break}const m1=Math.min(x,b-y),m2=Math.min(y,a-x);
+[[a,y],[x,b],[0,y],[x,0],[x-m1,y+m1],[x+m2,y-m2]].forEach(n=>{const k=key(n[0],n[1]);if(d[k]==null){d[k]=d[key(x,y)]+1;par[k]=key(x,y);q.push(n)}})}
+if(!hit){$('jo').textContent='Bu o‘lchamlar bilan '+t+' l ni o‘lchab bo‘lmaydi.';return}
+let k=key(hit[0],hit[1]);const ph=[];while(k){ph.push(k);k=par[k]}ph.reverse();$('jo').innerHTML='Eng kamida <b>'+(ph.length-1)+'</b> amal (holat — (A,B)): '+ph.map(x=>'<span class="chip on">('+x+')</span>').join('→')}
+['ja','jb','jt'].forEach(i=>$(i).oninput=jug);jug();
+// bipartite
+function cyc(n){const P={},E=[];for(let i=0;i<n;i++){P[i+1]=[190+90*Math.cos(6.2832*i/n-1.5708),115+85*Math.sin(6.2832*i/n-1.5708)];E.push([String(i+1),String((i+1)%n+1)])}return[P,E]}
+function bp(){const v=$('bs').value;let P,E;if(v=='G2'){P=P2;E=E2}else[P,E]=cyc(v=='C6'?6:5);const A=adjOf(E),g=draw($('gb'),P,E),s=Object.keys(P)[0],d={[s]:0},q=[s];
+while(q.length){const u=q.shift();A[u].forEach(w=>{if(d[w]==null){d[w]=d[u]+1;q.push(w)}})}
+for(const k in g.N)nd(g.N[k],d[k]%2?'#fdba74':'#93c5fd',null,k+'·'+d[k]);let bad=null;E.forEach(([a,b])=>{if(d[a]==d[b]){setE($('gb'),g.L,a+'>'+b,'r',4);bad=a+'–'+b}});
+$('bsO').innerHTML=bad?'<b style="color:#dc2626">Qirra '+bad+' bitta sath ichida ⇒ toq sikl bor, graf ikki bo‘lakli EMAS.</b>':'<b style="color:#16a34a">Barcha qirralar qo‘shni sathlar orasida ⇒ ikki bo‘lakli</b> (juft sath — 1-kun, toq — 2-kun).'}
+$('bs').onchange=bp;bp();
+const T=[['Sathlarga ajratish','S1={2,3}, S2={4,5}, S3={6,7}, S4={8}, S5={9}; ikki bo‘lakli'],['Masofalar to‘g‘rimi','Faqat (i) to‘g‘ri'],['Eng qisqa yo‘llar soni','d(s,t)=4, 6 ta yo‘l; e uchi 4 tasida'],['Petersen grafi','S1={1,4,5}, |S2|=6; diam 2; belbog‘ 5'],['Shaxmat oti','a1→h8: 6 yurish; a1→b2: 4 yurish'],['Belbog‘ (eng qisqa sikl)','Belbog‘ 5'],['«Kichik dunyo»: yorliq yo‘l','O‘rtacha masofa 2,29 → 1,96; diam 4 qoladi'],['«To‘lqin» usuli','d(S,A)=12, d(S,B)=10'],['Orientirlangan grafda sathlar','{s}, {a,b}, {c,d}, {e}; f, g erishilmaydi'],['Matritsa darajalari','d(2,4)=2; (A³)₁₁=4; 2 ta uchburchak'],['BFS: navbat jadvali','d: 0,1,1,1,2,2,3,4; π: –,1,1,1,2,3,5,7'],['Yo‘lni tiklash','1–2–5–7–8; 4 ta eng qisqa yo‘l'],['Kvartallar to‘ri','A,B,D,C,E,G,F,H,I; ikki bo‘lakli'],['Orientirlangan grafda BFS','1,2,4,3,5,6; 7 erishilmaydi'],['Bu BFS tartibi bo‘ladimi','1, 3, 5 to‘g‘ri; jami 8 tartib'],['Bu daraxt BFS daraxtimi','T1, T3 — ha; T2 — yo‘q'],['Ikki bo‘laklilik','(A) ha: {1,3,5}, {2,4,6}; (B) yo‘q, 2–3–5'],['Orollar arxipelagi','5 komponenta; 4 ta ko‘prik'],['BFS xotirasi','Navbat: 8, 1, 8; stek: 2, 9, 4'],['Daraxt diametri (2 BFS)','diam 7: k–j–i–c–b–e–f–g; markaz {b, c}'],['Binodan evakuatsiya','d(S,T)=17'],['Suv idishlari 4 va 9 l','6 l: 8 amal; 1 l: 4 amal'],['Dehqon, bo‘ri, echki, karam','7 ta o‘tish'],['Chirigan olmalar','3 ta olma chirimaydi (−1); qolganlari 3 daqiqada'],['Eng yaqin shifoxona','C — teng masofada; eng yomon holat 2'],['«Siz bilishingiz mumkin»','Eldor (3) > Feruza (2) > Gavhar (1)'],['Eng kam devor buzish (0–1 BFS)','2 ta devor'],['«Singan kalkulyator»','5 bosish: +3, ×2, +3, ×2, +3'],['Ikki tomonlama BFS','1 111 111 va 2 222 uch (≈500 marta tejaydi)'],['Lift muammosi','4 bosish; ikkinchi holatda mumkin emas']];
+prac(T,[[1,10,'I bo‘lim: sathlar va masofa'],[11,20,'II bo‘lim: BFS ni qo‘lda bajarish'],[21,30,'III bo‘lim: qo‘llanishlar']]);
+
+</script></body></html>
