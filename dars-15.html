@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15-dars: Yo‘naltirilgan graflar</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1f2430;--card:#fff;--ln:#d8dce8;--ac:#3b4cca;--ok:#16a34a;--wr:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#14161d;--fg:#e6e8ef;--card:#1d2029;--ln:#333847;--ac:#8ea0ff;--ok:#4ade80;--wr:#f87171}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+h1{font-size:1.6rem;color:var(--ac)}h2{margin-top:2rem;padding-bottom:4px;border-bottom:2px solid var(--ac)}
+nav.c3nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap}nav.c3nav a{margin-right:10px}
+a{color:var(--ac)}.box,.w,.sum,details{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box{border-left:5px solid var(--ac)}.box.ok{border-left-color:var(--ok)}.box.warn{border-left-color:var(--wr)}
+.w{border-top:4px solid var(--ac)}.sum{border-style:dashed;font-weight:600}.f{margin:8px 0;padding:8px;text-align:center;font:600 1.05rem monospace;background:var(--bg);border-radius:6px;overflow-x:auto}
+summary{cursor:pointer;font-weight:600}dt{font-weight:700;margin-top:6px}dd{margin:0 0 4px 16px}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
+button,select{padding:6px 12px;border:1px solid var(--ac);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}button:hover{background:var(--ac);color:#fff}
+.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid #888;border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.c3row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid #8884;padding:4px 6px;text-align:left}
+.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card)}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
+.cell{width:34px;height:34px;display:inline-block;border:1px solid #8886;margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
+pre.c3log{max-height:130px;overflow:auto;font-size:12px;white-space:pre-wrap}
+</style></head><body>
+<h1>15-dars: Yo‘naltirilgan graflar — marshrut, zanjir, sikl</h1>
+<nav class="c3nav"><a href="index.html">Bosh sahifa</a><a href="#s1">Kirish</a><a href="#s2">Digraf</a><a href="#s3">Marshrut</a><a href="#s4">Sikl</a><a href="#s5">Natijalar</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
+
+<h2 id="s1">1. Kirish: nega yo‘nalish muhim?</h2>
+<div class="box">Munosabat asimmetrik bo‘lishi mumkin: Instagram/Telegramda siz kimnidir kuzatasiz, u sizni kuzatmasligi mumkin; veb-sahifa A da B ga havola bor, teskarisi shart emas; bir tomonlama ko‘chalar; fanlar prerekvizitlari («Hisob I» → «Hisob II»); oziq zanjiri; pul oqimlari; maqolalar iqtiboslari; Markov zanjirlari.</div>
+<div class="f">yo‘naltirilmagan: {u, v}      yo‘naltirilgan: (u, v) ≠ (v, u)</div>
+<div class="sum">Xulosa: yo‘nalish munosabatning asimmetriyasini ifodalaydi.</div>
+
+<h2 id="s2">2. Yo‘naltirilgan graf, tugun va yoy</h2>
+<div class="box"><b>Ta’rif.</b> Digraf D = (V, A): V — bo‘sh bo‘lmagan chekli tugunlar to‘plami, A ⊆ V×V — yoylar. (u,v) yoy u boshidan v oxiriga yo‘nalgan: u → v. <b>Oddiy digraf</b>da sirtmoq (v→v) va karrali yoylar yo‘q (ruxsat berilsa — multidigraf). Qarama-qarshi yoylar u ⇄ v — turli yoylar.
+<div class="f">oddiy digrafda |A| ≤ n(n−1);  belgilangan n tugunda 2<sup>n(n−1)</sup> ta digraf (n=3 da 64)</div></div>
+<div class="box"><b>Asosiy graf</b> — yo‘nalishlarni «unutib» olingan graf; teskari jarayon — orientatsiyalash. <b>Darajalar:</b> deg⁺(v) — chiquvchi, deg⁻(v) — kiruvchi yoylar. deg⁻=0 — <b>manba</b>, deg⁺=0 — <b>quyilish</b>.
+<div class="f">Σ deg⁺(v) = Σ deg⁻(v) = |A|</div>Isbot: har bir yoy aynan bitta tugunning chiqish va bitta tugunning kirish darajasiga 1 qo‘shadi.</div>
+<div class="w"><b>Vidjet 1: kirish va chiqish darajalari</b> (D₁; tugunni bosing: qizil — chiquvchi, ko‘k — kiruvchi)
+<svg class="c3svg" id="g1" viewBox="0 0 450 180"></svg><div id="g1o"></div></div>
+<dl><dt>Qo‘shnilik matritsasi</dt><dd>a<sub>ij</sub>=1 ⇔ i→j; simmetrik emas; satr yig‘indisi = deg⁺, ustun yig‘indisi = deg⁻.</dd><dt>Insidentlik matritsasi (n×m)</dt><dd>+1 — yoy boshi, −1 — oxiri; har ustun yig‘indisi 0.</dd><dt>Qo‘shnilik ro‘yxati</dt><dd>faqat chiquvchi yoylar; xotira O(n+m).</dd></dl>
+<div class="sum">Xulosa: D=(V,A); Σdeg⁺ = Σdeg⁻ = |A|; amalda qo‘shnilik ro‘yxati ishlatiladi.</div>
+<details><summary>Javobni ko‘rish: D₁ da deg⁺ va deg⁻ yig‘indisi</summary>V={a..g}, |A|=8; deg⁺: 1,1,2,1,1,2,0; deg⁻: 1,1,1,2,1,1,1; ikkalasining yig‘indisi 8. g — quyilish, manba yo‘q.</details>
+
+<h2 id="s3">3. Marshrut va zanjir</h2>
+<div class="box"><b>Marshrut</b> — v₀→v₁→…→v<sub>k</sub>, har (v<sub>i−1</sub>,v<sub>i</sub>)∈A; k — uzunlik; v₀=v<sub>k</sub> bo‘lsa yopiq. <b>Zanjir</b> — yoylari takrorlanmaydigan marshrut. <b>Oddiy zanjir</b> — tugunlari takrorlanmaydi. Marshrut ⊃ zanjir ⊃ oddiy zanjir. <b>Erishuvchanlik:</b> u⇝v dan v⇝u kelib chiqmaydi!</div>
+<div class="f">(A<sup>k</sup>)<sub>ij</sub> = i dan j ga uzunligi k bo‘lgan marshrutlar soni</div>
+<div class="w"><b>Vidjet 2: matritsa darajalari</b> (D₂; katakni bosing)
+<svg class="c3svg" id="g2" viewBox="0 0 240 180"></svg><div class="c3row">k = <input type="range" id="mk" min="1" max="5" value="2"> <b id="mkv"></b></div><div id="mt"></div><div id="mo"></div></div>
+<table class="c3tbl"><tr><th>O‘zbekcha</th><th>Inglizcha</th><th>Nima takrorlanmaydi</th></tr><tr><td>Marshrut</td><td>walk</td><td>—</td></tr><tr><td>Zanjir</td><td>trail</td><td>yoylar</td></tr><tr><td>Oddiy zanjir</td><td>path</td><td>tugunlar</td></tr><tr><td>Sikl</td><td>circuit</td><td>yoylar, v₀=v<sub>k</sub></td></tr><tr><td>Oddiy sikl</td><td>cycle</td><td>ichki tugunlar</td></tr></table>
+<div class="box warn">Atamalar adabiyotda turlicha: ingliz «path» ko‘pincha oddiy zanjir; ruscha «put’», «kontur» ham ishlatiladi. Har doim ta’riflar bo‘limiga qarang!</div>
+<div class="box"><b>Teorema.</b> u dan v ga marshrut bo‘lsa, u dan v ga oddiy zanjir ham bor, uzunligi ≤ n−1 (eng qisqa marshrutda tugun takrorlansa, orasidagi yopiq qismni kesib tashlab qisqaroq marshrut olinadi). Natija: erishuvchanlik R = sign(I + A + … + A<sup>n−1</sup>).</div>
+<div class="sum">Xulosa: (A<sup>k</sup>)<sub>ij</sub> marshrutlarni sanaydi; marshrutdan doim oddiy zanjir ajraladi.</div>
+<details><summary>Javobni ko‘rish: D₂ da (A²)₁₄ va (A³)₁₁</summary>(A²)₁₄=1: 1→3→4. (A³)₁₁=1: 1→2→3→1 — uzunligi 3 bo‘lgan yopiq marshrut.</details>
+
+<h2 id="s4">4. Sikl va bog‘lanishlilik</h2>
+<div class="box"><b>Sikl</b> — yopiq zanjir (k≥1); <b>oddiy sikl (kontur)</b> — v₀…v<sub>k−1</sub> turli. Digrafda uzunligi 1 (sirtmoq) va 2 (u⇄v) siklar ham bo‘ladi.<br><b>Lemma:</b> har bir tugunda deg⁺≥1 bo‘lsa, sikl bor (chiquvchi yoy bo‘yicha yuramiz; n+1 qadamdan so‘ng Dirixle prinsipi bo‘yicha tugun takrorlanadi).<br><b>Natija:</b> sikllarsiz digraf (DAG) ⇔ topologik tartib mavjud.</div>
+<div class="w"><b>Vidjet 3: sikl yoki topologik tartib?</b> (o‘quv rejasi misoli)
+<svg class="c3svg" id="g3" viewBox="0 0 300 170"></svg><div class="c3row"><button id="tb">ML→DS yoyini qo‘shish</button><button id="tr">DFS ishga tushir</button></div><div id="to"></div></div>
+<div class="box"><b>Bog‘lanishlilik:</b> <b>kuchli</b> — har u,v uchun u⇝v va v⇝u; <b>bir tomonlama</b> — u⇝v yoki v⇝u; <b>kuchsiz</b> — asosiy graf bog‘langan. <b>Kuchli bog‘lanishli komponenta (KBK)</b> — o‘zaro erishiladigan tugunlarning maksimal to‘plami; KBK larni siqib hosil bo‘lgan <b>kondensatsiya</b> doim DAG.</div>
+<div class="w"><b>Vidjet 4: erishuvchanlik va KBK</b> (D₁; tugunni bosing)
+<svg class="c3svg" id="g4" viewBox="0 0 450 180"></svg><div id="g4o"></div></div>
+<div class="sum">Xulosa: deg⁺≥1 ⇒ sikl bor; DAG ⇔ topologik tartib; KBK kondensatsiyasi DAG.</div>
+<details><summary>Javobni ko‘rish: D₁ ning KBK va kondensatsiyasi</summary>KBK: {a,b,c}, {d,e,f}, {g}; kondensatsiya abc → def → g. D₁ kuchsiz va bir tomonlama bog‘langan, lekin kuchli emas.</details>
+
+<h2 id="s5">5. Mashhur natijalar</h2>
+<div class="box"><b>Eyler digrafi.</b> Kuchsiz bog‘langan digrafda Eyler sikli bor ⇔ har bir tugunda deg⁺=deg⁻; Eyler zanjiri (s dan t ga) ⇔ deg⁺(s)−deg⁻(s)=1, deg⁻(t)−deg⁺(t)=1, qolganlarida tenglik. <b>De Breyn grafi</b> B(2,3): tugunlar — 2 bitli so‘zlar, yoylar — 3 bitli so‘zlar; har tugunda deg⁺=deg⁻=2 ⇒ Eyler sikli bor. Kod qulfini eng qisqa ketma-ketlik bilan sinash, DNK genomini yig‘ish shu g‘oyada.</div>
+<div class="w"><b>Vidjet 5: 00010111 — barcha 3 bitli kodlar</b>
+<div id="dbs"></div><div class="c3row"><button id="dn">Keyingi oyna ▶</button><button id="dr">Boshidan</button></div><div id="dbc"></div></div>
+<div class="box"><b>Turnir</b> — to‘liq grafni orientatsiyalash. <b>Redei teoremasi (1934):</b> har bir turnirda Gamilton zanjiri bor (induksiya: yangi x ni boshiga, oxiriga yoki v<sub>i</sub>→x→v<sub>i+1</sub> orasiga qo‘shamiz). Eng ko‘p ochkoli o‘yinchi — «qirol»: boshqa har kimni to‘g‘ridan-to‘g‘ri yoki bitta oraliq orqali yutgan (Landau, 1953).</div>
+<table class="c3tbl"><tr><th></th><th>Yo‘naltirilmagan</th><th>Yo‘naltirilgan</th></tr><tr><td>Bog‘lanish</td><td>qirra {u,v}</td><td>yoy (u,v)</td></tr><tr><td>Daraja</td><td>Σdeg = 2m</td><td>Σdeg⁺ = Σdeg⁻ = m</td></tr><tr><td>Qo‘shnilik matritsasi</td><td>simmetrik</td><td>simmetrik emas</td></tr><tr><td>Maks. qirralar</td><td>n(n−1)/2</td><td>n(n−1)</td></tr><tr><td>Bog‘lanishlilik</td><td>bitta tur</td><td>kuchli, bir tomonlama, kuchsiz</td></tr><tr><td>Eyler sikli sharti</td><td>barcha deg juft</td><td>deg⁺ = deg⁻</td></tr><tr><td>Eng kichik sikl</td><td>3</td><td>2 (u⇄v)</td></tr></table>
+<div class="sum">Xulosa: Eyler digraflari (de Breyn), turnirlarda Gamilton zanjiri (Redei).</div>
+<details><summary>Javobni ko‘rish: ma’ruzadagi 3 topshiriq</summary><table class="c3tbl"><tr><td>1. Darajalar va matritsa</td><td>deg⁺: 1,1,2,2,1; deg⁻: 1,2,2,1,1; Σ=7=|A|; (A³)<sub>cc</sub>=3: c a b c, c d b c, c d e c</td></tr><tr><td>2. Turnirda Gamilton zanjiri</td><td>D,B,A,E,C tartibida qo‘shsak: A→B→C→D→E; bu turnirda jami 13 ta Gamilton zanjiri bor</td></tr><tr><td>3. Kod qulfi (0,1,2; 2 xonali)</td><td>B(3,2) da Eyler sikli: 0010211220 — 10 bosish (oddiy usulda 18)</td></tr></table></details>
+
+<h2 id="s6">6. Amaliyot: 30 ta masala yechimlari</h2><p>Avval o‘zingiz yeching, so‘ng bo‘limni oching.</p><div id="prac"></div>
+<div class="box warn"><b>Tekshiruv:</b> turnirdagi Gamilton zanjirlari soni (13) va (A³)<sub>cc</sub>=3 kod bilan qayta hisoblandi — mos keldi. Boshqa javoblar PDF dagi jadval bo‘yicha berildi.</div>
+
+<h2 id="s7">7. Nazorat savollari</h2>
+<details><summary>10 ta savol</summary><ol><li>Digraf ta’rifi; oddiy digraf va multidigraf farqi.</li><li>Kirish va chiqish darajalari; manba va quyilish.</li><li>Darajalar lemmasini isbotlang.</li><li>Qo‘shnilik va insidentlik matritsalari qanday tuziladi?</li><li>Marshrut, zanjir va oddiy zanjir farqi.</li><li>(A<sup>k</sup>)<sub>ij</sub> nimani bildiradi?</li><li>Nega har bir marshrutdan oddiy zanjir ajratish mumkin?</li><li>Sikl va oddiy sikl ta’riflari.</li><li>deg⁺ ≥ 1 bo‘lsa, nega sikl bor?</li><li>Kuchli, bir tomonlama va kuchsiz bog‘lanishlilik farqi.</li></ol></details>
+<div class="sum">Xulosa: digraf, deg⁺/deg⁻, marshrut–zanjir–sikl ierarxiyasi, KBK, Eyler digraflari va turnirlar — yo‘naltirilgan graflarning asosi.</div>
+
+<p><a href="dars-14.html">← Oldingi dars</a> &nbsp; <a href="index.html">Keyingi dars →</a></p>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',COL={g:'#888',r:'#dc2626',b:'#2563eb',k:'#16a34a'};
+function mk(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;par.appendChild(e);return e}
+function draw(svg,P,E,o){o=o||{};svg.innerHTML='';const id=svg.id,L={},has=new Set(E.map(e=>e[0]+'>'+e[1]));
+if(o.dir){const df=mk('defs',{},svg);for(const c in COL){const m=mk('marker',{id:id+'_'+c,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},df);mk('path',{d:'M0,0L10,5L0,10z',fill:COL[c]},m)}}
+const u=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+E.forEach(([a,b,w])=>{const A=P[a],B=P[b];let mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+if(o.dir&&has.has(b+'>'+a)){const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;mx+=-dy/l*24;my+=dx/l*24}
+const s=u(A,[mx,my]),t=u(B,[mx,my]),r2=o.dir?18:16,x1=A[0]+s[0]*16,y1=A[1]+s[1]*16,x2=B[0]+t[0]*r2,y2=B[1]+t[1]*r2;
+const at={d:'M'+x1+','+y1+'Q'+mx+','+my+' '+x2+','+y2,fill:'none',stroke:COL.g,'stroke-width':2};if(o.dir)at['marker-end']='url(#'+id+'_g)';
+const p=mk('path',at,svg);L[a+'>'+b]=p;if(!o.dir)L[b+'>'+a]=p;
+if(w!=null){const lx=.25*x1+.5*mx+.25*x2,ly=.25*y1+.5*my+.25*y2;mk('text',{x:lx,y:ly-9,fill:'#888',style:'stroke:var(--card);stroke-width:3px;paint-order:stroke'},svg,w)}});
+const N={};for(const k in P){const g=mk('g',{class:'nd'},svg);N[k]={c:mk('circle',{cx:P[k][0],cy:P[k][1],r:15,fill:'#fff',stroke:'#444','stroke-width':2},g),t:mk('text',{x:P[k][0],y:P[k][1],fill:'#111'},g,k),g}}
+return{L,N}}
+function setE(svg,L,k,c,w){const p=L[k];if(!p)return;p.setAttribute('stroke',COL[c]);p.setAttribute('stroke-width',w||2);if(p.hasAttribute('marker-end'))p.setAttribute('marker-end','url(#'+svg.id+'_'+c+')')}
+function nd(n,fill,txt,label){n.c.setAttribute('fill',fill);n.t.setAttribute('fill',txt||'#111');if(label!=null)n.t.textContent=label}
+function adjOf(E,dir){const a={};E.forEach(([x,y])=>{(a[x]=a[x]||[]).push(y);if(!dir)(a[y]=a[y]||[]).push(x)});for(const k in a)a[k].sort();return a}
+function stepper(p,n,render){let i=-1,t;const go=k=>{i=Math.max(-1,Math.min(n-1,k));render(i)};$(p+'F').onclick=()=>go(i+1);$(p+'B').onclick=()=>go(i-1);$(p+'R').onclick=()=>{clearInterval(t);go(-1)};$(p+'A').onclick=()=>{clearInterval(t);t=setInterval(()=>{if(i>=n-1)clearInterval(t);else go(i+1)},800)};go(-1)}
+function prac(T,R){$('prac').innerHTML=R.map(r=>'<details><summary>'+r[2]+' ('+r[0]+'–'+r[1]+')</summary><table class="c3tbl"><tr><th>№</th><th>Masala</th><th>Javob</th></tr>'+T.slice(r[0]-1,r[1]).map((x,i)=>'<tr><td>'+(r[0]+i)+'</td><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table></details>').join('')}
+
+
+const D1P={a:[40,130],b:[100,60],c:[160,130],d:[230,130],e:[290,60],f:[350,130],g:[420,130]},D1E=[['a','b'],['b','c'],['c','a'],['c','d'],['d','e'],['e','f'],['f','d'],['f','g']];
+const out=adjOf(D1E,true),inn=adjOf(D1E.map(e=>[e[1],e[0]]),true);
+// W1 degrees
+const g1=draw($('g1'),D1P,D1E,{dir:true});
+function w1(u){D1E.forEach(([x,y])=>setE($('g1'),g1.L,x+'>'+y,'g',2));for(const k in g1.N)nd(g1.N[k],k==u?'#fde047':'#fff');
+D1E.forEach(([x,y])=>{if(x==u)setE($('g1'),g1.L,x+'>'+y,'r',4);if(y==u)setE($('g1'),g1.L,x+'>'+y,'b',4)});
+const dp=(out[u]||[]).length,dm=(inn[u]||[]).length;$('g1o').innerHTML='<b>'+u+'</b>: deg⁺ = '+dp+', deg⁻ = '+dm+(dp==0?' — quyilish':'')+(dm==0?' — manba':'')+'. Barcha tugunlar: Σdeg⁺ = Σdeg⁻ = 8 = |A|.'}
+for(const k in g1.N)g1.N[k].g.onclick=()=>w1(k);w1('c');
+// W2 matrix powers
+const D2P={1:[50,40],2:[190,40],3:[190,130],4:[50,130]},D2E=[['1','2'],['2','3'],['3','1'],['1','3'],['3','4']];draw($('g2'),D2P,D2E,{dir:true});
+const AD=[[0,1,1,0],[0,0,1,0],[1,0,0,1],[0,0,0,0]],mm=(X,Y)=>X.map((r,i)=>Y[0].map((_,j)=>r.reduce((s,_,l)=>s+X[i][l]*Y[l][j],0)));let MP=AD;
+function w2(){const k=+$('mk').value;$('mkv').textContent=k;MP=AD;for(let i=1;i<k;i++)MP=mm(MP,AD);
+$('mt').innerHTML='<table class="c3tbl" style="max-width:260px"><tr><th>A<sup>'+k+'</sup></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>'+MP.map((r,i)=>'<tr><th>'+(i+1)+'</th>'+r.map((v,j)=>'<td style="cursor:pointer;'+(i==j&&v?'background:#fde68a;color:#111':'')+'" onclick="cell('+i+','+j+')">'+v+'</td>').join('')+'</tr>').join('')+'</table>';
+$('mo').innerHTML='tr(A<sup>'+k+'</sup>) = <b>'+MP.reduce((s,r,i)=>s+r[i],0)+'</b> (uzunligi '+k+' bo‘lgan yopiq marshrutlar). Katakni bosing.'}
+function cell(i,j){$('mo').innerHTML='(A<sup>'+$('mk').value+'</sup>)<sub>'+(i+1)+(j+1)+'</sub> = <b>'+MP[i][j]+'</b>: '+(i+1)+' dan '+(j+1)+' ga uzunligi '+$('mk').value+' bo‘lgan marshrutlar soni.'}
+$('mk').oninput=w2;w2();
+// W3 cycle / topological
+const P3={H1:[40,30],H2:[140,30],CA:[140,85],DS:[40,140],AL:[140,140],ML:[260,85]},E3=[['H1','H2'],['H2','ML'],['CA','ML'],['DS','AL'],['AL','ML']];let extra=false;
+function w3(){const E=extra?[...E3,['ML','DS']]:E3,g=draw($('g3'),P3,E,{dir:true}),A=adjOf(E,true),col={},st=[],order=[];let cyc=null;
+function vis(u){col[u]=1;st.push(u);(A[u]||[]).forEach(v=>{if(col[v]==1){if(!cyc)cyc=st.slice(st.indexOf(v)).concat(v)}else if(!col[v])vis(v)});st.pop();col[u]=2;order.push(u)}
+Object.keys(P3).forEach(u=>{if(!col[u])vis(u)});
+if(cyc){cyc.forEach((u,i)=>{if(i<cyc.length-1){nd(g.N[u],'#fecaca');setE($('g3'),g.L,u+'>'+cyc[i+1],'r',4)}});$('to').innerHTML='<b style="color:#dc2626">Sikl topildi: '+cyc.join(' → ')+'</b> (teskari yoy). Topologik tartib mavjud emas — o‘quv rejasida xato!'}
+else{const t=[...order].reverse();t.forEach((u,i)=>nd(g.N[u],lvc(i),null,u));$('to').innerHTML='Sikl yo‘q (DAG). Topologik tartib (f kamayishi bo‘yicha): '+t.map((u,i)=>'<span class="chip on">'+(i+1)+'. '+u+'</span>').join('')}}
+const lvc=i=>['#bbf7d0','#d9f99d','#fef08a','#fed7aa','#fecaca','#e9d5ff'][i%6];
+$('tb').onclick=()=>{extra=!extra;$('tb').textContent=extra?'ML→DS yoyini olib tashlash':'ML→DS yoyini qo‘shish';w3()};$('tr').onclick=w3;w3();
+// W4 reachability / KBK
+const g4=draw($('g4'),D1P,D1E,{dir:true});
+function reach(A,s){const seen=new Set([s]),q=[s];while(q.length){const u=q.pop();(A[u]||[]).forEach(v=>{if(!seen.has(v)){seen.add(v);q.push(v)}})}return seen}
+function w4(u){const f=reach(out,u),b=reach(inn,u),K=[];for(const k in g4.N){const both=f.has(k)&&b.has(k);if(both)K.push(k);nd(g4.N[k],both?'#86efac':f.has(k)?'#bfdbfe':b.has(k)?'#fed7aa':'#fff')}
+$('g4o').innerHTML='<b>'+u+'</b> dan erishiladi: {'+[...f].sort().join(', ')+'}; <b>'+u+'</b> ga erishadi: {'+[...b].sort().join(', ')+'}.<br>Ikkalasi (yashil) = KBK: <b>{'+K.join(', ')+'}</b>. Ko‘k — faqat oldinga, to‘q sariq — faqat orqaga erishiladi.'}
+for(const k in g4.N)g4.N[k].g.onclick=()=>w4(k);w4('a');
+// W5 de Bruijn
+const S='00010111';let di=0;
+function w5(){const dbl=S+S,win=dbl.slice(di,di+3);$('dbs').innerHTML=[...S].map((c,i)=>{const on=(i-di+8)%8<3;return '<span class="chip'+(on?' on':'')+'" style="font:700 18px monospace">'+c+'</span>'}).join('')+' <small>(siklik)</small>';
+const seen=[];for(let i=0;i<=di;i++)seen.push(dbl.slice(i,i+3));$('dbc').innerHTML='Oyna: <b>'+win+'</b>. Topilgan kodlar ('+new Set(seen).size+'/8): '+['000','001','010','011','100','101','110','111'].map(c=>'<span class="chip'+(seen.includes(c)?' on':'')+'">'+c+'</span>').join('')}
+$('dn').onclick=()=>{if(di<7)di++;w5()};$('dr').onclick=()=>{di=0;w5()};w5();
+const T=[['Darajalar jadvali','|A|=9; manba 1 (va 7), quyilish 7'],['Bunday digraf mavjudmi?','a) yo‘q; b) ha; c) yo‘q'],['Matritsadan digrafga','3 ⇄ 4; sikllar 1→2→3→1, 3→4→3, 1→4→3→1'],['Insidentlik matritsasi','Ustun yig‘indisi 0; Kirxgof qonuni'],['Digraflarni sanash','64, 4096; turnirlar 8, 64; siklik 2'],['Ijtimoiy tarmoqda obunalar','Ali (4); 4 o‘zaro juft; 0,8'],['Teskari (transponirlangan) digraf','Aᵀ; darajalar va manba/quyilish almashadi'],['Asosiy graf va orientatsiyalar','2ᵐ; K₃: 6 DAG, 2 siklik; 5 qirra'],['Futbol turniri','A3, B2, C2, D2, E1; A→B→C→D→E; qirollar A, B, C, D'],['Sikllarsiz digrafda manba va quyilish','Manba a, b, h; quyilish g, h'],['Ketma-ketlikni tasniflang','1 oddiy zanjir; 2 zanjir; 3 marshrut; 4 oddiy sikl; 5 sikl; 6 yopiq marshrut; 7 yo‘q'],['Matritsa darajalari bilan marshrutlar','2; 2; (A³)dd=2; tr=9, 3 sikl'],['Marshrutdan oddiy zanjir','a b c d e, uzunligi 4'],['Erishuvchanlik matritsasi','4 va 5 ga hamma yetadi; KBK 123, 45, 67'],['Barcha oddiy sikllar','4 ta sikl; a→b barchasida'],['Digrafda sikl bormi?','(I) A,B,C,D,E; (II) sikl B→C→D→B'],['DAG da marshrutlar soni','8 (Fibonachchi)'],['Kuchli komponentalar','KBK 123, 456, 78; 1 ta yoy'],['Bog‘lanishlilik turi','X kuchli; Y bir tomonlama; Z kuchsiz; W bog‘lanmagan'],['Turnirda Gamilton zanjiri','1→2→3→4; Gamilton sikli bor'],['Pochtachi: Eyler sikli','123143451'],['Eyler zanjiri: qayerdan boshlash','c → a → b → c → e → a → d → e'],['De Breyn: 4 xonali ikkilik kod','0000100110101111; 19 bosish'],['Genomni bo‘laklardan yig‘ish','ATGGCGTGCA va ATGCGTGGCA'],['Ob-havo: Markov zanjiri','0,06; 0,17'],['Oziq zanjiri','o‘t→chigirtka→qurbaqa→ilon→burgut'],['Universitet sayti: nechta bosishda?','Xodimlar 4; Arxiv ∞'],['Ko‘chalarni bir tomonlama qilish','a) yo‘q (ko‘prik 3–4); b) ha'],['Loyiha rejasi: kritik zanjir','11 hafta; A→C→E→F'],['Turnir «qirollari»','Qirollar 1, 2, 4']];
+prac(T,[[1,10,'I bo‘lim: digraf, daraja, matritsa'],[11,20,'II bo‘lim: marshrut, sikl, bog‘lanishlilik'],[21,30,'III bo‘lim: Eyler, turnir, qo‘llanishlar']]);
+
+</script></body></html>
