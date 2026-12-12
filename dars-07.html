@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>7-dars: Hosil qiluvchi funksiyalar</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 .c.dim{opacity:.25;text-decoration:line-through}.c.hot{transform:scale(1.06)}
 .big{font-size:1.5rem;font-weight:800;color:var(--ok)}.m b{color:var(--pri)}
@@ -14,6 +14,37 @@ input[type=range]{width:100%}.w{text-align:left}.w .m,.w svg{text-align:center}
 .sum:before{content:"Xulosa: ";font-weight:700;color:var(--ok)}
 .pn a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
 nav{padding-left:132px}.bar{fill:var(--pri)}.bar.t{fill:var(--acc)}
+.tl-ctl label{display:block;font-weight:600;margin:10px 0 4px}
+.tl-ctl input[type=number]{width:110px;margin-left:8px}
+.tl-ctl input[type=text],.tl-bar input{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--bg);color:var(--fg)}
+.tl-ctl input[type=text]{width:100%;max-width:260px;margin-left:8px}
+.tl-err{color:var(--acc);font-size:.85rem;min-height:1.2em}
+.tl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tl-kpi div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tl-kpi b{display:block;font:700 1.5rem ui-monospace,Consolas,monospace;color:var(--pri);font-variant-numeric:tabular-nums}
+.tl-kpi .main{border:2px solid var(--acc)}.tl-kpi .main b{color:var(--acc);font-size:1.9rem}.tl-kpi small{color:var(--mut)}
+.tl-chips span{display:inline-block;font:.8rem ui-monospace,Consolas,monospace;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--ok);color:var(--ok);margin:3px}
+.tl-chips span.bad{border-color:var(--acc);color:var(--acc)}
+.tl-chart{position:relative;overflow-x:auto}.tl-chart svg{width:100%;min-width:480px;height:auto;display:block}
+.tl-chart text{font:11px ui-monospace,Consolas,monospace;fill:var(--mut)}.tl-chart .gl{stroke:var(--line)}.tl-chart .ax{stroke:var(--mut)}
+.tl-chart .l1{fill:none;stroke:var(--pri);stroke-width:2}.tl-chart .l2{fill:none;stroke:var(--ok);stroke-width:2}.tl-chart .l3{fill:none;stroke:var(--acc);stroke-width:2.5}
+.tl-chart .area{fill:var(--acc);opacity:.1}.tl-chart .pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.tl-chart .ptl{fill:var(--acc);font-weight:700;font-size:12px}
+.tl-chart .bar{fill:var(--pri);opacity:.75;cursor:pointer}.tl-chart .bar:hover{opacity:1;fill:var(--acc)}
+.tl-tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:5px 9px;border-radius:6px;font:12px ui-monospace,Consolas,monospace;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .1s}
+.tl-leg{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.85rem;color:var(--mut);margin-top:6px}
+.tl-leg span:before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:3px;background:var(--c)}
+.tl-series{list-style:none;padding:0}.tl-series li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.cn{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:700 .8rem ui-monospace,Consolas,monospace;color:#fff;background:var(--mut);flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.cn.mini{width:20px;height:20px;font-size:.6rem}.cn[data-v="1"]{background:var(--pri)}.cn[data-v="2"]{background:var(--ok)}.cn[data-v="5"]{background:var(--acc)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center}.frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px}
+.tl-st{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.tl-st dt{margin:0;color:var(--mut);font-weight:600}.tl-st dd{margin:0;font-family:ui-monospace,Consolas,monospace}
+.tl-purse{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0;min-height:22px}
+.tl-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 8px}.tl-bar input{flex:1;min-width:180px}
+.tl-list{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tl-list table{margin:0;font-size:.85rem;font-variant-numeric:tabular-nums}.tl-list th{position:sticky;top:0;z-index:1}
+.tl-list td,.tl-list th{text-align:right;white-space:nowrap;padding:5px 9px}.tl-list td.f2{text-align:left;font-family:ui-monospace,Consolas,monospace}
+.tl-list tbody tr{cursor:pointer}.tl-list tbody tr:hover td{background:var(--card)}.tl-list tr.sel td{background:rgba(232,101,10,.18)}
+.stack{display:inline-flex;height:10px;width:140px;border-radius:3px;overflow:hidden;vertical-align:middle;background:var(--line)}.stack i{display:block;height:100%}
 </style>
 </head>
 <body>
@@ -55,15 +86,64 @@ nav{padding-left:132px}.bar{fill:var(--pri)}.bar.t{fill:var(--acc)}
 
 <section id="tan">
 <h2>4. IT tatbiqi 2: tangalar muammosi (Coin Change)</h2>
-<p>1, 2 va 5 so‘mlik cheksiz tangalardan 100 so‘m yig‘ishning necha usuli bor? Har bir tanga turi o‘z qatorini beradi:</p>
-<div class="f">1/(1−x) · 1/(1−x²) · 1/(1−x⁵)</div>
-<p>Bu ko‘paytmadagi x¹⁰⁰ ning koeffitsiyenti javobdir (dastur yozish shart emas).</p>
-<div class="w"><h4>Tangalarni ko‘paytiramiz</h4>
-<select id="cs"><option value="1,2,5">1, 2, 5 so‘mlik</option><option value="1,2">1, 2 so‘mlik</option><option value="1,5">1, 5 so‘mlik</option><option value="1,2,5,10">1, 2, 5, 10 so‘mlik</option></select>
-<label>Summa = <b id="ctv"></b></label><input type="range" id="ct" min="1" max="100" value="100">
-<button class="k" id="cb">Ko‘paytir</button><div id="cc"></div><div class="m" id="cm"></div></div>
-<div class="sum">har bir tanga turi bitta ko‘paytuvchi (VA qoidasi); javob x<sup>summa</sup> koeffitsiyenti.</div>
+<p>1, 2 va 5 so‘mlik tangalar cheksiz miqdorda bor. 100 so‘mni necha xil usulda yig‘ish mumkin? Tartib ahamiyatsiz: 5 + 2 + 1 va 1 + 2 + 5 — bitta usul (LeetCode 518). Har bir tanga turi o‘z qatorini beradi:</p>
+<div class="f">G(x) = 1/(1−x) · 1/(1−x²) · 1/(1−x⁵)</div>
+<p>Bu ko‘paytmadagi x¹⁰⁰ ning koeffitsiyenti javobdir. Quyidagi laboratoriyada javob uch mustaqil usul bilan topiladi va solishtiriladi: <b>hosil qiluvchi funksiya</b>, <b>dinamik dasturlash</b> va <b>yopiq formula</b>. Summani va tangalarni o‘zgartirib ko‘ring.</p>
+
+<h3>▶ Tangalar laboratoriyasi</h3>
+<div class="w">
+<div class="tl-ctl">
+<label for="tlN">Summa (N) <input type="number" id="tlN" min="0" max="1000" value="100"></label>
+<input type="range" id="tlR" min="0" max="300" value="100" aria-label="Summa">
+<div class="tl-err" id="tlNe"></div>
+<label for="tlC">Tanga qiymatlari <input type="text" id="tlC" value="1, 2, 5"></label>
+<div id="tlP"><button class="k on" data-c="1,2,5">1, 2, 5</button><button class="k" data-c="1,2">1, 2</button><button class="k" data-c="1,5,10,25,50">AQSh sentlari</button><button class="k" data-c="1,2,5,10">1, 2, 5, 10</button></div>
+<div class="tl-err" id="tlCe"></div>
+</div>
+<div class="tl-kpi">
+<div class="main"><b id="tlW">—</b><small id="tlWl">usul</small></div>
+<div><b id="tlMin">—</b><small>eng kam tanga</small></div>
+<div><b id="tlMax">—</b><small>eng ko‘p tanga</small></div>
+<div><b id="tlAvg">—</b><small>o‘rtacha tanga soni</small></div>
+</div>
+<div class="tl-chips" id="tlV"></div>
+<h4 id="tlGt">Usullar soni summaga qarab o‘sishi</h4>
+<div class="tl-chart" id="tlGw"><svg id="tlG" viewBox="0 0 760 280" role="img" aria-label="Usullar soni summaga qarab"></svg><div class="tl-tip" id="tlGtip"></div></div>
+<div class="tl-leg" id="tlL"></div>
+</div>
+
+<h3>1-usul: hosil qiluvchi funksiya</h3>
+<ul class="tl-series" id="tlS"></ul>
+<div class="f" id="tlF"></div>
+<p class="sm" id="tlFn"></p>
+
+<h3>2-usul: dinamik dasturlash</h3>
+<pre><code>def change(n, coins):
+    dp = [1] + [0] * n            # dp[0] = 1: bo‘sh to‘plam
+    for c in coins:               # tangani tashqi siklda olamiz,
+        for s in range(c, n + 1): # shunda tartib takrorlanmaydi
+            dp[s] += dp[s - c]
+    return dp[n]</code></pre>
+<div class="scroll"><table id="tlD"></table></div>
+<p class="sm">Murakkablik: vaqt <b>O(n · k)</b>, xotira <b>O(n)</b>, k — tanga turlari soni. Har bir tanga qo‘shilishi G(x) ni bitta 1/(1−xᶜ) ko‘paytuvchiga ko‘paytirish bilan bir xil.</p>
+
+<h3 id="tlBt">3-usul: yopiq formula — beshliklar soni bo‘yicha</h3>
+<div class="w"><div class="tl-chart" id="tlBw"><svg id="tlB" viewBox="0 0 560 260" role="img" aria-label="Eng katta tanga soni bo‘yicha usullar"></svg><div class="tl-tip" id="tlBtip"></div></div></div>
+<p class="sm" id="tlBn"></p>
+
+<h3>Tahlil</h3>
+<dl class="tl-st" id="tlT"></dl>
+<p class="sm">{1, 2, 5} uchun usullar soni taxminan <b>N²/20</b> tezlikda o‘sadi. Umumiy holda k xil tanga uchun o‘sish N<sup>k−1</sup> / ((k−1)! · c₁c₂…c<sub>k</sub>) ko‘rinishida bo‘ladi.</p>
+
+<h3 id="tlLt">Barcha kombinatsiyalar</h3>
+<div class="w">
+<div class="tl-sel"><b>Tanlangan kombinatsiya:</b> <span id="tlSf"></span><div class="tl-purse" id="tlPu"></div><span class="sm">Ro‘yxatdagi istalgan qatorni bosing.</span></div>
+<div class="tl-bar"><input type="text" id="tlQ" placeholder="Tanga soni bo‘yicha filtr, masalan: 20" aria-label="Filtr"><span class="sm" id="tlQc"></span></div>
+<div class="tl-list"><table id="tlX"></table></div>
+</div>
+<div class="sum">har bir tanga turi bitta ko‘paytuvchi (VA qoidasi); javob x<sup>N</sup> koeffitsiyenti. DP, hosil qiluvchi funksiya va yopiq formula bir xil sonni beradi.</div>
 <details><summary>Savol: 1 va 2 so‘mlikdan 5 so‘m yig‘ish usullari?</summary>3 ta: 1+1+1+1+1, 1+1+1+2, 1+2+2.</details>
+<details><summary>Savol: 1, 2, 5 so‘mliklar bilan 10 so‘m necha usulda yig‘iladi?</summary>10 ta. Beshliklar soni k = 0, 1, 2 bo‘yicha: (⌊10/2⌋+1) + (⌊5/2⌋+1) + 1 = 6 + 3 + 1.</details>
 </section>
 
 <section id="fib">
@@ -104,7 +184,7 @@ nav{padding-left:132px}.bar{fill:var(--pri)}.bar.t{fill:var(--acc)}
 
 <div class="pn"><a href="dars-06.html">← Oldingi dars</a><a href="dars-08.html">Keyingi dars →</a></div>
 </main>
-<script src="common.js?v=3"></script>
+<script src="common.js?v=4"></script>
 <script>
 function h(tag,cls,txt,par){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
 const comb=(N,k)=>{if(k<0||k>N)return 0;k=Math.min(k,N-k);let r=1;for(let i=0;i<k;i++)r=r*(N-k+i+1)/(i+1);return Math.round(r)};
@@ -119,10 +199,142 @@ $("s1").onchange=$("s1n").onchange=w1;w1();
 function w2(){const d=+$("dn").value;$("dt").max=6*d;$("dt").min=d;const t=Math.min(Math.max(+$("dt").value,d),6*d);$("dnv").textContent=d;$("dtv").textContent=t;const die=[0,1,1,1,1,1,1];let p=[1];for(let i=0;i<d;i++)p=mul(p,die,6*d);const mx=Math.max.apply(null,p),s=$("dsv");s.innerHTML="";const w=320/(5*d+1);for(let v=d;v<=6*d;v++){const hh=p[v]/mx*90,r=mk("rect",{x:10+(v-d)*w,y:110-hh,width:Math.max(w-2,2),height:hh,class:"bar"+(v==t?" t pop":" pop"),style:"animation-delay:"+(v-d)*0.03+"s"},s)}$("dm").innerHTML="x^"+t+" koeffitsiyenti = <b></b> usul · jami 6^"+d+" = "+grp(String(Math.pow(6,d)))+" · ehtimollik "+(p[t]/Math.pow(6,d)*100).toFixed(2)+"%";count($("dm").querySelector("b"),p[t],500)}
 $("dn").oninput=$("dt").oninput=w2;w2();
 
-/* 3. tangalar */
-function w3(){$("ctv").textContent=$("ct").value}
-$("ct").oninput=w3;w3();
-$("cb").onclick=()=>{const cs=$("cs").value.split(",").map(Number),N=+$("ct").value,a=new Array(N+1).fill(0);a[0]=1;const c=$("cc");c.innerHTML="";let gf=cs.map(x=>"1/(1−"+(x==1?"x":"x^"+x)+")").join(" · ");cs.forEach((x,j)=>{for(let i=x;i<=N;i+=1)a[i]+=a[i-x];const e=h("span","c pop hot",x+" so‘mlik qo‘shildi: "+grp(String(a[N]))+" usul",c);e.style.animationDelay=j*0.3+"s"});$("cm").innerHTML="G(x) = "+gf+"<br>x^"+N+" koeffitsiyenti = <b></b> usul";count($("cm").querySelector("b"),a[N],800)};
+/* 3. Tangalar laboratoriyasi: DP, hosil qiluvchi funksiya va yopiq formula */
+(function(){
+const LIMIT=3000,st={n:100,coins:[1,2,5],sel:0};
+const fmt=x=>x.toLocaleString("ru-RU");
+const sup=s=>String(s).replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+const coin=(v,c)=>`<span class="cn${c?" "+c:""}" data-v="${v}">${v}</span>`;
+const col=c=>({1:"var(--pri)",2:"var(--ok)",5:"var(--acc)"})[c]||"var(--mut)";
+
+/* dp[s] — s ni yig‘ish usullari; har bir tangadan keyingi holat saqlanadi */
+function dpStages(coins,n){const dp=new Array(n+1).fill(0);dp[0]=1;const out=[];
+ for(const c of coins){for(let s=c;s<=n;s++)dp[s]+=dp[s-c];out.push({c,arr:dp.slice()})}return out}
+/* Hosil qiluvchi funksiyani to‘g‘ridan-to‘g‘ri ko‘paytirish */
+function gfCoef(coins,n){let p=new Array(n+1).fill(0);p[0]=1;
+ for(const c of coins){const q=new Array(n+1).fill(0);for(let i=0;i<=n;i++)if(p[i])for(let j=0;i+j<=n;j+=c)q[i+j]+=p[i];p=q}return p[n]}
+/* Barcha kombinatsiyalar: har bir tangadan nechta (kattasidan boshlab) */
+function enumerate(coins,n,limit){const desc=[...coins].sort((a,b)=>b-a),rows=[],cur=new Array(desc.length).fill(0);let trunc=false;
+ (function rec(i,rem){if(rows.length>=limit){trunc=true;return}
+  if(i===desc.length-1){if(rem%desc[i]===0){cur[i]=rem/desc[i];rows.push(cur.slice())}return}
+  for(let k=Math.floor(rem/desc[i]);k>=0;k--){cur[i]=k;rec(i+1,rem-k*desc[i])}cur[i]=0})(0,n);
+ return{desc,rows,trunc}}
+function parseCoins(t){const v=t.split(/[\s,;]+/).filter(Boolean).map(Number);
+ if(!v.length||v.some(x=>!Number.isInteger(x)||x<1||x>1000))return null;return[...new Set(v)].sort((a,b)=>a-b)}
+function niceStep(ymax){const mag=Math.pow(10,Math.floor(Math.log10(ymax))),r=ymax/mag;return r>5?mag:r>2?Math.max(1,mag/2):Math.max(1,mag/5)}
+
+/* Boshqaruv */
+$("tlN").addEventListener("input",e=>{const v=Number(e.target.value);
+ if(!Number.isInteger(v)||v<0||v>1000){$("tlNe").textContent="0 dan 1000 gacha butun son kiriting";return}
+ $("tlNe").textContent="";st.n=v;st.sel=0;render(false)});
+$("tlR").addEventListener("input",e=>{st.n=+e.target.value;st.sel=0;$("tlNe").textContent="";render()});
+$("tlC").addEventListener("input",e=>{const c=parseCoins(e.target.value);
+ if(!c){$("tlCe").textContent="Musbat butun sonlarni vergul bilan yozing, masalan: 1, 2, 5";return}
+ $("tlCe").textContent="";st.coins=c;st.sel=0;render()});
+$("tlP").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ $("tlC").value=b.dataset.c.split(",").join(", ");st.coins=parseCoins(b.dataset.c);st.sel=0;$("tlCe").textContent="";render()});
+$("tlQ").addEventListener("input",()=>renderList());
+
+/* O‘sish grafigi */
+function drawGrowth(){const coins=st.coins,n=st.n,M=Math.max(n,20);
+ const subs=coins.map((_,i)=>coins.slice(0,i+1)).slice(-3),series=subs.map(s=>dpStages(s,M).pop().arr);
+ const W=760,H=280,L=60,R=16,T=16,B=34,cw=W-L-R,ch=H-T-B,last=series[series.length-1];
+ const ymax=Math.max(1,...last),step=niceStep(ymax),top=Math.ceil(ymax/step)*step;
+ const x=s=>L+s/M*cw,y=v=>T+ch-v/top*ch;let g="";
+ for(let v=0;v<=top+1e-9;v+=step)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(Math.round(v))}</text>`;
+ const sx=M>400?100:M>150?50:M>60?20:M>25?10:5;
+ for(let s=0;s<=M;s+=sx)g+=`<text x="${x(s)}" y="${H-B+16}" text-anchor="middle">${s}</text>`;
+ const cls=["l1","l2","l3"].slice(-series.length),cc=["pri","ok","acc"].slice(-series.length);
+ series.forEach((arr,i)=>{const d=arr.map((v,s)=>`${s?"L":"M"}${x(s).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  if(i===series.length-1)g+=`<path class="area" d="${d}L${x(M)},${y(0)}L${x(0)},${y(0)}Z"/>`;g+=`<path class="${cls[i]}" d="${d}"/>`});
+ const v=last[n],anc=x(n)>W-130?"end":"start";
+ g+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/><circle class="pt" cx="${x(n)}" cy="${y(v)}" r="5"/>`;
+ g+=`<text class="ptl" x="${x(n)+(anc==="end"?-10:10)}" y="${Math.max(T+12,y(v)-8)}" text-anchor="${anc}">N=${n}: ${fmt(v)}</text>`;
+ $("tlG").innerHTML=g;
+ $("tlL").innerHTML=subs.map((s,i)=>`<span style="--c:var(--${cc[i]})">{${s.join(", ")}}</span>`).join("");
+ $("tlGt").textContent=`Usullar soni summaga qarab o‘sishi · N = 0…${M}`;
+ $("tlG").onmousemove=e=>{const r=$("tlG").getBoundingClientRect(),wr=$("tlGw").getBoundingClientRect(),tip=$("tlGtip");
+  const s=Math.round(((e.clientX-r.left)/r.width*W-L)/cw*M);if(s<0||s>M){tip.style.opacity=0;return}
+  tip.style.left=(e.clientX-wr.left+$("tlGw").scrollLeft)+"px";tip.style.top=(e.clientY-wr.top)+"px";
+  tip.textContent=`N=${s}: `+subs.map((ss,i)=>`{${ss.join(",")}}→${fmt(series[i][s])}`).join("  ");tip.style.opacity=1};
+ $("tlG").onmouseleave=()=>$("tlGtip").style.opacity=0}
+
+/* Eng katta tanga soni bo‘yicha guruhlash (yopiq formula) */
+function drawBig(){const coins=st.coins,n=st.n,big=coins[coins.length-1],rest=coins.slice(0,-1),kmax=Math.floor(n/big);
+ const rd=rest.length?dpStages(rest,n).pop().arr:new Array(n+1).fill(0).map((_,i)=>i===0?1:0);
+ const vals=[];for(let k=0;k<=kmax;k++)vals.push(rd[n-k*big]);
+ const W=560,H=260,L=48,R=10,T=14,B=34,cw=W-L-R,ch=H-T-B,ymax=Math.max(1,...vals),step=niceStep(ymax),top=Math.ceil(ymax/step)*step,bw=cw/vals.length;
+ const y=v=>T+ch-v/top*ch;let g="";
+ for(let v=0;v<=top+1e-9;v+=step)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+ const every=Math.ceil(vals.length/22);
+ vals.forEach((v,k)=>{const pad=Math.min(3,bw*.15);
+  g+=`<rect class="bar" data-k="${k}" x="${L+k*bw+pad}" y="${y(v)}" width="${Math.max(1,bw-2*pad)}" height="${y(0)-y(v)}" rx="1.5"/>`;
+  if(k%every===0)g+=`<text x="${L+(k+.5)*bw}" y="${H-B+15}" text-anchor="middle">${k}</text>`});
+ g+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/><text x="${L+cw/2}" y="${H-3}" text-anchor="middle">${big} so‘mlik tangalar soni (k)</text>`;
+ $("tlB").innerHTML=g;const total=vals.reduce((a,b)=>a+b,0);
+ $("tlBt").textContent=`3-usul: yopiq formula — ${big} so‘mliklar soni bo‘yicha`;
+ $("tlBn").innerHTML=coins.join()==="1,2,5"
+  ?`k ta beshlik olinsa, qolgan <b>${n} − 5k</b> so‘m 1 va 2 so‘mliklar bilan <b>⌊(${n} − 5k)/2⌋ + 1</b> xil to‘ldiriladi (ikkiliklar soni 0 dan ⌊r/2⌋ gacha, qolgani birliklar). Jami: Σ<sub>k=0..${kmax}</sub> = ${vals.length>40?vals.slice(0,20).join(" + ")+" + … + "+vals.slice(-3).join(" + "):vals.join(" + ")} = <b>${fmt(total)}</b>.`
+  :`Eng katta tanga (${big}) soni k bo‘yicha guruhlanadi; qolgan qism {${rest.join(", ")||"—"}} bilan yig‘iladi. Ustunlar yig‘indisi: <b>${fmt(total)}</b>.`;
+ $("tlB").onmousemove=e=>{const k=e.target.dataset&&e.target.dataset.k,tip=$("tlBtip");if(k===undefined){tip.style.opacity=0;return}
+  const wr=$("tlBw").getBoundingClientRect();tip.style.left=(e.clientX-wr.left+$("tlBw").scrollLeft)+"px";tip.style.top=(e.clientY-wr.top)+"px";
+  tip.textContent=`k=${k}: qoldiq ${n-k*big} → ${fmt(vals[k])} usul`;tip.style.opacity=1};
+ $("tlB").onmouseleave=()=>$("tlBtip").style.opacity=0}
+
+/* Asosiy */
+let cache=null;
+function render(sync){if(sync===undefined)sync=true;const{n,coins}=st;
+ if(sync)$("tlN").value=n;$("tlR").value=Math.min(n,300);
+ $("tlP").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===coins.join(",")));
+ const stages=dpStages(coins,n),ways=stages[stages.length-1].arr[n],gf=gfCoef(coins,n);
+ let closed=null;if(coins.join()==="1,2,5"){closed=0;for(let k=0;k<=Math.floor(n/5);k++)closed+=Math.floor((n-5*k)/2)+1}
+ $("tlW").textContent=fmt(ways);$("tlWl").textContent=`${n} so‘mni yig‘ish usullari`;
+ const ok=gf===ways&&(closed===null||closed===ways);
+ $("tlV").innerHTML=`<span class="${gf===ways?"":"bad"}">DP = ${fmt(ways)}</span><span class="${gf===ways?"":"bad"}">[x${sup(n)}] G(x) = ${fmt(gf)}</span>`+
+  (closed!==null?`<span class="${closed===ways?"":"bad"}">Yopiq formula = ${fmt(closed)}</span>`:"")+`<span class="${ok?"":"bad"}">${ok?"Barcha usullar mos ✓":"Nomuvofiqlik!"}</span>`;
+ $("tlS").innerHTML=coins.map(c=>`<li>${coin(c,"mini")}<span>${c} so‘mlik:</span> <i>(1 + x${sup(c)} + x${sup(2*c)} + x${sup(3*c)} + …) = 1 / (1 − x${c===1?"":sup(c)})</i></li>`).join("");
+ $("tlF").innerHTML=`G(x) = <span class="frac"><span>1</span><span>${coins.map(c=>`(1 − x${c===1?"":sup(c)})`).join("")}</span></span>`;
+ const first=stages[stages.length-1].arr.slice(0,11);
+ $("tlFn").innerHTML=`Yoyilma: G(x) = ${first.map((a,i)=>`${a}${i?"x"+(i>1?sup(i):""):""}`).join(" + ")} + …<br>Har bir qavsdan bitta had tanlanadi: x<sup>c·k</sup> — «c so‘mlikdan k dona». Daraja ko‘rsatkichlari yig‘indisi ${n} bo‘lgan barcha tanlovlar soni x<sup>${n}</sup> ning koeffitsiyenti, ya’ni <b>${fmt(gf)}</b>.`;
+ let rows=`<tr><th>Bosqich</th><th>Tangalar to‘plami</th><th style="text-align:right">dp[${n}]</th></tr>`;
+ stages.forEach((s,i)=>{const last=i===stages.length-1;rows+=`<tr><td>${i+1}</td><td><code>{${coins.slice(0,i+1).join(", ")}}</code></td><td style="text-align:right${last?";font-weight:700;color:var(--ok)":""}">${fmt(s.arr[n])}</td></tr>`});
+ $("tlD").innerHTML=rows;
+ drawGrowth();drawBig();
+ cache=enumerate(coins,n,LIMIT);const{rows:list,desc,trunc}=cache;
+ if(list.length){const cnt=list.map(r=>r.reduce((a,b)=>a+b,0));let mn=Infinity,mx=-Infinity,sum=0;cnt.forEach(c=>{mn=Math.min(mn,c);mx=Math.max(mx,c);sum+=c});
+  $("tlMin").textContent=trunc?"—":mn;$("tlMax").textContent=trunc?"—":mx;$("tlAvg").textContent=trunc?"—":(sum/cnt.length).toFixed(1);
+  const by={};cnt.forEach(c=>by[c]=(by[c]||0)+1);const mode=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  $("tlT").innerHTML=`<dt>Masala</dt><dd>{${coins.join(", ")}} → ${n}</dd><dt>Javob</dt><dd>${fmt(ways)} xil usul</dd>
+   <dt>Faqat ${desc[0]} so‘mlik</dt><dd>${n%desc[0]===0?`${n/desc[0]} ta tanga ✓`:"mumkin emas"}</dd>
+   <dt>Faqat ${coins[0]} so‘mlik</dt><dd>${n%coins[0]===0?`${n/coins[0]} ta tanga`:"mumkin emas"}</dd>
+   <dt>Tanga soni oralig‘i</dt><dd>${trunc?"ro‘yxat qisqartirilgan":`${mn} … ${mx}`}</dd>
+   <dt>Eng ko‘p uchraydigan</dt><dd>${trunc?"—":`${mode[0]} ta tanga (${mode[1]} usulda)`}</dd>
+   <dt>Taxminiy baho</dt><dd>${coins.join()==="1,2,5"?`N²/20 ≈ ${fmt(Math.round(n*n/20))} (aniq: ${fmt(ways)})`:"—"}</dd>
+   <dt>DP amallari soni</dt><dd>≈ ${fmt(coins.reduce((a,c)=>a+Math.max(0,n-c+1),0))}</dd>`}
+ else{$("tlMin").textContent=$("tlMax").textContent=$("tlAvg").textContent="—";$("tlT").innerHTML=`<dt>Natija</dt><dd>${n} so‘mni bu tangalar bilan yig‘ib bo‘lmaydi</dd>`}
+ renderList()}
+
+function renderList(){const{rows:list,desc,trunc}=cache,n=st.n,f=$("tlQ").value.trim(),target=f===""?null:Number(f);
+ let h=`<thead><tr><th>#</th><th style="text-align:left">Formula</th>${desc.map(c=>`<th>${c} so‘m</th>`).join("")}<th>Tangalar</th><th style="text-align:left">Tarkib (summa bo‘yicha)</th></tr></thead><tbody>`,shown=0;
+ list.forEach((r,i)=>{const cnt=r.reduce((a,b)=>a+b,0);if(target!==null&&cnt!==target)return;shown++;
+  const fo=desc.map((c,j)=>r[j]?`${c}×${r[j]}`:null).filter(Boolean).join(" + ")||"0";
+  const stack=desc.map((c,j)=>r[j]?`<i style="width:${c*r[j]/Math.max(1,n)*100}%;background:${col(c)}"></i>`:"").join("");
+  h+=`<tr data-i="${i}" class="${i===st.sel?"sel":""}"><td>${i+1}</td><td class="f2">${fo}</td>${r.map(v=>`<td>${v}</td>`).join("")}<td>${cnt}</td><td style="text-align:left"><span class="stack">${stack}</span></td></tr>`});
+ $("tlX").innerHTML=h+"</tbody>";
+ $("tlLt").textContent=`Barcha kombinatsiyalar · ${fmt(list.length)}${trunc?"+ (birinchi "+fmt(LIMIT)+" tasi)":" ta"}`;
+ $("tlQc").textContent=target!==null?`${shown} ta qator ${target} ta tangadan iborat`:`${fmt(list.length)} ta qator`;
+ purse()}
+$("tlX").addEventListener("click",e=>{const tr=e.target.closest("tr[data-i]");if(!tr)return;st.sel=+tr.dataset.i;
+ $("tlX").querySelectorAll("tr.sel").forEach(t=>t.classList.remove("sel"));tr.classList.add("sel");purse()});
+function purse(){const{rows:list,desc}=cache,r=list[st.sel];
+ if(!r){$("tlPu").innerHTML="";$("tlSf").textContent="kombinatsiya yo‘q";return}
+ const total=r.reduce((a,b)=>a+b,0);
+ $("tlSf").textContent=`#${st.sel+1}: `+desc.map((c,j)=>r[j]?`${c}×${r[j]}`:null).filter(Boolean).join(" + ")+` = ${st.n} (${total} ta tanga)`;
+ let h="",k=0;desc.forEach((c,j)=>{for(let t=0;t<r[j]&&k<150;t++,k++)h+=coin(c,"mini")});
+ if(total>150)h+=`<span class="sm">… yana ${total-150} ta</span>`;$("tlPu").innerHTML=h}
+
+render();
+})();
 
 /* 4. Fibonachchi */
 function w4(){const n=+$("fn").value;$("fnv").textContent=n;let a=0n,b=1n;for(let i=1;i<n;i++){[a,b]=[b,a+b]}const phi=(1+Math.sqrt(5))/2,psi=(1-Math.sqrt(5))/2,bn=BigInt(Math.round((Math.pow(phi,n)-Math.pow(psi,n))/Math.sqrt(5))),ok=bn===b;$("fm1").innerHTML="F"+n+" aniq (butun son): <b>"+grp(b.toString())+"</b><br>Binet (float): "+grp(bn.toString())+"<br>"+(ok?"✓ mos keladi":"✗ float aniqligi yetmadi, farq: "+grp((bn-b).toString()))}

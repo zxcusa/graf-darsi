@@ -1,30 +1,23 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>14-dars: Deykstra algoritmi</title>
+<link rel="stylesheet" href="style.css?v=4">
 <style>
-:root{--bg:#f6f7fb;--fg:#1f2430;--card:#fff;--ln:#d8dce8;--ac:#3b4cca;--ok:#16a34a;--wr:#dc2626}
-@media(prefers-color-scheme:dark){:root{--bg:#14161d;--fg:#e6e8ef;--card:#1d2029;--ln:#333847;--ac:#8ea0ff;--ok:#4ade80;--wr:#f87171}}
-*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
-h1{font-size:1.6rem;color:var(--ac)}h2{margin-top:2rem;padding-bottom:4px;border-bottom:2px solid var(--ac)}
-nav.c3nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap}nav.c3nav a{margin-right:10px}
-a{color:var(--ac)}.box,.w,.sum,details{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
-.box{border-left:5px solid var(--ac)}.box.ok{border-left-color:var(--ok)}.box.warn{border-left-color:var(--wr)}
-.w{border-top:4px solid var(--ac)}.sum{border-style:dashed;font-weight:600}.f{margin:8px 0;padding:8px;text-align:center;font:600 1.05rem monospace;background:var(--bg);border-radius:6px;overflow-x:auto}
-summary{cursor:pointer;font-weight:600}dt{font-weight:700;margin-top:6px}dd{margin:0 0 4px 16px}
-pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
-button,select{padding:6px 12px;border:1px solid var(--ac);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}button:hover{background:var(--ac);color:#fff}
-.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid #888;border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+:root{--ln:var(--line);--ac:var(--pri);--wr:var(--acc)}
+.w{text-align:left}.sum{font-weight:600}
+.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid var(--line);border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .c3row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid #8884;padding:4px 6px;text-align:left}
-.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card)}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
-.cell{width:34px;height:34px;display:inline-block;border:1px solid #8886;margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
+.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid var(--line);padding:4px 6px;text-align:left}
+.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card);border-radius:8px}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
+.cell{width:34px;height:34px;display:inline-block;border:1px solid var(--line);margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
 pre.c3log{max-height:130px;overflow:auto;font-size:12px;white-space:pre-wrap}
-details details{overflow-x:auto}</style></head><body>
-<h1>14-dars: Eng qisqa yo‘llar. Deykstra algoritmi</h1>
-<nav class="c3nav"><a href="index.html">Bosh sahifa</a><a href="#s1">Kirish</a><a href="#s2">Eng qisqa yo‘l</a><a href="#s3">Bulut</a><a href="#s4">Deykstra</a><a href="#s5">Qo‘llanishlar</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
-<p class="c3pdf">📄 <a href="maruza-14.pdf">Ma’ruza (PDF)</a> &nbsp;·&nbsp; <a href="amaliyot-14.pdf">Amaliyot (PDF)</a></p>
+details details{overflow-x:auto}
+</style></head><body>
+<header><h1>14-dars: Eng qisqa yo‘llar. Deykstra algoritmi</h1><p>Vaznli graflar, bulut tushunchasi, Deykstra algoritmi · <a href="index.html">Bosh sahifa</a></p></header>
+<nav class="c3nav"><a href="#s1">Kirish</a><a href="#s2">Eng qisqa yo‘l</a><a href="#s3">Bulut</a><a href="#s4">Deykstra</a><a href="#s5">Qo‘llanishlar</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
+<main>
 
-<div class="box ok"><b>Ma’ruza PDF — o‘zgartirilmagan asl fayl.</b> <a href="maruza-14.pdf">Ochish / yuklab olish</a><br><object data="maruza-14.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div>
+<div class="box ok"><b>Ma’ruza PDF — o‘zgartirilmagan asl fayl.</b> <a href="pdf/14-maruza.pdf">Ochish / yuklab olish</a><br><object data="pdf/14-maruza.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div>
 <h2 id="s1">1. Kirish: eng ko‘p ishlatiladigan graf algoritmi</h2>
 <div class="box">Yandex/Google Maps (chorrahalar — uchlar, ko‘chalar — qirralar, vazn — vaqt yoki masofa), OSPF protokolida har bir router marshrutlar jadvalini Deykstra bilan hisoblaydi, aviachiptalar, logistika, o‘yinlarda A* (Deykstraning kengaytmasi).</div>
 <div class="box ok"><b>BFS dan farq:</b> BFS faqat barcha qirralar vazni 1 bo‘lganda to‘g‘ri. Real hayotda yo‘l uzunligi, vaqti, narxi turlicha — bizga vaznli graflar uchun algoritm kerak.</div>
@@ -84,13 +77,14 @@ def dijkstra(graph, s):
 <table class="c3tbl"><tr><th></th><th>DFS</th><th>BFS</th><th>Deykstra</th></tr><tr><td>Tuzilma</td><td>Stek</td><td>Navbat</td><td>Ustuvor navbat</td></tr><tr><td>Graf</td><td>ixtiyoriy</td><td>vaznsiz</td><td>w ≥ 0</td></tr><tr><td>Masofa</td><td>yo‘q</td><td>qirralar soni</td><td>vaznlar yig‘indisi</td></tr><tr><td>Vaqt</td><td>O(n+m)</td><td>O(n+m)</td><td>O((n+m) log n)</td></tr></table>
 <div class="sum">Xulosa: DFS — stek, BFS — navbat, 0–1 BFS — dek, Deykstra — ustuvor navbat: bitta sxema oilasi.</div>
 
-<h2 id="s6">6. Amaliyot: 30 ta masala yechimlari</h2><p>Avval o‘zingiz yeching, so‘ng bo‘limni oching.</p><div class="box ok"><b>Amaliyot PDF — o‘zgartirilmagan asl fayl.</b> <a href="amaliyot-14.pdf">Ochish / yuklab olish</a><br><object data="amaliyot-14.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div><div id="prac"></div><div class="box warn"><b>Tekshiruv:</b> ma’ruzadagi Deykstra jadvali (d: s0, b2, a3, c8, d10, t12) kod bilan qayta hisoblandi — mos keldi. Boshqa javoblar PDF dagi jadval bo‘yicha berildi.</div>
+<h2 id="s6">6. Amaliyot: 30 ta masala yechimlari</h2><p>Avval o‘zingiz yeching, so‘ng bo‘limni oching.</p><div class="box ok"><b>Amaliyot PDF — o‘zgartirilmagan asl fayl.</b> <a href="pdf/14-amaliyot.pdf">Ochish / yuklab olish</a><br><object data="pdf/14-amaliyot.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div><div id="prac"></div><div class="box warn"><b>Tekshiruv:</b> ma’ruzadagi Deykstra jadvali (d: s0, b2, a3, c8, d10, t12) kod bilan qayta hisoblandi — mos keldi. Boshqa javoblar PDF dagi jadval bo‘yicha berildi.</div>
 
 <h2 id="s7">7. Nazorat savollari</h2>
 <details><summary>10 ta savol</summary><ol><li>Yo‘l uzunligi va δ(s,v) ta’riflari.</li><li>Nega BFS vaznli graflarda yaramaydi?</li><li>Manfiy sikl bo‘lsa eng qisqa yo‘l nega mavjud emas?</li><li>Relaksatsiya amali.</li><li>Eng qisqa yo‘llar daraxti qanday hosil bo‘ladi?</li><li>«Bulut» va uning invarianti.</li><li>Bulut lemmasini isbotlang; w ≥ 0 qayerda ishlatiladi?</li><li>Murakkablik ma’lumotlar tuzilmasiga qanday bog‘liq?</li><li>Deykstra va BFS qanday bog‘langan?</li><li>Eng ishonchli yo‘l masalasi Deykstraga qanday keltiriladi?</li></ol></details>
 <div class="sum">Xulosa: Deykstra manfiy bo‘lmagan vaznlarda eng qisqa yo‘llarni ochko‘z bulut usuli bilan topadi. Keyingi mavzu: Bellman–Ford va Floyd–Uorshell.</div>
 
-<p><a href="dars-13.html">← Oldingi dars</a> &nbsp; <a href="dars-15.html">Keyingi dars →</a></p>
+<div class="pn"><a href="dars-13.html">← Oldingi dars</a><a href="dars-15.html">Keyingi dars →</a></div>
+</main>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',COL={g:'#888',r:'#dc2626',b:'#2563eb',k:'#16a34a'};
 function mk(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;par.appendChild(e);return e}
@@ -138,4 +132,6 @@ $('cn').oninput=$('cm').onchange=cx;cx();
 const T=[['Yo‘llar uzunligini solishtirish','15, 12, 9; δ(A,E)=9 (A–B–C–D–E)'],['Eng kam bekat yoki eng kam vaqt?','BFS: s t (12); eng tez: s a b t (9)'],['Relaksatsiyalar ketma-ketligi','d: a=3, b=2, c=6'],['Optimal qism-tuzilma','a, b, d, e — to‘g‘ri; c — noto‘g‘ri'],['Bu masofalar to‘g‘rimi?','Faqat (i)'],['Manfiy sikl','2; 2−k; −∞; −3 bo‘lsa: 3'],['Tarang qirralar va daraxt','δ: 2, 4, 7, 8; 4 ta daraxt'],['Eng qisqa yo‘llar soni','σ(t)=3; c hammasida'],['Vaznlarni o‘zgartirish','s a b t; w+2: s t; 2w: o‘zgarmaydi'],['Vaznli grafni BFS ga keltirish','28 uch, 30 qirra'],['Deykstra jadvali (yo‘naltirilmagan)','2:7, 3:9, 6:11, 4:20, 5:20'],['Orientirlangan grafda Deykstra','s, y, z, t, x; t:8, x:9, y:5, z:7'],['Bulut qanday o‘sadi?','Chegara: 3(9), 6(14), 4(22); keyin 4(20), 5(20)'],['O‘rtadan davom ettirish','b; yakuniy b:3, c:6, d:7, e:9'],['π dan yo‘lni tiklash','s–a–b–c–d–e, 9'],['Teng qiymatlar: < yoki ≤?','Masofalar bir xil, daraxtlar har xil'],['Manfiy qirra bilan Deykstra','Deykstra: 3, 5, 5, 6; haqiqiy: 2, 5, 4, 5'],['Bulutga kirish tartibi','1) va 2)'],['Qaysi realizatsiya tezroq?','2,8 soat / 1,2 s; zich: 1 s / 6,7 s'],['heapq ichida nima bo‘ladi?','8 yozuv, 2 eskirgan, max 4'],['Uydan universitetga','U–B–D–C–T, 11; yopilsa 12'],['Tez yoki arzon?','Tez: s b t; arzon: s a t; λ=1: s b t; λ=2: s a t'],['OSPF: marshrutlar jadvali','B:2(B), C:3(C), D:6(B), E:6(C), F:8(C)'],['Eng arzon aviachipta','TAS–IST–LHR, $480'],['Ikki yong‘in stansiyasi','4-mahalla, 8 daqiqa'],['Eng ishonchli kanal','s a b t, ≈ 0,77'],['Do‘kon orqali','20; 28; +8 daqiqa'],['Tog‘li hudud','12'],['Eng keng kanal','s a b c t, 7 Mbit/s'],['Bitta bepul kupon','15; kupon bilan 2']];
 prac(T,[[1,10,'I bo‘lim: yo‘l va xossalar'],[11,20,'II bo‘lim: Deykstra ni qo‘lda bajarish'],[21,30,'III bo‘lim: qo‘llanishlar']]);
 
-</script></body></html>
+</script>
+<script src="menu.js?v=4"></script>
+</body></html>

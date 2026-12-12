@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>8-dars: Graflar nazariyasiga kirish</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><h1>8-dars: Graflar nazariyasiga kirish</h1><p>Kyonigsberg ko‘priklari, tugun darajasi, graf turlari, saqlash tuzilmalari, DFS va BFS · <a href="index.html">Bosh sahifa</a></p></header>
@@ -74,3 +74,322 @@
 
 <section id="s5">
 <h2>5. Kompyuter grafni qanday saqlaydi?</h2>
+<p>Chizmani kompyuter xotirasiga (RAM) joylash uchun uch xil ma’lumotlar tuzilmasi ishlatiladi:</p>
+<ol>
+<li><b>Qo‘shnilik matritsasi (Adjacency Matrix)</b> — V × V o‘lchamli jadval: i va j orasida qirra bo‘lsa A[i][j] = 1 (vaznli grafda w — og‘irlik), aks holda 0.</li>
+<li><b>Qo‘shnilik ro‘yxati (Adjacency List)</b> — har bir tugun uchun faqat unga bevosita ulangan qo‘shnilar ro‘yxati (Python’da <code>dict</code> yoki <code>list</code>).</li>
+<li><b>Qirralar ro‘yxati (Edge List)</b> — barcha qirralar (u, v, w) kortejlari ro‘yxati (Kruskal va Bellman–Ford algoritmlarida qulay).</li>
+</ol>
+<div class="scroll"><table><tr><th>Mezon</th><th>Matritsa</th><th>Qo‘shnilik ro‘yxati</th><th>Qirralar ro‘yxati</th></tr>
+<tr><td>Xotira</td><td>O(V²) — zich graf uchun</td><td>O(V + E) — siyrak graf uchun</td><td>O(E)</td></tr>
+<tr><td>(u, v) qirra bormi?</td><td>O(1) — eng tez</td><td>O(deg(u))</td><td>O(E)</td></tr>
+<tr><td>u ning barcha qo‘shnilari</td><td>O(V)</td><td>O(deg(u)) — optimal</td><td>O(E)</td></tr></table></div>
+<h3>▶ Animatsiya: bitta graf — uch xil yozuv</h3>
+<p>Ikki tugunni ketma-ket bosing: qirra qo‘shiladi (yana bossangiz, o‘chadi). Tanlangan tuzilma va xotira hajmi darhol yangilanadi.</p>
+<div class="w"><div id="sw"></div>
+<div id="sb"><button class="k on" data-r="M">Matritsa</button><button class="k" data-r="L">Qo‘shnilik ro‘yxati</button><button class="k" data-r="E">Qirralar ro‘yxati</button></div>
+<div id="sv" class="scroll"></div><div class="m" id="ms"></div></div>
+<div class="box ok"><b class="t">2-misol: onlayn do‘kon sahifalari</b>4 ta sahifa: 1 (Bosh sahifa), 2 (Katalog), 3 (Savat), 4 (To‘lov). Havolalar: 1→2, 1→3, 2→3, 3→2 (orqaga qaytish) va 3→4. Qo‘shnilik ro‘yxati: 1: [2, 3], 2: [3], 3: [2, 4], 4: []. Matritsaning 4-qatori butunlay 0 — To‘lov sahifasidan chiquvchi havola yo‘q (<b>sink</b> tugun). Bu graf yuqoridagi digraf animatsiyasida ko‘rsatilgan.</div>
+<div class="sum"><b>Xulosa:</b> zich graf uchun matritsa qulay; siyrak graflar (ijtimoiy tarmoqlar, yo‘llar xaritasi) uchun qo‘shnilik ro‘yxati O(V + E) xotirani keskin tejaydi.</div>
+<details><summary>Savol: 1000 tugunli grafning qo‘shnilik matritsasida nechta katak bor?</summary><p>1000 × 1000 = 1 000 000 ta.</p></details>
+<details><summary>Savol: Facebook grafini (≈3 mlrd foydalanuvchi) nega matritsada saqlab bo‘lmaydi?</summary><p>Matritsa ≈ 9·10¹⁸ katak talab qiladi (O(V²)), holbuki har bir odamning o‘rtacha ~500 do‘sti bor. Ro‘yxat faqat mavjud qirralarni saqlaydi: O(V + E).</p></details>
+</section>
+
+<section id="s6">
+<h2>6. Graf bo‘ylab qidiruv: marshrutlar, DFS va BFS</h2>
+<h3>3-misol: logistika va eng qisqa marshrut</h3>
+<p>Kuryer A (ombor) punktidan E (mijoz) punktiga yuk yetkazishi kerak. Yo‘llar va masofalar (km): (A,B) = 4, (A,C) = 2, (C,B) = 1, (B,D) = 5, (C,D) = 8, (C,E) = 10, (D,E) = 2.</p>
+<p>Quyidagi barcha marshrutlar DFS (orqaga qaytish bilan chuqurlikka qidirish) orqali topilgan. Marshrutni bosing: u grafda ko‘rsatiladi.</p>
+<div class="w"><div id="pw"></div><div id="pl"></div><div class="m" id="mpw">Marshrutni tanlang</div></div>
+<div class="box warn"><b class="t">Xulosa</b>A → C → B → D → E = 2 + 1 + 5 + 2 = <b>10 km</b> — eng qisqa marshrut, garchi u eng ko‘p tugundan o‘tsa ham. Kam tugun bosib o‘tish har doim ham eng qisqa masofani bermaydi!</div>
+<h3>Python dasturi: barcha marshrutlar va eng qisqasi</h3>
+<pre><code># 3-misoldagi graf: qo‘shnilik ro‘yxati (vaznli)
+graph = {
+    'A': [('B', 4), ('C', 2)],
+    'B': [('D', 5)],
+    'C': [('B', 1), ('D', 8), ('E', 10)],
+    'D': [('E', 2)],
+    'E': []
+}
+
+def find_all_paths(graph, start, end, path=[], weight=0):
+    path = path + [start]
+    if start == end:
+        return [(path, weight)]
+    paths = []
+    for neighbor, w in graph[start]:
+        if neighbor not in path:          # siklga tushib qolmaslik uchun
+            paths.extend(find_all_paths(graph, neighbor, end, path, weight + w))
+    return paths
+
+all_routes = find_all_paths(graph, 'A', 'E')
+for route, dist in all_routes:
+    print(f"Marshrut: {' -&gt; '.join(route)} | Masofa: {dist} km")
+
+best = min(all_routes, key=lambda x: x[1])
+print(f"\nENG OPTIMAL MARSHRUT: {' -&gt; '.join(best[0])} ({best[1]} km)")</code></pre>
+
+<h3>DFS va BFS</h3>
+<div class="scroll"><table><tr><th></th><th>DFS — chuqurlikka qidirish</th><th>BFS — kenglikka qidirish</th></tr>
+<tr><td>Tuzilma</td><td>Stek (LIFO) yoki rekursiya</td><td>Navbat (FIFO)</td></tr>
+<tr><td>Yurish tartibi</td><td>bitta shoxni oxirigacha, so‘ng orqaga qaytish (backtracking)</td><td>qatlam-baqatlam: 1, 2, 3, … qadam uzoqlikdagi tugunlar</td></tr>
+<tr><td>Eng qisqa yo‘l (vaznsiz graf)</td><td>kafolatlanmaydi</td><td>kafolatlanadi</td></tr>
+<tr><td>visited ro‘yxati</td><td>majburiy (aks holda siklda cheksiz aylanadi)</td><td>majburiy</td></tr>
+<tr><td>Murakkablik (qo‘shnilik ro‘yxatida)</td><td>O(V + E)</td><td>O(V + E)</td></tr></table></div>
+<h3>▶ Animatsiya: tarmoqda virus tarqalishi</h3>
+<p>Xaker LAN tarmog‘idagi PC1 ga virus kiritdi. Ulanishlar: PC1–PC2, PC1–PC3, PC2–PC4, PC3–PC4, PC3–PC5, PC5–PC6. Har bir ulanishdan o‘tish 1 soniya oladi. Rejimni tanlab, algoritmni qadamma-qadam bajaring.</p>
+<div class="w"><div><button class="k on" id="bB">BFS (navbat)</button><button class="k" id="bD">DFS (stek)</button></div>
+<div id="vw"></div><div id="vq" class="sm"></div><div class="m" id="mv"></div>
+<button id="vs">Qadam ▶</button><button id="va">Avto ⏵</button><button class="k" id="vr">↺ Qaytadan</button></div>
+<div class="sum"><b>Xulosa:</b> DFS stek bilan bitta shoxni oxirigacha tekshiradi; BFS navbat bilan qatlam-baqatlam yuradi va vaznsiz grafda eng qisqa yo‘lni kafolatlaydi. Vaznli graflar uchun Deykstra algoritmi kerak (14-dars).</div>
+<details><summary>Savol: PC4 va PC5 nechanchi soniyada zararlanadi? PC6-chi?</summary><p>PC4 va PC5 — 2-soniyada (2-sath). PC6 — 3-soniyada: PC1 → PC3 → PC5 → PC6.</p></details>
+<details><summary>Savol: tarozisiz grafda eng qisqa yo‘lni DFS bilan izlash mumkinmi?</summary><p>Tavsiya etilmaydi: DFS topgan birinchi marshrutni qaytaradi, u uzoq aylanma yo‘l bo‘lishi mumkin. Eng qisqa yo‘l kafolati faqat BFS da bor.</p></details>
+</section>
+
+<section id="s7">
+<h2>7. Amaliyot: 30 ta topshiriq (6 level)</h2>
+<p>Topshiriqlar osondan qiyinga qarab boradi. Avval daftaringizda yeching, so‘ng javobni oching.</p>
+
+<h3>Level 1: graf asoslari va terminologiya</h3>
+<details><summary>1. G = (V, E) dagi V va E ga kompyuter tarmog‘idan misol keltiring.</summary><p>V — kompyuterlar va serverlar, E — ularni bog‘lovchi tarmoq kabellari yoki Wi‑Fi aloqasi.</p></details>
+<details><summary>2. Qo‘shnilik matritsasida A[i][j] = 1 va A[i][j] = 0 nimani anglatadi?</summary><p>1 — i tugundan j tugunga qirra bor; 0 — qirra yo‘q.</p></details>
+<details><summary>3. K₅ da nechta qirra bor?</summary><p>C(5,2) = 5·4/2 = 10 ta.</p></details>
+<details><summary>4. Daraxtda sikl bo‘lishi mumkinmi?</summary><p>Yo‘q. Daraxt ta’rifi bo‘yicha siklsiz bog‘lamli graf; sikl qo‘shilsa, u daraxt bo‘lmay qoladi.</p></details>
+<details><summary>5. Xarita dasturida ikki shahar orasidagi masofani qaysi graf bilan ifodalaysiz?</summary><p>Vaznli (tarozili) graf: yo‘l borligi bilan birga uning qiymati (km yoki daqiqa) ham muhim.</p></details>
+
+<h3>Level 2: matritsa va ro‘yxat (mikroservislar)</h3>
+<p class="sm">Dasturda 5 ta modul bor: A (Login), B (Dashboard), C (Database), D (Payment), E (Report). Bog‘liqliklar: C → A, C → B, B → D, C → E, B → E.</p>
+<details><summary>6. Bog‘liqliklarni qo‘shnilik ro‘yxati shaklida yozing.</summary><p>C: [A, B, E], B: [D, E], A: [], D: [], E: [].</p></details>
+<details><summary>7. Matritsada qaysi modul ustunida birorta ham 1 yo‘q?</summary><p>C ustunida: C ga hech qaysi moduldan yoy kirmaydi, deg⁻(C) = 0.</p></details>
+<details><summary>8. Dastur qaysi moduldan ishga tushishi shart?</summary><p>C (Database) dan: u hech qaysi modulga bog‘liq emas. Bu topologik saralash g‘oyasining asosi.</p></details>
+<details><summary>9. 4 × 4 matritsaning diagonaldan tashqari barcha elementlari 1. Bu qanday graf?</summary><p>To‘liq graf K₄.</p></details>
+<details><summary>10. Nega ijtimoiy tarmoq grafini matritsada saqlash RAM ni «o‘ldiradi»?</summary><p>3 mlrd × 3 mlrd ≈ 9·10¹⁸ katak (O(V²)), holbuki graf siyrak (o‘rtacha ~500 do‘st). Ro‘yxat faqat mavjud qirralarni saqlaydi: O(V + E).</p></details>
+
+<h3>Level 3: chuqurlikka qidirish (DFS)</h3>
+<details><summary>11. DFS qaysi tuzilmaga tayanadi: navbatmi yoki stekmi?</summary><p>Stek (yoki rekursiya — chaqiruvlar steki): LIFO qoidasi bilan bitta shoxni oxirigacha tekshiradi.</p></details>
+<details><summary>12. DFS da visited ro‘yxati nega majburiy?</summary><p>Grafda sikllar bo‘lishi mumkin; tashrif buyurilgan tugunlar belgilanmasa, algoritm cheksiz siklga tushadi.</p></details>
+<details><summary>13. DFS «boshi berk» joyga kirib qolsa, nima bo‘ladi?</summary><p>To‘xtamaydi: backtracking orqali bir qadam orqaga qaytadi va tekshirilmagan shoxlarni davom ettiradi.</p></details>
+<details><summary>14. Daraxtni DFS bilan aylanib chiqish nechta tartibga bo‘linadi?</summary><p>3 ta: pre-order, in-order, post-order.</p></details>
+<details><summary>15. Tarozisiz grafda eng qisqa yo‘l uchun DFS ishlatsa bo‘ladimi?</summary><p>Tavsiya etilmaydi: DFS birinchi topgan (balki uzun) yo‘lni qaytaradi. Eng qisqa yo‘lni BFS kafolatlaydi.</p></details>
+
+<h3>Level 4: kenglikka qidirish (virus tarqalishi)</h3>
+<p class="sm">Yuqoridagi animatsiyadagi tarmoq: PC1–PC2, PC1–PC3, PC2–PC4, PC3–PC4, PC3–PC5, PC5–PC6.</p>
+<details><summary>16. BFS qaysi tuzilma bilan boshqariladi?</summary><p>Navbat (Queue, FIFO): birinchi kirgan birinchi chiqadi.</p></details>
+<details><summary>17. BFS bitta uzun kabel bo‘ylab yuradimi yoki qatlam-baqatlam?</summary><p>Qatlam-baqatlam, suvga tashlangan tosh to‘lqini kabi: 0-sath, 1-sath, 2-sath, …</p></details>
+<details><summary>18. PC4 va PC5 qaysi soniyada zararlanadi?</summary><p>2-soniyada: 1-soniyada virus PC2 va PC3 ga, ular orqali 2-soniyada PC4 va PC5 ga o‘tadi.</p></details>
+<details><summary>19. Virus PC6 ga necha soniyada yetadi?</summary><p>3 soniyada: PC1 → PC3 → PC5 → PC6.</p></details>
+<details><summary>20. BFS vaznsiz grafda eng qisqa yo‘lni topishda nega adashmaydi?</summary><p>U manbadan 1, 2, 3, … qadam uzoqlikdagi barcha tugunlarni navbat bilan tekshiradi; maqsadga birinchi duch kelgan masofa eng kichigi bo‘ladi.</p></details>
+
+<h3>Level 5: hayotiy muhandislik (marshrutlash)</h3>
+<p class="sm">Bir tomonlama kabellar: R1 → R2, R1 → R3, R2 → R4, R3 → R4, R4 → R5.</p>
+<details><summary>21. R1 dan R5 ga BFS navbati qanday o‘zgaradi?</summary><p>[R1] → [R2, R3] → [R3, R4] → [R4] → [R5]. R5 topildi.</p></details>
+<details><summary>22. Chiquvchi yo‘li yo‘q R5 qanday tugun deyiladi?</summary><p>Sink (cho‘kish) tuguni: deg⁺ = 0.</p></details>
+<details><summary>23. PageRank eng yaxshi saytni qanday aniqlaydi?</summary><p>Kirish darajasi (deg⁻) katta, ya’ni boshqa saytlar ko‘p havola bergan sahifani obro‘li deb hisoblaydi.</p></details>
+<details><summary>24. «Tanishlarni tavsiya qilish» BFS orqali kimlarni topadi?</summary><p>Masofa = 2 dagi tugunlarni — do‘stlaringizning do‘stlarini (mutual friends).</p></details>
+<details><summary>25. Firewall zararli ulanishni to‘xtatishi graf nazariyasida nimaga teng?</summary><p>Shu qirrani grafdan o‘chirishga (edge removal).</p></details>
+
+<h3>Level 6: Boss level</h3>
+<details><summary>26. Kₙ da ixtiyoriy ikki tugun orasidagi eng qisqa yo‘l (BFS bilan) nechaga teng?</summary><p>Har doim 1: to‘liq grafda istalgan ikki tugun to‘g‘ridan-to‘g‘ri bog‘langan.</p></details>
+<details><summary>27. Ikki bo‘lakli grafda uchburchak sikl bo‘lishi mumkinmi?</summary><p>Yo‘q: unda faqat juft uzunlikdagi sikllar (4, 6, 8, …) bo‘ladi.</p></details>
+<details><summary>28. Qo‘shnilik ro‘yxatida DFS va BFS ning vaqt murakkabligi?</summary><p>Ikkalasida ham O(V + E): har bir tugun va qirra bir martadan ko‘riladi.</p></details>
+<details><summary>29. OSPF marshrutlashda nega DFS emas, BFS/Deykstra ishlatiladi?</summary><p>DFS ma’lumotni uzoq aylanma yo‘l bilan uzatib yuborishi mumkin; BFS/Deykstra haqiqiy eng qisqa yo‘lni topadi.</p></details>
+<details><summary>30. Ko‘chalar uzunligi turlicha bo‘lsa, nega oddiy BFS yetmaydi?</summary><p>BFS faqat qadamlar sonini sanaydi, og‘irliklarni (km, tirbandlik) hisobga olmaydi. Buning uchun Deykstra yoki A* algoritmi kerak.</p></details>
+</section>
+
+<section id="lugat">
+<h2>Muhim atamalar</h2>
+<dl>
+<dt>Graf G = (V, E)</dt><dd>Tugunlar (Vertices) to‘plami va ularni bog‘lovchi qirralar (Edges) to‘plami.</dd>
+<dt>Qo‘shni tugunlar</dt><dd>Bitta qirra bilan bevosita bog‘langan ikki tugun.</dd>
+<dt>Insidentlik</dt><dd>e = (u, v) qirra u va v tugunlarga insident.</dd>
+<dt>Sirtmoq (Loop)</dt><dd>Tugunni o‘z-o‘ziga bog‘lovchi qirra; darajaga +2 qo‘shadi.</dd>
+<dt>Karrali qirralar</dt><dd>Ikki tugun orasidagi bir nechta parallel qirra (multigraf).</dd>
+<dt>Daraja deg(v)</dt><dd>Tugunga tutashgan qirralar soni.</dd>
+<dt>Qo‘l berib ko‘rishish lemmasi</dt><dd>Σ deg(v) = 2|E|; toq darajali tugunlar soni juft.</dd>
+<dt>deg⁻(v), deg⁺(v)</dt><dd>Digrafda kirish va chiqish darajalari; Σ deg⁻ = Σ deg⁺ = |E|.</dd>
+<dt>Sink tugun</dt><dd>Chiquvchi yoyi yo‘q tugun (deg⁺ = 0).</dd>
+<dt>To‘liq graf Kₙ</dt><dd>Har bir tugun qolganlari bilan bog‘langan; n(n−1)/2 qirra.</dd>
+<dt>Ikki bo‘lakli graf Kₘ,ₙ</dt><dd>Qirralar faqat ikki guruh orasida; m·n qirra.</dd>
+<dt>Daraxt</dt><dd>Siklsiz bog‘lamli graf; n − 1 qirra.</dd>
+<dt>Marshrut / zanjir / sikl</dt><dd>Ixtiyoriy ketma-ketlik / tugunlari takrorlanmaydigan yo‘l / yopiq yo‘l.</dd>
+<dt>Qo‘shnilik matritsasi va ro‘yxati</dt><dd>O(V²) va O(V + E) xotirali saqlash usullari.</dd>
+<dt>DFS / BFS</dt><dd>Stek bilan chuqurlikka / navbat bilan kenglikka qidirish; ikkalasi O(V + E).</dd>
+</dl>
+</section>
+
+<section id="test">
+<h2>Yakuniy savollar</h2>
+<h3>10 ta tezkor test</h3>
+<details><summary>1. Graflar nazariyasiga kim asos solgan va qaysi muammoni yechgan?</summary><p>Leonhard Eyler, 1736-yil: Kyonigsbergning 7 ko‘prigi muammosi.</p></details>
+<details><summary>2. G = (V, E) da V va E nimani anglatadi?</summary><p>V — Vertices (tugunlar), E — Edges (qirralar).</p></details>
+<details><summary>3. 5 tugunli grafda darajalar yig‘indisi 14. Nechta qirra bor?</summary><p>2|E| = 14, |E| = 7.</p></details>
+<details><summary>4. Sirtmoq tugun darajasini nechtaga oshiradi?</summary><p>2 ga.</p></details>
+<details><summary>5. n tugunli daraxtda nechta qirra bor?</summary><p>n − 1 ta.</p></details>
+<details><summary>6. Telegramdagi shaxsiy yozishmalar yo‘naltirilganmi?</summary><p>Yo‘q, yo‘naltirilmagan (ikki tomonlama aloqa).</p></details>
+<details><summary>7. Instagramdagi «Follow» qanday graf?</summary><p>Yo‘naltirilgan graf (bir tomonlama obuna).</p></details>
+<details><summary>8. Qo‘shnilik matritsasining xotira murakkabligi?</summary><p>O(V²).</p></details>
+<details><summary>9. Siyrak graf uchun eng optimal tuzilma?</summary><p>Qo‘shnilik ro‘yxati, O(V + E).</p></details>
+<details><summary>10. Grafda toq darajali tugunlar soni 3 ta bo‘lishi mumkinmi?</summary><p>Yo‘q: toq darajali tugunlar soni doim juft.</p></details>
+<h3>10 ta mashq</h3>
+<details><summary>1. K₆ da nechta qirra bor?</summary><p>C(6,2) = 15.</p></details>
+<details><summary>2. K₃,₄ da tugunlar va qirralar soni?</summary><p>3 + 4 = 7 tugun, 3 · 4 = 12 qirra.</p></details>
+<details><summary>3. 10 kompyuter daraxt topologiyasida. Nechta kabel?</summary><p>10 − 1 = 9.</p></details>
+<details><summary>4. Darajalar 3, 2, 2, 1. Nechta qirra bor?</summary><p>(3 + 2 + 2 + 1)/2 = 4.</p></details>
+<details><summary>5. Darajalari 3, 3, 2, 1 bo‘lgan graf bormi?</summary><p>Yo‘q: yig‘indi 9 toq, 2|E| ga teng bo‘la olmaydi.</p></details>
+<details><summary>6. 1000 tugunli grafning qo‘shnilik matritsasida nechta element bor?</summary><p>1 000 000.</p></details>
+<details><summary>7. Digrafda chiqish darajalari 2, 1, 3, 0. Nechta yoy bor?</summary><p>2 + 1 + 3 + 0 = 6.</p></details>
+<details><summary>8. V = {1, 2, 3}, E = {(1,2), (2,3), (1,3)} uchun qo‘shnilik matritsasi?</summary><p>[[0,1,1],[1,0,1],[1,1,0]] — diagonali 0, qolgani 1 (K₃).</p></details>
+<details><summary>9. 8 server, har biri 3 tadan serverga ulangan. Nechta kabel?</summary><p>8 · 3 / 2 = 12.</p></details>
+<details><summary>10. A → B → C → A nima deyiladi?</summary><p>Sikl (yopiq marshrut).</p></details>
+<div class="sum"><b>Xulosa:</b> graflar obyektlar orasidagi munosabatlarni modellashtiradigan universal vosita. Qo‘l berib ko‘rishish lemmasi va kombinatorik formulalar tarmoqni chizmasdan tahlil qilishga imkon beradi; siyrak graflar qo‘shnilik ro‘yxatida saqlanadi; DFS va BFS esa keyingi darslardagi algoritmlarning poydevori.</div>
+</section>
+
+<div class="pn"><a href="dars-07.html">← Oldingi dars</a><a href="dars-09.html">Keyingi dars →</a></div>
+</main>
+<script src="common.js?v=4"></script>
+<script>
+/* Doiradagi n ta nuqta */
+const ring=(n,cx,cy,r)=>Array.from({length:n},(_,i)=>[cx+r*Math.sin(2*Math.PI*i/n),cy-r*Math.cos(2*Math.PI*i/n)]);
+function node(s,x,y,label,r,st){const c=mk('circle',{cx:x,cy:y,r:r||18,class:'nd',style:st||''},s);mk('text',{x,y:y+5,class:'tx'},s).textContent=label;return c}
+
+/* 1. Kyonigsberg ko'priklari */
+(function(){
+ const s=mk('svg',{viewBox:'0 0 360 230',width:360},$('kw'));
+ const L={A:[60,115],B:[190,35],C:[190,195],D:[305,115]};
+ const BR=[['A','B',-26],['A','B',26],['A','C',-26],['A','C',26],['A','D',0],['B','D',0],['C','D',0]];
+ const used=new Array(7).fill(false);let cur=null,cnt=0;
+ const br=BR.map(([a,b,o])=>{const [x1,y1]=L[a],[x2,y2]=L[b],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),qx=(x1+x2)/2-dy/l*o,qy=(y1+y2)/2+dx/l*o;
+  return mk('path',{d:`M${x1},${y1} Q${qx},${qy} ${x2},${y2}`,fill:'none',stroke:'var(--line)','stroke-width':6,'stroke-linecap':'round'},s)});
+ const nd={};Object.keys(L).forEach(k=>{nd[k]=node(s,L[k][0],L[k][1],k,20,'cursor:pointer');nd[k].onclick=()=>go(k)});
+ const paint=()=>Object.keys(nd).forEach(k=>nd[k].style.fill=k===cur?'var(--acc)':'');
+ const free=k=>BR.filter((b,i)=>!used[i]&&(b[0]===k||b[1]===k)).length;
+ function go(k){const m=$('mk2');
+  if(cur===null){cur=k;paint();m.textContent=`Boshlang‘ich quruqlik: ${k}. Endi qo‘shni quruqlikni bosing.`;return}
+  const i=BR.findIndex((b,j)=>!used[j]&&((b[0]===cur&&b[1]===k)||(b[1]===cur&&b[0]===k)));
+  if(i<0){m.textContent=`${cur} va ${k} orasida o‘tilmagan ko‘prik yo‘q.`;return}
+  used[i]=true;cnt++;br[i].style.stroke='var(--ok)';cur=k;paint();
+  if(cnt===7)m.textContent='Barcha 7 ko‘prikdan o‘tdingiz!';
+  else if(!free(k))m.textContent=`Boshi berk: ${cnt}/7 ko‘prik o‘tildi, ${k} dan bo‘sh ko‘prik qolmadi. Barcha darajalar toq — 7 tasidan o‘tib bo‘lmaydi.`;
+  else m.textContent=`${cnt}/7 ko‘prikdan o‘tdingiz. Davom eting.`}
+ $('kr').onclick=()=>{used.fill(false);cnt=0;cur=null;br.forEach(p=>p.style.stroke='');paint();$('mk2').textContent='Boshlang‘ich quruqlikni tanlang'};
+})();
+
+/* 2. Qo'l berib ko'rishish lemmasi */
+(function(){
+ const n=6,C=[150,130],P=ring(n,C[0],C[1],90),NM='ABCDEF';let E=[[0,1],[1,2],[2,3],[0,3],[3,4]],sel=-1;
+ const s=mk('svg',{viewBox:'0 0 300 260',width:320},$('hw'));
+ const same=(e,a,b)=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a);
+ function draw(){s.innerHTML='';const deg=new Array(n).fill(0);
+  E.forEach(([a,b])=>{deg[a]++;deg[b]++;mk('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],stroke:'var(--acc)','stroke-width':2.5},s)});
+  P.forEach(([x,y],i)=>{const c=node(s,x,y,NM[i],17,'cursor:pointer'+(i===sel?';fill:var(--acc)':'')+(deg[i]%2?';stroke:var(--acc);stroke-width:3':''));
+   mk('text',{x:x+(x-C[0])/90*34,y:y+(y-C[1])/90*32+4,class:'tx',style:'font-size:11px;fill:var(--mut)'},s).textContent='deg='+deg[i];
+   c.onclick=()=>{if(sel<0)sel=i;else if(sel===i)sel=-1;else{const j=E.findIndex(e=>same(e,sel,i));if(j<0)E.push([sel,i]);else E.splice(j,1);sel=-1}draw()}});
+  const S=deg.reduce((a,b)=>a+b,0),odd=deg.filter(d=>d%2).length;
+  $('mh').innerHTML=`Σ deg = ${deg.join(' + ')} = <b>${S}</b> = 2 · |E| = 2 · ${E.length}<br>Toq darajali tugunlar: <b>${odd}</b> ta (doim juft)`}
+ $('hr').onclick=()=>{E=[];sel=-1;draw()};draw();
+})();
+
+/* 3. Digraf: kirish va chiqish darajalari (onlayn do'kon sahifalari) */
+(function(){
+ const P={1:[60,55],2:[250,55],3:[60,185],4:[250,185]},A=[[1,2],[1,3],[2,3],[3,2],[3,4]],NM={1:'Bosh sahifa',2:'Katalog',3:'Savat',4:'To‘lov'};
+ const s=mk('svg',{viewBox:'0 0 310 245',width:320},$('dw')),defs=mk('defs',{},s);
+ [['g','var(--ok)'],['b','var(--pri)'],['n','var(--mut)']].forEach(([id,c])=>{const m=mk('marker',{id:'ar8'+id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs);mk('path',{d:'M0,0L10,5L0,10z',fill:c},m)});
+ const arcs=A.map(([u,v])=>{const [x1,y1]=P[u],[x2,y2]=P[v],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,r=21,o=16;
+  const sx=x1+ux*r,sy=y1+uy*r,ex=x2-ux*r,ey=y2-uy*r;
+  return mk('path',{d:`M${sx},${sy} Q${(sx+ex)/2-uy*o},${(sy+ey)/2+ux*o} ${ex},${ey}`,fill:'none',stroke:'var(--mut)','stroke-width':2.5,'marker-end':'url(#ar8n)'},s)});
+ Object.keys(P).forEach(k=>{const [x,y]=P[k];node(s,x,y,k,20,'cursor:pointer').onclick=()=>pick(+k);mk('text',{x,y:y+(y<100?-28:36),class:'tx',style:'font-size:11px;fill:var(--mut)'},s).textContent=NM[k]});
+ function pick(k){let din=0,dout=0;
+  A.forEach(([u,v],i)=>{const a=arcs[i],t=u===k?'g':v===k?'b':'n';if(u===k)dout++;if(v===k)din++;
+   a.setAttribute('stroke',t==='g'?'var(--ok)':t==='b'?'var(--pri)':'var(--line)');a.setAttribute('marker-end','url(#ar8'+t+')')});
+  $('md').innerHTML=`${k} (${NM[k]}): deg⁻ = <b>${din}</b>, deg⁺ = <b>${dout}</b>${dout===0?' — sink tugun':din===0?' — manba tugun':''}<br>Σ deg⁻ = Σ deg⁺ = |E| = ${A.length}`}
+})();
+
+/* 4. To'liq graf Kn va daraxt */
+(function(){
+ let mode='K';const s=mk('svg',{viewBox:'0 0 300 260',width:320},$('kg'));
+ function draw(){const n=+$('rkn').value;$('vkn').textContent=n;s.innerHTML='';let P,E=[];
+  if(mode==='K'){P=ring(n,150,130,100);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j])}
+  else{P=[];for(let i=0;i<n;i++){const lv=Math.floor(Math.log2(i+1)),first=2**lv-1,cnt=Math.min(2**lv,n-first);P.push([(i-first+1)*300/(cnt+1),35+lv*68])}for(let i=1;i<n;i++)E.push([Math.floor((i-1)/2),i])}
+  E.forEach(([a,b],k)=>{mk('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],class:'ln',style:'animation-delay:'+(k*0.04)+'s'},s)});
+  P.forEach(([x,y],i)=>node(s,x,y,i+1,15));
+  $('mkn').innerHTML=mode==='K'?`K<sub>${n}</sub>: |E| = C(${n},2) = ${n}·${n-1}/2 = <b>${E.length}</b>`:`Daraxt: |V| = ${n}, |E| = n − 1 = <b>${E.length}</b>, sikl yo‘q`}
+ const sw=m=>{mode=m;$('bK').classList.toggle('on',m==='K');$('bT').classList.toggle('on',m==='T');draw()};
+ $('bK').onclick=()=>sw('K');$('bT').onclick=()=>sw('T');$('rkn').oninput=draw;draw();
+})();
+
+/* 5. Saqlash tuzilmalari */
+(function(){
+ const n=5,NM='ABCDE',P=ring(n,130,115,85);let E=[[0,1],[0,2],[1,2],[2,3],[3,4]],sel=-1,rep='M';
+ const s=mk('svg',{viewBox:'0 0 260 225',width:280},$('sw'));
+ const has=(a,b)=>E.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+ function draw(){s.innerHTML='';
+  E.forEach(([a,b])=>mk('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],stroke:'var(--acc)','stroke-width':2.5},s));
+  P.forEach(([x,y],i)=>{node(s,x,y,NM[i],17,'cursor:pointer'+(i===sel?';fill:var(--acc)':'')).onclick=()=>{
+   if(sel<0)sel=i;else if(sel===i)sel=-1;else{const j=E.findIndex(([a,b])=>(a===sel&&b===i)||(a===i&&b===sel));if(j<0)E.push([Math.min(sel,i),Math.max(sel,i)]);else E.splice(j,1);sel=-1}draw()}});
+  const V=[...NM];let h;
+  if(rep==='M')h='<table style="width:auto;margin:10px auto"><tr><th></th>'+V.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+V.map((r,i)=>'<tr><th>'+r+'</th>'+V.map((_,j)=>'<td style="text-align:center'+(has(i,j)?';background:var(--ok);color:#fff':'')+'">'+(has(i,j)?1:0)+'</td>').join('')+'</tr>').join('')+'</table>';
+  else if(rep==='L')h='<pre style="text-align:left">graph = {\n'+V.map((c,i)=>"    '"+c+"': ["+V.filter((_,j)=>has(i,j)).map(x=>"'"+x+"'").join(', ')+"],").join('\n')+'\n}</pre>';
+  else h='<pre style="text-align:left">edges = ['+E.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([a,b])=>"('"+NM[a]+"', '"+NM[b]+"')").join(', ')+']</pre>';
+  $('sv').innerHTML=h;
+  $('ms').innerHTML=`|V| = ${n}, |E| = ${E.length}. Xotira: matritsa <b>${n*n}</b> katak · qo‘shnilik ro‘yxati <b>${n+2*E.length}</b> (V + 2E) · qirralar ro‘yxati <b>${E.length}</b> juftlik`}
+ $('sb').querySelectorAll('button').forEach(b=>b.onclick=()=>{rep=b.dataset.r;$('sb').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ draw();
+})();
+
+/* 6. Logistika: barcha marshrutlar (DFS + backtracking) */
+(function(){
+ const P={A:[40,130],B:[150,45],C:[150,215],D:[290,45],E:[390,130]},W=[['A','B',4],['A','C',2],['C','B',1],['B','D',5],['C','D',8],['C','E',10],['D','E',2]];
+ const G={};W.forEach(([a,b,w])=>(G[a]=G[a]||[]).push([b,w]));
+ const routes=[];(function rec(u,path,w){if(u==='E'){routes.push([path,w]);return}(G[u]||[]).forEach(([v,x])=>{if(!path.includes(v))rec(v,path.concat(v),w+x)})})('A',['A'],0);
+ const best=Math.min(...routes.map(r=>r[1]));
+ const s=mk('svg',{viewBox:'0 0 430 260',width:430},$('pw')),EL={};
+ W.forEach(([a,b,w])=>{const [x1,y1]=P[a],[x2,y2]=P[b],mx=(x1+x2)/2,my=(y1+y2)/2;EL[a+b]=mk('line',{x1,y1,x2,y2,stroke:'var(--line)','stroke-width':3},s);
+  mk('rect',{x:mx-12,y:my-10,width:24,height:19,rx:4,fill:'var(--card)'},s);mk('text',{x:mx,y:my+4,class:'tx'},s).textContent=w});
+ Object.keys(P).forEach(k=>node(s,P[k][0],P[k][1],k,19));
+ routes.forEach(([p,w])=>{const b=document.createElement('button');b.className='k';b.textContent=p.join(' → ')+' = '+w+' km';b.onclick=()=>show(p,w,b);$('pl').appendChild(b)});
+ function show(p,w,b){Object.values(EL).forEach(l=>{l.setAttribute('stroke','var(--line)');l.setAttribute('stroke-width',3)});
+  for(let i=0;i<p.length-1;i++){const l=EL[p[i]+p[i+1]]||EL[p[i+1]+p[i]];l.setAttribute('stroke',w===best?'var(--ok)':'var(--acc)');l.setAttribute('stroke-width',6)}
+  $('pl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  $('mpw').innerHTML=w===best?`${p.join(' → ')} = <b>${w} km</b> — eng qisqa marshrut!`:`${p.join(' → ')} = ${w} km (eng qisqasidan ${w-best} km uzun)`}
+})();
+
+/* 7. Virus tarqalishi: BFS va DFS qadamma-qadam */
+(function(){
+ const NM=['PC1','PC2','PC3','PC4','PC5','PC6'],P=[[50,112],[150,45],[150,180],[265,45],[265,180],[370,180]],E=[[0,1],[0,2],[1,3],[2,3],[2,4],[4,5]];
+ const adj=NM.map((_,i)=>E.flatMap(([a,b])=>a===i?[b]:b===i?[a]:[]).sort((x,y)=>x-y));
+ const s=mk('svg',{viewBox:'0 0 420 225',width:420},$('vw'));let mode='B',st,timer=null;
+ function reset(){clearInterval(timer);timer=null;$('va').textContent='Avto ⏵';
+  st={front:mode==='B'?[0]:[[0,-1]],seen:[true,false,false,false,false,false],order:[],lvl:[0,0,0,0,0,0],par:[-1,-1,-1,-1,-1,-1],done:false};
+  if(mode==='D')st.seen[0]=false;
+  draw();$('mv').textContent=mode==='B'?'BFS: PC1 navbatda. «Qadam» ni bosing.':'DFS: PC1 stekda. «Qadam» ni bosing.'}
+ function step(){if(st.done)return;
+  if(mode==='B'){const u=st.front.shift();st.order.push(u);const nw=[];
+   adj[u].forEach(v=>{if(!st.seen[v]){st.seen[v]=true;st.lvl[v]=st.lvl[u]+1;st.par[v]=u;st.front.push(v);nw.push(NM[v])}});
+   $('mv').textContent=`${NM[u]} navbatdan olindi (${st.lvl[u]}-soniya). `+(nw.length?`Navbatga qo‘shildi: ${nw.join(', ')}.`:'Yangi qo‘shni yo‘q.')}
+  else{let x;do{x=st.front.pop()}while(x&&st.seen[x[0]]);
+   if(!x){st.done=true;finish();return}
+   const [u,p]=x;st.seen[u]=true;st.par[u]=p;st.lvl[u]=p<0?0:st.lvl[p]+1;st.order.push(u);
+   const nw=[...adj[u]].reverse().filter(v=>!st.seen[v]);nw.forEach(v=>st.front.push([v,u]));
+   $('mv').textContent=`${NM[u]} stekdan olindi. `+(nw.length?`Stekka qo‘shildi: ${nw.slice().reverse().map(v=>NM[v]).join(', ')}.`:'Boshi berk — orqaga qaytamiz (backtracking).')}
+  if(mode==='D')while(st.front.length&&st.seen[st.front[st.front.length-1][0]])st.front.pop();
+  if(!st.front.length){st.done=true;finish()}
+  draw()}
+ function finish(){clearInterval(timer);timer=null;$('va').textContent='Avto ⏵';
+  $('mv').textContent=mode==='B'?`Tugadi! Tashrif tartibi: ${st.order.map(i=>NM[i]).join(' → ')}. Virus PC6 ga ${st.lvl[5]}-soniyada yetadi — BFS sathlari eng qisqa masofalarga teng.`
+   :`Tugadi! DFS tartibi: ${st.order.map(i=>NM[i]).join(' → ')}. Bitta shox oxirigacha tekshirildi, so‘ng orqaga qaytildi.`}
+ function draw(){s.innerHTML='';
+  E.forEach(([a,b])=>{const t=st.par[b]===a||st.par[a]===b;mk('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],stroke:t?'var(--ok)':'var(--line)','stroke-width':t?4:2.5},s)});
+  const inF=new Set(mode==='B'?st.front:st.front.map(x=>x[0]));
+  NM.forEach((nm,i)=>{const [x,y]=P[i],vis=st.order.includes(i);
+   node(s,x,y,nm,23,vis?'fill:var(--ok);stroke:var(--ok)':inF.has(i)?'stroke:var(--acc);stroke-width:3;stroke-dasharray:4 3':'');
+   if(vis){s.lastChild.style.fill='#fff';mk('text',{x,y:y+(y<100?-31:40),class:'tx',style:'font-size:11px;fill:var(--mut)'},s).textContent=mode==='B'?`${st.lvl[i]}-soniya`:`${st.order.indexOf(i)+1}-o‘rin`}});
+  const f=mode==='B'?st.front.map(i=>NM[i]):st.front.map(x=>NM[x[0]]);
+  $('vq').textContent=(mode==='B'?'Navbat (FIFO): [':'Stek (LIFO, oxiri — tepa): [')+f.join(', ')+']   ·   Tashrif: '+(st.order.map(i=>NM[i]).join(' → ')||'—')}
+ const sm=m=>{mode=m;$('bB').classList.toggle('on',m==='B');$('bD').classList.toggle('on',m==='D');reset()};
+ $('bB').onclick=()=>sm('B');$('bD').onclick=()=>sm('D');$('vs').onclick=step;$('vr').onclick=reset;
+ $('va').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('va').textContent='Avto ⏵';return}if(st.done)reset();$('va').textContent='To‘xtat ⏸';timer=setInterval(()=>{step();if(st.done){clearInterval(timer);timer=null;$('va').textContent='Avto ⏵'}},900)};
+ reset();
+})();
+</script>
+</body>
+</html>

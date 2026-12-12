@@ -1,30 +1,23 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>15-dars: Yo‘naltirilgan graflar</title>
+<link rel="stylesheet" href="style.css?v=4">
 <style>
-:root{--bg:#f6f7fb;--fg:#1f2430;--card:#fff;--ln:#d8dce8;--ac:#3b4cca;--ok:#16a34a;--wr:#dc2626}
-@media(prefers-color-scheme:dark){:root{--bg:#14161d;--fg:#e6e8ef;--card:#1d2029;--ln:#333847;--ac:#8ea0ff;--ok:#4ade80;--wr:#f87171}}
-*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
-h1{font-size:1.6rem;color:var(--ac)}h2{margin-top:2rem;padding-bottom:4px;border-bottom:2px solid var(--ac)}
-nav.c3nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap}nav.c3nav a{margin-right:10px}
-a{color:var(--ac)}.box,.w,.sum,details{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
-.box{border-left:5px solid var(--ac)}.box.ok{border-left-color:var(--ok)}.box.warn{border-left-color:var(--wr)}
-.w{border-top:4px solid var(--ac)}.sum{border-style:dashed;font-weight:600}.f{margin:8px 0;padding:8px;text-align:center;font:600 1.05rem monospace;background:var(--bg);border-radius:6px;overflow-x:auto}
-summary{cursor:pointer;font-weight:600}dt{font-weight:700;margin-top:6px}dd{margin:0 0 4px 16px}
-pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
-button,select{padding:6px 12px;border:1px solid var(--ac);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}button:hover{background:var(--ac);color:#fff}
-.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid #888;border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+:root{--ln:var(--line);--ac:var(--pri);--wr:var(--acc)}
+.w{text-align:left}.sum{font-weight:600}
+.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid var(--line);border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .c3row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid #8884;padding:4px 6px;text-align:left}
-.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card)}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
-.cell{width:34px;height:34px;display:inline-block;border:1px solid #8886;margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
+.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid var(--line);padding:4px 6px;text-align:left}
+.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card);border-radius:8px}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
+.cell{width:34px;height:34px;display:inline-block;border:1px solid var(--line);margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
 pre.c3log{max-height:130px;overflow:auto;font-size:12px;white-space:pre-wrap}
-details details{overflow-x:auto}</style></head><body>
-<h1>15-dars: Yo‘naltirilgan graflar — marshrut, zanjir, sikl</h1>
-<nav class="c3nav"><a href="index.html">Bosh sahifa</a><a href="#s1">Kirish</a><a href="#s2">Digraf</a><a href="#s3">Marshrut</a><a href="#s4">Sikl</a><a href="#s5">Natijalar</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
-<p class="c3pdf">📄 <a href="maruza-15.pdf">Ma’ruza (PDF)</a> &nbsp;·&nbsp; <a href="amaliyot-15.pdf">Amaliyot (PDF)</a></p>
+details details{overflow-x:auto}
+</style></head><body>
+<header><h1>15-dars: Yo‘naltirilgan graflar — marshrut, zanjir, sikl</h1><p>Digraflar, deg⁺/deg⁻, kuchli bog‘lanishlilik, Eyler digraflari · <a href="index.html">Bosh sahifa</a></p></header>
+<nav class="c3nav"><a href="#s1">Kirish</a><a href="#s2">Digraf</a><a href="#s3">Marshrut</a><a href="#s4">Sikl</a><a href="#s5">Natijalar</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
+<main>
 
-<div class="box ok"><b>Ma’ruza PDF — o‘zgartirilmagan asl fayl.</b> <a href="maruza-15.pdf">Ochish / yuklab olish</a><br><object data="maruza-15.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div>
+<div class="box ok"><b>Ma’ruza PDF — o‘zgartirilmagan asl fayl.</b> <a href="pdf/15-maruza.pdf">Ochish / yuklab olish</a><br><object data="pdf/15-maruza.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div>
 <h2 id="s1">1. Kirish: nega yo‘nalish muhim?</h2>
 <div class="box">Munosabat asimmetrik bo‘lishi mumkin: Instagram/Telegramda siz kimnidir kuzatasiz, u sizni kuzatmasligi mumkin; veb-sahifa A da B ga havola bor, teskarisi shart emas; bir tomonlama ko‘chalar; fanlar prerekvizitlari («Hisob I» → «Hisob II»); oziq zanjiri; pul oqimlari; maqolalar iqtiboslari; Markov zanjirlari.</div>
 <div class="f">yo‘naltirilmagan: {u, v}      yo‘naltirilgan: (u, v) ≠ (v, u)</div>
@@ -71,13 +64,14 @@ details details{overflow-x:auto}</style></head><body>
 <div class="sum">Xulosa: Eyler digraflari (de Breyn), turnirlarda Gamilton zanjiri (Redei).</div>
 <details><summary>Javobni ko‘rish: ma’ruzadagi 3 topshiriq</summary><table class="c3tbl"><tr><td>1. Darajalar va matritsa</td><td>deg⁺: 1,1,2,2,1; deg⁻: 1,2,2,1,1; Σ=7=|A|; (A³)<sub>cc</sub>=3: c a b c, c d b c, c d e c</td></tr><tr><td>2. Turnirda Gamilton zanjiri</td><td>D,B,A,E,C tartibida qo‘shsak: A→B→C→D→E; bu turnirda jami 13 ta Gamilton zanjiri bor</td></tr><tr><td>3. Kod qulfi (0,1,2; 2 xonali)</td><td>B(3,2) da Eyler sikli: 0010211220 — 10 bosish (oddiy usulda 18)</td></tr></table></details>
 
-<h2 id="s6">6. Amaliyot: 30 ta masala yechimlari</h2><p>Avval o‘zingiz yeching, so‘ng bo‘limni oching.</p><div class="box ok"><b>Amaliyot PDF — o‘zgartirilmagan asl fayl.</b> <a href="amaliyot-15.pdf">Ochish / yuklab olish</a><br><object data="amaliyot-15.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div><div id="prac"></div><div class="box warn"><b>Tekshiruv:</b> turnirdagi Gamilton zanjirlari soni (13) va (A³)<sub>cc</sub>=3 kod bilan qayta hisoblandi — mos keldi. Boshqa javoblar PDF dagi jadval bo‘yicha berildi.</div>
+<h2 id="s6">6. Amaliyot: 30 ta masala yechimlari</h2><p>Avval o‘zingiz yeching, so‘ng bo‘limni oching.</p><div class="box ok"><b>Amaliyot PDF — o‘zgartirilmagan asl fayl.</b> <a href="pdf/15-amaliyot.pdf">Ochish / yuklab olish</a><br><object data="pdf/15-amaliyot.pdf" type="application/pdf" style="width:100%;height:560px;margin-top:8px"><p>Brauzer PDF ni ko‘rsata olmasa, yuqoridagi havoladan oching.</p></object></div><div id="prac"></div><div class="box warn"><b>Tekshiruv:</b> turnirdagi Gamilton zanjirlari soni (13) va (A³)<sub>cc</sub>=3 kod bilan qayta hisoblandi — mos keldi. Boshqa javoblar PDF dagi jadval bo‘yicha berildi.</div>
 
 <h2 id="s7">7. Nazorat savollari</h2>
 <details><summary>10 ta savol</summary><ol><li>Digraf ta’rifi; oddiy digraf va multidigraf farqi.</li><li>Kirish va chiqish darajalari; manba va quyilish.</li><li>Darajalar lemmasini isbotlang.</li><li>Qo‘shnilik va insidentlik matritsalari qanday tuziladi?</li><li>Marshrut, zanjir va oddiy zanjir farqi.</li><li>(A<sup>k</sup>)<sub>ij</sub> nimani bildiradi?</li><li>Nega har bir marshrutdan oddiy zanjir ajratish mumkin?</li><li>Sikl va oddiy sikl ta’riflari.</li><li>deg⁺ ≥ 1 bo‘lsa, nega sikl bor?</li><li>Kuchli, bir tomonlama va kuchsiz bog‘lanishlilik farqi.</li></ol></details>
 <div class="sum">Xulosa: digraf, deg⁺/deg⁻, marshrut–zanjir–sikl ierarxiyasi, KBK, Eyler digraflari va turnirlar — yo‘naltirilgan graflarning asosi.</div>
 
-<p><a href="dars-14.html">← Oldingi dars</a> &nbsp; <a href="index.html">Keyingi dars →</a></p>
+<div class="pn"><a href="dars-14.html">← Oldingi dars</a><a href="index.html">🏠 Bosh sahifa</a></div>
+</main>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',COL={g:'#888',r:'#dc2626',b:'#2563eb',k:'#16a34a'};
 function mk(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;par.appendChild(e);return e}
@@ -138,4 +132,6 @@ $('dn').onclick=()=>{if(di<7)di++;w5()};$('dr').onclick=()=>{di=0;w5()};w5();
 const T=[['Darajalar jadvali','|A|=9; manba 1 (va 7), quyilish 7'],['Bunday digraf mavjudmi?','a) yo‘q; b) ha; c) yo‘q'],['Matritsadan digrafga','3 ⇄ 4; sikllar 1→2→3→1, 3→4→3, 1→4→3→1'],['Insidentlik matritsasi','Ustun yig‘indisi 0; Kirxgof qonuni'],['Digraflarni sanash','64, 4096; turnirlar 8, 64; siklik 2'],['Ijtimoiy tarmoqda obunalar','Ali (4); 4 o‘zaro juft; 0,8'],['Teskari (transponirlangan) digraf','Aᵀ; darajalar va manba/quyilish almashadi'],['Asosiy graf va orientatsiyalar','2ᵐ; K₃: 6 DAG, 2 siklik; 5 qirra'],['Futbol turniri','A3, B2, C2, D2, E1; A→B→C→D→E; qirollar A, B, C, D'],['Sikllarsiz digrafda manba va quyilish','Manba a, b, h; quyilish g, h'],['Ketma-ketlikni tasniflang','1 oddiy zanjir; 2 zanjir; 3 marshrut; 4 oddiy sikl; 5 sikl; 6 yopiq marshrut; 7 yo‘q'],['Matritsa darajalari bilan marshrutlar','2; 2; (A³)dd=2; tr=9, 3 sikl'],['Marshrutdan oddiy zanjir','a b c d e, uzunligi 4'],['Erishuvchanlik matritsasi','4 va 5 ga hamma yetadi; KBK 123, 45, 67'],['Barcha oddiy sikllar','4 ta sikl; a→b barchasida'],['Digrafda sikl bormi?','(I) A,B,C,D,E; (II) sikl B→C→D→B'],['DAG da marshrutlar soni','8 (Fibonachchi)'],['Kuchli komponentalar','KBK 123, 456, 78; 1 ta yoy'],['Bog‘lanishlilik turi','X kuchli; Y bir tomonlama; Z kuchsiz; W bog‘lanmagan'],['Turnirda Gamilton zanjiri','1→2→3→4; Gamilton sikli bor'],['Pochtachi: Eyler sikli','123143451'],['Eyler zanjiri: qayerdan boshlash','c → a → b → c → e → a → d → e'],['De Breyn: 4 xonali ikkilik kod','0000100110101111; 19 bosish'],['Genomni bo‘laklardan yig‘ish','ATGGCGTGCA va ATGCGTGGCA'],['Ob-havo: Markov zanjiri','0,06; 0,17'],['Oziq zanjiri','o‘t→chigirtka→qurbaqa→ilon→burgut'],['Universitet sayti: nechta bosishda?','Xodimlar 4; Arxiv ∞'],['Ko‘chalarni bir tomonlama qilish','a) yo‘q (ko‘prik 3–4); b) ha'],['Loyiha rejasi: kritik zanjir','11 hafta; A→C→E→F'],['Turnir «qirollari»','Qirollar 1, 2, 4']];
 prac(T,[[1,10,'I bo‘lim: digraf, daraja, matritsa'],[11,20,'II bo‘lim: marshrut, sikl, bog‘lanishlilik'],[21,30,'III bo‘lim: Eyler, turnir, qo‘llanishlar']]);
 
-</script></body></html>
+</script>
+<script src="menu.js?v=4"></script>
+</body></html>

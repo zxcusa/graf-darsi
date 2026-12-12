@@ -1,27 +1,21 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>13-dars: BFS — sath bo‘yicha izlash</title>
+<link rel="stylesheet" href="style.css?v=4">
 <style>
-:root{--bg:#f6f7fb;--fg:#1f2430;--card:#fff;--ln:#d8dce8;--ac:#3b4cca;--ok:#16a34a;--wr:#dc2626}
-@media(prefers-color-scheme:dark){:root{--bg:#14161d;--fg:#e6e8ef;--card:#1d2029;--ln:#333847;--ac:#8ea0ff;--ok:#4ade80;--wr:#f87171}}
-*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
-h1{font-size:1.6rem;color:var(--ac)}h2{margin-top:2rem;padding-bottom:4px;border-bottom:2px solid var(--ac)}
-nav.c3nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap}nav.c3nav a{margin-right:10px}
-a{color:var(--ac)}.box,.w,.sum,details{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
-.box{border-left:5px solid var(--ac)}.box.ok{border-left-color:var(--ok)}.box.warn{border-left-color:var(--wr)}
-.w{border-top:4px solid var(--ac)}.sum{border-style:dashed;font-weight:600}.f{margin:8px 0;padding:8px;text-align:center;font:600 1.05rem monospace;background:var(--bg);border-radius:6px;overflow-x:auto}
-summary{cursor:pointer;font-weight:600}dt{font-weight:700;margin-top:6px}dd{margin:0 0 4px 16px}
-pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
-button,select{padding:6px 12px;border:1px solid var(--ac);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}button:hover{background:var(--ac);color:#fff}
-.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid #888;border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+:root{--ln:var(--line);--ac:var(--pri);--wr:var(--acc)}
+.w{text-align:left}.sum{font-weight:600}
+.chip{display:inline-block;padding:2px 9px;margin:2px;border:1px solid var(--line);border-radius:12px;font-size:13px;transition:all .3s}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .c3row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid #8884;padding:4px 6px;text-align:left}
-.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card)}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
-.cell{width:34px;height:34px;display:inline-block;border:1px solid #8886;margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
+.c3tbl{width:100%;border-collapse:collapse;font-size:13px}.c3tbl td,.c3tbl th{border:1px solid var(--line);padding:4px 6px;text-align:left}
+.c3svg{width:100%;max-width:460px;height:auto;display:block;background:var(--card);border-radius:8px}.c3svg text{font:600 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.c3svg .nd{cursor:pointer}
+.cell{width:34px;height:34px;display:inline-block;border:1px solid var(--line);margin:1px;cursor:pointer;vertical-align:top;transition:background .3s}
 pre.c3log{max-height:130px;overflow:auto;font-size:12px;white-space:pre-wrap}
+details details{overflow-x:auto}
 </style></head><body>
-<h1>13-dars: BFS — sath bo‘yicha izlash (Breadth-First Search)</h1>
-<nav class="c3nav"><a href="index.html">Bosh sahifa</a><a href="#s1">Kirish</a><a href="#s2">Sathlar</a><a href="#s3">BFS</a><a href="#s4">Qo‘llanishlar</a><a href="#s5">DFS va BFS</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
+<header><h1>13-dars: BFS — sath bo‘yicha izlash (Breadth-First Search)</h1><p>Sathlar, BFS algoritmi, eng qisqa yo‘llar daraxti · <a href="index.html">Bosh sahifa</a></p></header>
+<nav class="c3nav"><a href="#s1">Kirish</a><a href="#s2">Sathlar</a><a href="#s3">BFS</a><a href="#s4">Qo‘llanishlar</a><a href="#s5">DFS va BFS</a><a href="#s6">Amaliyot</a><a href="#s7">Savollar</a></nav>
+<main>
 
 <h2 id="s1">1. Kirish: suvga tashlangan tosh</h2>
 <div class="box">Suvga tosh tashlansa, to‘lqinlar doira bo‘lib tarqaladi. BFS ham shunday: avval s ga masofasi 1 bo‘lgan uchlar, keyin 2, 3, … bo‘lganlar ochiladi. Har bir «doira» — sath: <b>S<sub>k</sub>(s) = {v : d(s,v) = k}</b>.</div>
@@ -91,7 +85,8 @@ def path(parent, v):
 <details><summary>10 ta savol</summary><ol><li>Sfera S<sub>k</sub>(s) va shar B<sub>k</sub>(s) ta’riflari.</li><li>Nega qo‘shni uchlarning masofalari 1 dan ortiq farq qilmaydi?</li><li>Eng qisqa yo‘llar soni qanday sanaladi?</li><li>A<sup>k</sup> elementlari nimani bildiradi?</li><li>BFS qaysi tuzilmadan foydalanadi va nega?</li><li>To‘g‘rilik isbotining uch qadami.</li><li>Nega murakkablik O(n+m)?</li><li>Ikki bo‘laklilik BFS bilan qanday tekshiriladi?</li><li>Ko‘p manbali va ikki tomonlama BFS g‘oyasi.</li><li>Qachon BFS o‘rniga Deykstra kerak?</li></ol></details>
 <div class="sum">Xulosa: BFS vaznsiz graflarda masofa, eng qisqa yo‘llar daraxti va ko‘plab amaliy masalalarni O(n+m) da yechadi.</div>
 
-<p><a href="dars-12.html">← Oldingi dars</a> &nbsp; <a href="dars-14.html">Keyingi dars →</a></p>
+<div class="pn"><a href="dars-12.html">← Oldingi dars</a><a href="dars-14.html">Keyingi dars →</a></div>
+</main>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',COL={g:'#888',r:'#dc2626',b:'#2563eb',k:'#16a34a'};
 function mk(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;par.appendChild(e);return e}
@@ -146,4 +141,6 @@ $('bs').onchange=bp;bp();
 const T=[['Sathlarga ajratish','S1={2,3}, S2={4,5}, S3={6,7}, S4={8}, S5={9}; ikki bo‘lakli'],['Masofalar to‘g‘rimi','Faqat (i) to‘g‘ri'],['Eng qisqa yo‘llar soni','d(s,t)=4, 6 ta yo‘l; e uchi 4 tasida'],['Petersen grafi','S1={1,4,5}, |S2|=6; diam 2; belbog‘ 5'],['Shaxmat oti','a1→h8: 6 yurish; a1→b2: 4 yurish'],['Belbog‘ (eng qisqa sikl)','Belbog‘ 5'],['«Kichik dunyo»: yorliq yo‘l','O‘rtacha masofa 2,29 → 1,96; diam 4 qoladi'],['«To‘lqin» usuli','d(S,A)=12, d(S,B)=10'],['Orientirlangan grafda sathlar','{s}, {a,b}, {c,d}, {e}; f, g erishilmaydi'],['Matritsa darajalari','d(2,4)=2; (A³)₁₁=4; 2 ta uchburchak'],['BFS: navbat jadvali','d: 0,1,1,1,2,2,3,4; π: –,1,1,1,2,3,5,7'],['Yo‘lni tiklash','1–2–5–7–8; 4 ta eng qisqa yo‘l'],['Kvartallar to‘ri','A,B,D,C,E,G,F,H,I; ikki bo‘lakli'],['Orientirlangan grafda BFS','1,2,4,3,5,6; 7 erishilmaydi'],['Bu BFS tartibi bo‘ladimi','1, 3, 5 to‘g‘ri; jami 8 tartib'],['Bu daraxt BFS daraxtimi','T1, T3 — ha; T2 — yo‘q'],['Ikki bo‘laklilik','(A) ha: {1,3,5}, {2,4,6}; (B) yo‘q, 2–3–5'],['Orollar arxipelagi','5 komponenta; 4 ta ko‘prik'],['BFS xotirasi','Navbat: 8, 1, 8; stek: 2, 9, 4'],['Daraxt diametri (2 BFS)','diam 7: k–j–i–c–b–e–f–g; markaz {b, c}'],['Binodan evakuatsiya','d(S,T)=17'],['Suv idishlari 4 va 9 l','6 l: 8 amal; 1 l: 4 amal'],['Dehqon, bo‘ri, echki, karam','7 ta o‘tish'],['Chirigan olmalar','3 ta olma chirimaydi (−1); qolganlari 3 daqiqada'],['Eng yaqin shifoxona','C — teng masofada; eng yomon holat 2'],['«Siz bilishingiz mumkin»','Eldor (3) > Feruza (2) > Gavhar (1)'],['Eng kam devor buzish (0–1 BFS)','2 ta devor'],['«Singan kalkulyator»','5 bosish: +3, ×2, +3, ×2, +3'],['Ikki tomonlama BFS','1 111 111 va 2 222 uch (≈500 marta tejaydi)'],['Lift muammosi','4 bosish; ikkinchi holatda mumkin emas']];
 prac(T,[[1,10,'I bo‘lim: sathlar va masofa'],[11,20,'II bo‘lim: BFS ni qo‘lda bajarish'],[21,30,'III bo‘lim: qo‘llanishlar']]);
 
-</script></body></html>
+</script>
+<script src="menu.js?v=4"></script>
+</body></html>
